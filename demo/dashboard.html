@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Messy files in, one dashboard out - Sippurim</title>
+<meta name="description" content="A working mockup: sales, invoices and payments from eight untidy files, read into one dashboard. All data is invented.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/images/mark.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Red Hat Display";font-weight:600 700;font-display:swap;src:url(../assets/fonts/redhat-display.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Text";font-weight:400 600;font-display:swap;src:url(../assets/fonts/redhat-text.woff2) format("woff2")}
+@font-face{font-family:Caveat;font-weight:600;font-display:swap;src:url(../assets/fonts/caveat-600.woff2) format("woff2")}
+.home{background:#fff;color:#0b1533;font-size:14px}.home .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px}.home a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.home span{align-self:center}
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#070f26);--panel:light-dark(#fff,#0f1a3a);--ink:light-dark(#0b1533,#eef2ff);--mute:light-dark(#515b78,#aab5d6);
+--line:light-dark(#d8ddea,#27355f);--soft:light-dark(#f3f5fb,#142148);--solid:light-dark(#2456c9,#5b8cff);--open:light-dark(#e0115f,#f0447f);
+--opentext:light-dark(#b80a4c,#ff8db3);--opensoft:light-dark(#fde7ef,#3d1634);--band:#0b1f4b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,44px);max-width:30ch}h2{font-size:clamp(22px,2.4vw,27px)}h3{font-size:18px;line-height:1.25}
+p{margin:0}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--open);outline-offset:2px}
+.wrap{width:min(1240px,100% - max(10vw,32px));margin-inline:auto}
+.band{background:var(--band);color:#fff}
+.small{font-size:14px}.mute{color:var(--mute)}
+.scroll{overflow-x:auto}
+
+/* top bar */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:14px}
+.brand{font:700 19px/1 "Red Hat Display",system-ui,sans-serif;display:flex;align-items:center;gap:10px}
+.brand svg{width:26px;height:26px;flex:none}
+nav{display:flex;gap:4px;margin-inline-end:auto;margin-inline-start:-10px}
+nav a{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;text-decoration:none;color:#c9d4f5;font-weight:500;border-radius:8px}
+nav a:hover{color:#fff;background:#ffffff14}
+nav a[aria-current]{color:#fff;background:linear-gradient(#fff,#fff) bottom/100% 3px no-repeat;border-radius:0}
+nav b{background:#e0115f;color:#fff;font-size:13px;line-height:22px;min-width:22px;padding:0 6px;border-radius:11px;text-align:center;font-weight:600}
+.pick{display:flex;align-items:center;gap:8px;color:#c9d4f5;font-size:15px}
+select,input[type=search]{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 12px;font-size:16px}
+.band select{background:#15306b;color:#fff;border-color:#3c5596}
+
+/* headline band */
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;padding-block:26px 30px}
+.head p{color:#c9d4f5;max-width:62ch;margin-top:12px}
+.cta{min-height:48px;padding:0 22px;border:0;border-radius:8px;background:#e0115f;color:#fff;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.cta:hover{background:#c40d52}
+.cta.quiet{background:none;border:1px solid #6c82be}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 1px;background:#2c4380;border-top:1px solid #2c4380}
+.kpi{background:var(--band);border:0;color:#fff;text-align:start;padding:18px 20px 22px;display:grid;gap:2px;align-content:start}
+.kpi:first-child{padding-inline-start:0}.kpi:hover .kl{text-decoration:underline}
+.kl{color:#c9d4f5;font-size:15px}
+.kv{font:700 clamp(28px,3.2vw,38px)/1.1 "Red Hat Display",system-ui,sans-serif}
+.kv i{font:500 15px "Red Hat Text",system-ui,sans-serif;color:#c9d4f5;display:block;height:20px}
+.kt{height:6px;display:flex;gap:2px;margin:8px 0 6px}
+.kt s{display:block;border-radius:3px;background:#7ea4ff}.kt s+s{background:#ff5c94;min-width:6px}
+.ks{font-size:14px;color:#ffb3cd}.ks.ok{color:#c9d4f5}
+
+/* sections */
+section{padding-block:36px}section+section{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px 48px}
+.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;margin-bottom:18px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--solid);margin-inline-end:7px;vertical-align:-1px}
+.key span+span::before{background:var(--hatch)}
+:root{--hatch:repeating-linear-gradient(135deg,var(--open) 0 5px,light-dark(#f0709b,#c22c62) 5px 8px)}
+
+/* column chart */
+.plot{position:relative;height:290px;margin-inline-start:52px;margin-bottom:30px}
+.grid{position:absolute;inset-inline:0;border-top:1px solid var(--line)}
+.grid em{position:absolute;inset-inline-end:calc(100% + 8px);top:-10px;font:normal 13px/20px "Red Hat Text",system-ui,sans-serif;color:var(--mute);white-space:nowrap}
+.cols{position:absolute;inset:0;display:flex}
+.col{flex:1;border:0;background:none;padding:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.col:hover{background:var(--soft)}
+.col s,.mini s{display:block;width:min(58%,40px);background:var(--solid);transition:height .35s}
+.col s:first-of-type,.mini s:first-child{border-radius:4px 4px 0 0}
+.col .o,.mini .o{background:var(--hatch);margin-bottom:2px}
+.col .o+s,.mini .o+s{border-radius:0}
+.col small{position:absolute;top:100%;margin-top:7px;font-size:13px;color:var(--mute);white-space:nowrap}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 12px;border-radius:8px;max-width:270px;visibility:hidden;white-space:pre-line}
+
+/* issue list */
+.list{list-style:none;margin:0;padding:0}
+.list li+li{border-top:1px solid var(--line)}
+.list a,.list button.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:11px 0;text-decoration:none;width:100%;border:0;background:none;text-align:start;min-height:44px;align-items:baseline}
+.list a:hover .t,.list button.row:hover .t{text-decoration:underline}
+.t{font-weight:600}.amt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.list .d{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--solid)}
+
+/* small multiples */
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.mini{border:0;background:none;padding:0;text-align:start;display:block}
+.mini b{font:700 18px "Red Hat Display",system-ui,sans-serif}.mini:hover b{text-decoration:underline}
+.mini .ch{height:110px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line);margin-top:10px}
+.mini .ch>span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.mini s{width:100%}.mini s:first-child{border-radius:3px 3px 0 0}
+.mini[aria-pressed=true] .ch{border-bottom:3px solid var(--ink)}
+
+/* bar rows */
+.hb{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:8px 0}
+.hb .tr{display:flex;gap:2px;height:16px}
+.hb .tr s{display:block;background:var(--solid);border-radius:0 4px 4px 0;transition:width .35s}
+.hb .tr s.in{border-radius:0}.hb .tr .o{background:var(--hatch)}
+.hb .amt small{font-weight:400;color:var(--opentext);display:block;font-size:13px}
+.hb .amt{text-align:end;min-width:5.4em}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:500;color:var(--mute);font-size:14px;text-align:start;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}th.n,td.n{padding-inline-end:32px}tr>:last-child{padding-inline-end:0}
+.tag{display:inline-block;font-size:13px;line-height:20px;padding:1px 8px;border-radius:5px;background:var(--soft);white-space:nowrap}
+.tag.q{background:var(--opensoft);color:var(--opentext);text-decoration:none;font-weight:500}
+button.tag{border:0;min-height:30px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--solid);font-weight:600;font-size:15px}
+
+/* questions */
+.qs{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:36px 48px;align-items:start}
+.qs .list button.row{padding:12px 12px}.qs .list button[aria-current]{background:var(--opensoft);border-radius:8px}
+.qs h2{max-width:26ch;outline:none}
+.ev{display:grid;gap:16px;margin:22px 0 28px}
+.sheet{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sheet header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:8px 14px;background:var(--soft);font-size:14px}
+.sheet header b{font-weight:600}
+.sheet table{font:14px/1.4 ui-monospace,Consolas,"Cascadia Mono",monospace}
+.sheet th,.sheet td{border:1px solid var(--line);padding:7px 12px;white-space:pre}
+.sheet tr>:first-child{border-inline-start:0}.sheet tr>:last-child{border-inline-end:0}.sheet tr:last-child td{border-bottom:0}
+.sheet td.hot{background:var(--opensoft);color:var(--opentext);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opt{border:1.5px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px;text-align:start;display:grid;gap:6px;align-content:start}
+.opt:hover{border-color:var(--solid);background:var(--soft)}
+.opt b{font-size:17px;font-weight:600;line-height:1.3}
+.opt .sug{font-size:14px;font-weight:600;color:var(--solid)}
+.opt span{font-size:15px;color:var(--mute)}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:20px 0 0;padding:6px 0}.ck input{width:22px;height:22px;accent-color:var(--solid);flex:none;margin:1px 0 0}
+.nextp{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-weight:500}
+.btn:hover{background:var(--soft)}.btn[disabled]{opacity:.45;cursor:default}
+.who{border-inline-start:0;margin-top:16px;color:var(--mute)}
+
+/* records */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 10px}
+.tools input[type=search]{flex:1 1 240px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--panel);min-height:42px;padding:0 14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+th button{border:0;background:none;padding:0;color:inherit;font:inherit;min-height:32px}th button:hover{text-decoration:underline}
+.ch code{font-size:14px;background:var(--opensoft);color:var(--opentext);white-space:pre-wrap;padding:3px 7px;margin-inline:-7px;border-radius:4px}
+.pager{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+
+/* sources */
+.srcs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px 48px;align-items:start}
+.srcs tr[data-s]{cursor:pointer}.srcs tr[data-s]:hover td{background:var(--soft)}.srcs tr.on td{background:var(--soft)}
+.srcs td button{border:0;background:none;padding:0;font-weight:600;text-align:start;min-height:24px;overflow-wrap:anywhere}
+.st{white-space:nowrap}.st::before{content:"●";margin-inline-end:6px;color:var(--solid)}
+.st.due::before{content:"◐";color:var(--mute)}.st.old{color:var(--opentext);font-weight:600}.st.old::before{content:"▲";color:var(--open)}
+
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,100% - 32px);max-height:86vh;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#050b1db3}
+.dl{padding:24px 26px 28px}.dl header{display:flex;justify-content:space-between;gap:16px;align-items:start;margin-bottom:8px}
+.dl td.n,.dl th.n{padding-inline-end:16px}.dl tr>:last-child{padding-inline-end:0}.dl tfoot td{font-weight:600;border-bottom:0}.dl h3{margin:24px 0 2px}
+#toast{position:fixed;inset-inline:16px;bottom:18px;margin-inline:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;z-index:8;visibility:hidden}
+#toast.on{visibility:visible}#toast button{min-height:40px;border:0;border-radius:7px;background:light-dark(#2c3960,#cdd7f5);color:inherit;padding:0 14px;font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:20px 90px;font-size:14px;color:var(--mute)}
+/* intro film */
+#film{position:fixed;inset:0;z-index:20;overflow:hidden;color:#fff}
+#fbg{position:absolute;inset:0;background:var(--band)}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0}
+#stage>*{position:absolute;left:0;top:0}
+#cap{font-size:66px;max-width:none;white-space:nowrap}#sub{font-size:29px;line-height:1.35;color:#c9d4f5}
+.P #cap{font-size:54px;white-space:normal;width:660px}.P #sub{font-size:27px;width:660px}
+.pc,.ft,.fr,.fq{color:#0b1533;will-change:transform,opacity}
+.pc{width:340px;height:240px;font-size:15px;--h:0}
+.pc .in{position:absolute;inset:0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 14px 34px #04102e99}
+.pc .back{inset:-30px -16px 40px 22px;background:#dfe5f3}
+.pc header{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#e9edf7;font-weight:600;white-space:nowrap}
+.pc header i{font:600 13px/20px "Red Hat Text",system-ui,sans-serif;background:#0b1f4b;color:#fff;border-radius:4px;padding:0 6px}
+.pc table{font-size:15px;width:101%}.pc td{border:1px solid #d8ddea;padding:4px 8px;white-space:nowrap;height:33px;vertical-align:middle;max-width:150px;overflow:hidden}
+.pc td:first-child{background:#f3f5fb;color:#515b78;text-align:center;font-size:13px;padding:4px 7px}.pc tr:first-child td{background:#f3f5fb;font-weight:600}
+.pc pre{margin:0;padding:12px 14px;font:15px/1.75 ui-monospace,Consolas,monospace;overflow:hidden}
+.pc mark,.fr mark{color:inherit;border-radius:4px;padding:1px 5px;margin-inline:-5px;background:rgb(224 17 95/calc(var(--h)*.2));box-shadow:0 0 0 2px rgb(224 17 95/var(--h))}
+.mail{padding:12px 16px;display:grid;gap:5px}.mail span{color:#515b78}
+.att{display:flex;gap:12px;align-items:center;border:1px solid #d8ddea;border-radius:8px;padding:10px 12px;margin-top:8px}
+.att svg{width:40px;height:50px;flex:none}
+.chat{height:100%;background:#dfe5f3;padding:10px 14px}.paper{width:236px;height:158px;transform:rotate(-2.5deg);margin:6px 0 0 34px;padding:8px 18px;font:600 27px/34px Caveat,"Segoe Script",cursive;color:#1b2f6b;background:repeating-linear-gradient(#fffef6 0 33px,#c5d0ea 33px 34px);box-shadow:0 5px 12px #04102e55}
+.ft{background:#fff;border-radius:14px;box-shadow:0 20px 50px #04102e99}
+.ft div,.fr>div{display:grid;grid-template-columns:var(--gc);gap:0 22px;padding:0 26px;align-items:center}
+.ft div{height:52px;color:#515b78;font-size:20px;border-bottom:1px solid #d8ddea}
+.fr{background:#fff;border-radius:10px;font-size:23px;line-height:1.2}.P .fr{font-size:20px}.P .ft div{font-size:18px}.P .ft div,.P .fr>div{gap:0 14px;padding:0 18px}
+.fr>div{position:absolute;inset:0}.fr .rw{font-family:ui-monospace,Consolas,monospace;font-size:.88em;white-space:pre-wrap}
+.fr mark{--h:1;display:inline-block}
+.fq{background:#fff;border-radius:18px;padding:34px 38px;box-shadow:0 30px 80px #020a20cc}
+.fq h3{font-size:38px;line-height:1.12}.fq .ab{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;font-size:21px}
+.fq .ab div{border:2px solid #d8ddea;border-radius:12px;padding:14px 18px}.fq .ab small{font-size:17px;color:#515b78;display:block}
+.fq .ab .ev2{background:#f3f5fb;border-color:#f3f5fb;font-family:ui-monospace,Consolas,monospace}.fq .ev2 small{font-family:"Red Hat Text",system-ui,sans-serif}
+.fq b{font-weight:600}.fq .sg{color:#2456c9;font-weight:600}
+.P .fq{padding:28px}.P .fq .ab{gap:14px;font-size:20px}
+#ctl{position:absolute;inset-inline:0;bottom:0;height:76px;display:flex;gap:16px;align-items:center;padding:0 max(20px,env(safe-area-inset-left,0px));background:var(--band)}
+#ctl>button{min-height:44px;border:1px solid #6c82be;border-radius:8px;background:none;color:#fff;padding:0 16px;font-weight:500;white-space:nowrap}
+#ctl>button:hover{background:#ffffff1f}#fplay{width:84px;padding:0!important}
+#segs{flex:1;display:flex;gap:6px}
+#segs button{flex:var(--w);border:0;background:none;color:#c9d4f5;padding:0;min-height:44px;text-align:start;font-size:14px;display:grid;align-content:center;gap:6px;white-space:nowrap;overflow:hidden}
+#segs button::before{content:"";height:5px;border-radius:3px;background:linear-gradient(90deg,#fff calc(var(--k)*100%),#3c5596 0)}
+#segs button:hover{color:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+footer button{min-height:44px;border:0;background:none;padding:0;color:var(--solid);font-weight:600;display:block}
+@media(max-width:860px){#segs button{font-size:0;gap:0}}
+@media(max-width:480px){#ctl{gap:10px;padding:0 14px}#ctl>button{padding:0 12px}#fplay{width:68px}}
+
+[hidden]{display:none!important}
+
+@media(max-width:980px){.two,.srcs{grid-template-columns:minmax(0,1fr)}.qs{grid-template-columns:minmax(0,1fr)}.qs>div:first-child{order:2}}
+@media(max-width:760px){.kpis,.minis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi,.kpi:first-child{padding:14px 14px 16px 0}.kpi:nth-child(2n){padding-inline-start:16px}.kpis{gap:1px}
+.head{grid-template-columns:minmax(0,1fr)}.even{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}
+nav{order:3;width:100%;margin-inline:-10px;overflow-x:auto}nav a{padding:0 10px}.brand{margin-inline-end:auto}.pick span{display:none}
+.plot{height:230px;margin-inline-start:44px}.hb{grid-template-columns:minmax(0,1fr) auto}.hb .tr{grid-column:1/-1;grid-row:2}}
+@media(max-width:480px){.col small{font-size:13px}.col:nth-child(even) small{display:none}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack td.n{display:flow-root;border:0;padding:3px 0;padding-inline-start:112px;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:104px;margin-inline-start:-112px;color:var(--mute);font-family:"Red Hat Text",system-ui,sans-serif;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="home" hidden><div class="wrap"><a href="../#offer">Back to sippurim.com</a><span>A mockup with invented data</span></div></div>
+<script>if(self===top)document.querySelector('.home').hidden=false</script>
+<div class="band">
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M1 13a12 12 0 0 1 12-12v12z" fill="#7ea4ff"/><path d="M13 1a12 12 0 0 1 0 24V13z" fill="#fff"/><path d="M13 25A12 12 0 0 1 1 13h12z" fill="#e0115f"/></svg>Orlo Supply</div>
+      <nav aria-label="Main">
+        <a href="#overview">Overview</a><a href="#questions">Questions <b id="nq"></b></a><a href="#records">Invoices</a><a href="#sources">Sources</a>
+      </nav>
+      <label class="pick" for="branch"><span>Branch</span>
+        <select id="branch" aria-label="Branch"><option value="">All branches</option><option>North</option><option>West</option><option>Central</option><option>East</option></select></label>
+    </div>
+    <div id="hero"></div>
+  </div>
+</div>
+
+<main>
+  <div id="v-overview" hidden></div>
+  <div id="v-questions" hidden></div>
+  <div id="v-records" hidden></div>
+  <div id="v-sources" hidden></div>
+</main>
+<footer><div class="wrap">This is a mockup. The company, its people, customers and every figure are invented. Answers reset when the page reloads.<button type="button" id="replay">Play the intro</button></div></footer>
+<div id="film" role="region" aria-label="Intro animation" hidden><div id="fbg"></div><div id="stage" aria-hidden="true"></div><p id="capl" class="vh" aria-live="polite"></p>
+<div id="ctl"><button type="button" id="fplay">Pause</button><div id="segs"></div><button type="button" id="fskip">Skip</button></div></div>
+<div id="tip" role="status"></div>
+<div id="toast" role="status"><span></span><button type="button">Undo</button></div>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const full=n=>(n<0?'−':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
+const short=n=>{const a=Math.abs(n),s=n<0?'−$':'$';return a>=999500?s+(a/1e6).toFixed(2)+'M':a>=1e5?s+Math.round(a/1e3)+'K':a>=1e3?s+(a/1e3).toFixed(1).replace('.0','')+'K':s+Math.round(a)};
+const words=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'];
+const plural=(n,a,b=a+'s')=>n+' '+(n===1?a:b);
+
+/* ---------- sample data: twelve full months up to last month ---------- */
+let seed=20417;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const now=new Date(), dateOf=(i,d)=>new Date(now.getFullYear(),now.getMonth()-12+i,d), DAY=864e5;
+const mon=i=>dateOf(i,1).toLocaleString('en-US',{month:'short'}), monL=i=>dateOf(i,1).toLocaleString('en-US',{month:'long'});
+const dm=d=>d.getDate()+' '+d.toLocaleString('en-US',{month:'short'})+' '+d.getFullYear();
+const p2=n=>String(n).padStart(2,'0'), ddmm=d=>p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear();
+const ago=n=>dm(new Date(+now-n*DAY));
+const BR=['North','West','Central','East'], M=[...Array(12).keys()];
+const CU=['Maple Street Deli','Riverside Kitchens','Saltbox Bakery','Nine Oaks Hotel','Quarry Grill','Tin Roof Catering','Corner Table Group','Olive Court','Lantern House','Redwood Canteen','Pebble Bay Inn','Union Yard Foods','Copper Pot Kitchens','Wren and Field','Millrace Brewery','Seven Steps School','Larkspur Cafeteria','Old Depot Market','Juniper Row','Fairway Club','Station Nine Diner','Kettle Lane','Bluefin Cafe'];
+const SHEET={North:'North sales.xlsx',West:'West sales.xlsx',Central:'Central sales FINAL.xlsx',East:'East sales.xlsx'}, ACC='Accounting export.csv', MAIL='Emailed invoices', CHAT='Photos in the branch chat';
+const F2='Central sales FINAL (2).xlsx';
+const row=(cust,br,mi,day,amt,paid,src,raw={})=>({cust,br,mi,day,amt,paid,src,raw,date:dateOf(mi,day)});
+
+const base=[], season=[.84,.8,.92,1,1.04,1.1,.98,.9,1.06,1.12,1.16,1.14], wt={North:1.2,West:1,Central:.95,East:.8};
+for(const i of M)for(const br of BR){
+  let n=Math.round(8.6*season[i]*wt[br]);if(br==='Central'&&i===11)n=4;
+  for(let k=0;k<n;k++){
+    const cust=CU[Math.floor(Math.pow(rnd(),1.55)*CU.length)], amt=Math.round((2200+Math.pow(rnd(),2.1)*21000)/10)*10;
+    const age=11-i, paid=rnd()<[.22,.62,.84,.92][age]||age>3&&rnd()<.965;
+    const s0=rnd()<.42?ACC:rnd()<.07?MAIL:SHEET[br], src=s0===MAIL&&amt/10%2?CHAT:s0, r=row(cust,br,i,1+Math.floor(rnd()*(br==='Central'&&i===11?11:27)),amt,paid,src);
+    if(src!==ACC){const a=rnd(),b=rnd(),c=rnd();
+      if(a<.16)r.raw.cust=a<.06?cust.toUpperCase():a<.11?cust.replace(' ','  ')+' ':cust+' ltd.';
+      if(b<.13)r.raw.amt=b<.07?amt.toLocaleString('de-DE')+',00':"'"+amt;
+      if(c<.11)r.raw.date=String(Math.round((Date.UTC(r.date.getFullYear(),r.date.getMonth(),r.date.getDate())-Date.UTC(1899,11,30))/DAY));}
+    if(src===MAIL||src===CHAT){delete r.raw.date;if(src===CHAT||r.raw.amt?.[0]==="'")delete r.raw.amt} /* spreadsheet quirks don't occur in PDFs or photos */
+    base.push(r);
+  }}
+
+/* ---------- open questions: each answer is a set of rows ---------- */
+const mi=m=>M.find(i=>dateOf(i,1).getMonth()===m-1), APR=mi(4), MAR=mi(3);
+const xAcc=row('Nine Oaks Hotel','West',6,14,18400,false,ACC), xSheet={...xAcc,amt:81400,src:SHEET.West};
+const f2=[['Saltbox Bakery',6200],['Olive Court',11800],['Tin Roof Catering',4900],['Maple Street Deli',9400],['Juniper Row',3700],['Union Yard Foods',12600],['Fairway Club',5300],['Copper Pot Kitchens',8100],['Wren and Field',5300]].map((x,k)=>row(x[0],'Central',11,12+k,x[1],false,F2));
+const miss=row('Corner Table Group','North',10,9,41200,false,MAIL,{amt:'see email'});
+const pay=row('Riverside Kitchens','West',8,5,32750,false,ACC);
+const bf1=[[2,11,9800],[4,20,12400],[6,3,8900],[8,17,11600],[10,22,9600]].map(x=>row('Bluefin Cafe','North',x[0],x[1],x[2],true,ACC,{cust:'Blue Fin Café Ltd'}));
+const bf2=[[3,8,10200],[5,26,13100],[7,15,9700],[9,12,10700]].map(x=>row('Bluefin Cafe','North',x[0],x[1],x[2],true,SHEET.North,{cust:'BLUEFIN CAFE (new)'}));
+const dup=row('Quarry Grill','East',9,18,24600,true,ACC), dup2={...dup,src:SHEET.East,raw:{}};
+const dt=[['Redwood Canteen',12300],['Station Nine Diner',8700],['Maple Street Deli',14100],['Kettle Lane',6400],['Pebble Bay Inn',9900],['Saltbox Bakery',7500]].map(x=>row(x[0],'East',APR,3,x[1],true,SHEET.East,{date:'03/04'}));
+const cr=row('Copper Pot Kitchens','Central',7,21,-9800,true,ACC,{amt:'(9,800)'});
+const eur=[6,13,24].map((d,k)=>row('Lantern House','East',5,d,[12900,11400,14400][k]*1.1,true,MAIL,{amt:['12,900','11,400','14,400'][k]}));
+
+/* number every invoice in date order so the evidence below matches the table */
+[...base,xAcc,...f2,miss,pay,...bf1,...bf2,dup,...dt,cr,...eur].sort((a,b)=>a.date-b.date).forEach((r,i)=>r.no=20101+i);
+xSheet.no=xAcc.no;dup2.no=dup.no;
+const sum=a=>a.reduce((s,r)=>s+r.amt,0), f2sum=sum(f2), dtsum=sum(dt), bfsum=sum(bf1)+sum(bf2);
+const topOak=Math.max(...base.filter(r=>r.cust==='Nine Oaks Hotel').map(r=>r.amt));
+const centralN=base.filter(r=>r.src===SHEET.Central).length;
+
+const Q=[
+{id:'final',br:'Central',title:'Two files are both called final. Which one is current?',name:'Two “FINAL” files for Central',tag:short(f2sum)+' of sales',who:'Lena, who runs the Central branch',
+ ev:[{src:'Shared drive, Central branch',where:'2 files',head:['File','Last saved','Rows','Newest invoice'],rows:[[SHEET.Central,ago(8),centralN,dm(new Date(Math.max(...base.filter(r=>r.src===SHEET.Central).map(r=>+r.date))))],[F2,ago(2),centralN+9,dm(f2[8].date)]],hot:['1,2']}],
+ opts:[{t:'Use FINAL (2)',rows:f2,why:'It holds every row of the first file plus nine newer ones.'},{t:'Keep using FINAL',rows:[]}],rule:'Always read the most recently saved Central file'},
+{id:'swap',br:'West',title:'Is this invoice $18,400 or $81,400?',name:'One invoice, two amounts',tag:'$63K of sales',who:'Tom in accounting, or Priya in the West branch',
+ ev:[{src:ACC,where:'Row '+(xAcc.no-20097),head:['Invoice','Customer','Amount'],rows:[[xAcc.no,'Nine Oaks Hotel','18,400']],hot:['0,2']},{src:SHEET.West,where:'Sheet “'+mon(6)+'”, row 14',head:['Invoice','Customer','Amount'],rows:[[xAcc.no,'Nine Oaks Hotel','81,400']],hot:['0,2']}],
+ opts:[{t:'$18,400, as in accounting',rows:[xAcc],why:'Two digits look swapped. This customer’s next largest invoice is '+full(topOak)+'.'},{t:'$81,400, as in the West sheet',rows:[xSheet]}],rule:'When the two disagree, trust accounting for amounts'},
+{id:'miss',br:'North',title:'The sheet says “see email”. Use the amount from the email?',name:'An amount that says “see email”',tag:'$41.2K of sales',who:'Sam in the North branch',
+ ev:[{src:SHEET.North,where:'Sheet “'+mon(10)+'”, row 22',head:['Invoice','Customer','Amount'],rows:[[miss.no,'Corner Table Group','see email']],hot:['0,2']},{src:'Emailed PDF, shared inbox',where:'Received '+dm(miss.date),head:['Invoice','Bill to','Total due'],rows:[[miss.no,'Corner Table Group','$41,200.00']],hot:['0,2']}],
+ opts:[{t:'Use $41,200 from the email',rows:[miss],why:'The PDF has the same invoice number and customer.'},{t:'Leave it out until someone confirms',rows:[]}],rule:'Fill empty amounts from a PDF with the same invoice number'},
+{id:'pay',br:'West',title:'Did this bank payment settle the Riverside invoice?',name:'A payment with no invoice number',tag:'$32.8K owed to you',who:'Tom in accounting',
+ ev:[{src:'Bank statement.pdf',where:'Page 3, line 18',head:['Date','Paid by','Reference','Amount'],rows:[[ddmm(new Date(+pay.date+38*DAY)),'RIVRSIDE KTCHNS','','32,750.00']],hot:['0,1','0,2']},{src:ACC,where:'Row '+(pay.no-20097),head:['Invoice','Customer','Amount','Status'],rows:[[pay.no,'Riverside Kitchens','32,750','Open']],hot:['0,3']}],
+ opts:[{t:'Yes, mark the invoice paid',rows:[{...pay,paid:true}],why:'The amount matches to the cent and no other open invoice has it.'},{t:'No, it is still unpaid',rows:[pay]}],rule:'Match payments by exact amount when the name is close'},
+{id:'bluefin',br:'North',title:'Are these three customers the same company?',name:'One customer, three spellings',tag:short(bfsum)+' under other names',who:'Sam in the North branch',
+ ev:[{src:'Customer names found in three files',where:'Same phone on all three',head:['Name in the file','File','Phone','Invoices'],rows:[['Bluefin Cafe',SHEET.North,'555-0142',base.filter(r=>r.cust==='Bluefin Cafe').length],['Blue Fin Café Ltd',ACC,'555-0142',bf1.length],['BLUEFIN CAFE (new)',SHEET.North,'555 0142',bf2.length]],hot:['0,0','1,0','2,0']}],
+ opts:[{t:'Yes, combine them',rows:[...bf1,...bf2],why:'They share a phone number and a delivery address.',fx:'Moves '+short(bfsum)+' of sales to Bluefin Cafe'},{t:'No, keep them apart',rows:[...bf1.map(r=>({...r,cust:r.raw.cust})),...bf2.map(r=>({...r,cust:r.raw.cust}))],fx:'Adds 2 customers'}],rule:'Combine customers that share a phone number and address'},
+{id:'dup',br:'East',title:'Is this one sale entered twice, or two sales?',name:'The same invoice in two files',tag:'$24.6K of sales',who:'Omar in the East branch',
+ ev:[{src:ACC,where:'Row '+(dup.no-20097),head:['Invoice','Customer','Date','Amount'],rows:[[dup.no,'Quarry Grill',ddmm(dup.date),'24,600']],hot:['0,0']},{src:SHEET.East,where:'Sheet “'+mon(9)+'”, row 31',head:['Invoice','Customer','Date','Amount'],rows:[['INV-'+dup.no+' ','quarry grill',ddmm(new Date(+dup.date+DAY)),'24600']],hot:['0,0']}],
+ opts:[{t:'One sale, count it once',rows:[dup],why:'The number, customer and amount match. Only the date is a day apart.'},{t:'Two separate sales',rows:[dup,dup2]}],rule:'Count an invoice once when number, customer and amount match'},
+{id:'dates',br:'East',title:'Is 03/04 the third of April or the fourth of March?',name:'Six invoices dated 03/04',tag:short(dtsum)+' between two months',who:'Omar in the East branch',
+ ev:[{src:SHEET.East,where:'Rows 40 to 45',head:['Invoice','Customer','Date','Amount'],rows:dt.map(r=>[r.no,r.cust,'03/04',r.amt.toLocaleString('en-US')]),hot:dt.map((_,i)=>i+',2')}],
+ opts:[{t:'3 April',rows:dt,why:'Elsewhere this sheet has dates such as 27/04, so the day comes first.',fx:'Puts '+short(dtsum)+' in April'},{t:'4 March',rows:dt.map(r=>({...r,mi:MAR,day:4,date:dateOf(MAR,4)})),fx:'Puts '+short(dtsum)+' in March'}],rule:'Read dates in the East sheet as day first'},
+{id:'credit',br:'Central',title:'Is this $9,800 a refund or a sale?',name:'A refund that lost its minus sign',tag:'$19.6K of sales',who:'Tom in accounting',
+ ev:[{src:ACC,where:'Row '+(cr.no-20097),head:['Invoice','Customer','Amount','Note'],rows:[[cr.no,'Copper Pot Kitchens','(9,800)','returned pallets']],hot:['0,2']},{src:SHEET.Central,where:'Sheet “'+mon(7)+'”, row 9',head:['Invoice','Customer','Amount','Note'],rows:[[cr.no,'Copper Pot Kitchens','9,800','']],hot:['0,2']}],
+ opts:[{t:'A refund, take it off sales',rows:[cr],why:'Accounting writes refunds in brackets, and the note mentions returned goods.'},{t:'A sale, add it',rows:[{...cr,amt:9800,src:SHEET.Central}]}],rule:'Treat amounts in brackets as refunds'},
+{id:'eur',br:'East',title:'Are these three invoices in dollars or euros?',name:'Three invoices with no currency',tag:'$3.9K of sales',who:'Tom in accounting',
+ ev:[{src:MAIL,where:'3 PDFs, '+monL(5),head:['Invoice','Customer','Total'],rows:eur.map(r=>[r.no,'Lantern House',r.raw.amt]),hot:['0,2','1,2','2,2']}],
+ opts:[{t:'Euros, convert at 1.10',rows:eur,why:'The order this customer sent was priced in euros. Accounting used 1.10 that month.'},{t:'Dollars, as written',rows:eur.map(r=>({...r,amt:Math.round(r.amt/1.1)}))}],rule:'Treat Lantern House totals as euros'}
+];
+
+/* ---------- state and arithmetic ---------- */
+let S={ans:{},log:[],rules:{},q:'final',br:'',find:'',show:'all',raw:false,page:0,mo:null,sort:'date',dir:-1,src:SHEET.East};
+const lateDays=r=>Math.floor((now-r.date)/DAY)-30, bucket=r=>{const l=lateDays(r);return l<=0?0:l<=30?1:l<=60?2:3};
+const baseNames=br=>new Set(base.filter(r=>!br||r.br===br).map(r=>r.cust));
+function meas(rows,br,names){const o={},add=(k,v)=>o[k]=(o[k]||0)+v,extra=new Set();
+  for(const r of rows){if(br&&r.br!==br)continue;
+    add('sales',r.amt);add('m'+r.mi,r.amt);add('b'+r.br+r.mi,r.amt);add('b'+r.br,r.amt);add('c'+r.cust,r.amt);
+    if(!r.paid){add('unpaid',r.amt);add('a'+bucket(r),r.amt);if(bucket(r)===3)add('late',r.amt);if(bucket(r))add('l'+r.cust,r.amt)}
+    if(!names.has(r.cust))extra.add(r.cust)}
+  if(extra.size)o.cust=extra.size;return o}
+/* low = true whatever the answers are, gap = depends on an open question */
+function calc(br){const names=baseNames(br),low=meas(base,br,new Set()),gap={},by={};low.cust=names.size;
+  for(const q of Q){const a=S.ans[q.id];
+    if(a!=null){const m=meas(q.opts[a].rows,br,names);for(const k in m)low[k]=(low[k]||0)+m[k];continue}
+    const ms=q.opts.map(o=>meas(o.rows,br,names));
+    for(const k of new Set(ms.flatMap(Object.keys))){const v=ms.map(m=>m[k]||0),lo=Math.min(...v),hi=Math.max(...v);
+      low[k]=(low[k]||0)+lo;if(hi-lo>.5){gap[k]=(gap[k]||0)+hi-lo;(by[k]??=[]).push(q)}}}
+  return{L:k=>low[k]||0,G:k=>gap[k]||0,by:k=>by[k]||[],keys:p=>Object.keys({...low,...gap}).filter(k=>k.startsWith(p))}}
+const openQ=br=>Q.filter(q=>S.ans[q.id]==null&&(!br||q.br===br));
+function effect(q,o){if(o.fx)return o.fx;const n=new Set(),ms=q.opts.map(x=>meas(x.rows,'',baseNames(''))),m=ms[q.opts.indexOf(o)],out=[];
+  for(const[k,l]of[['sales','sales'],['unpaid','unpaid invoices']]){const v=ms.map(x=>x[k]||0),lo=Math.min(...v),hi=Math.max(...v);if(hi-lo<1)continue;
+    const d=(m[k]||0)-lo;out.push(d>0?'adds '+short(d)+' to '+l:'adds nothing to '+l)}
+  const s=out.join(', ').replace(/adds nothing to sales, adds nothing to unpaid invoices/,'adds nothing to sales or unpaid invoices').replace(/adds (\S+) to sales, adds \1 to/,'adds $1 to sales and to');
+  return s[0].toUpperCase()+s.slice(1)}
+
+/* ---------- overview ---------- */
+const K=[['sales','Sales, last 12 months'],['unpaid','Unpaid invoices'],['late','More than 60 days late'],['cust','Active customers']];
+const kfmt=(k,n)=>k==='cust'?String(n):short(n);
+function hero(v){const el=$('#hero');if(v!=='overview'){el.innerHTML='';return}
+  const c=calc(S.br),n=openQ(S.br).length,g=c.G('sales'),pre=S.br?'In '+S.br+', ':'';
+  const nw=(S.br?words[n].toLowerCase():words[n])+' question'+(n===1?' is':'s are')+' open';
+  const h=n?pre+nw+(g?', and sales could still move by '+short(g):', but none changes total sales'):pre?S.br+' has no open questions':'Every question is answered, and all the files agree';
+  el.innerHTML=`<div class="head"><div><h1>${h}</h1><p>${n?'Blue is certain whatever the answers turn out to be. Pink depends on them, and disappears as you answer.':'New files are checked as they arrive. If something doesn’t match, a question will appear here.'}</p></div>
+  ${n?'<a class="cta" href="#questions">Answer the questions</a>':openQ('').length?'':'<button class="cta quiet" data-reset>Start the demo over</button>'}</div>
+  <div class="kpis">${K.map(([k,l])=>{const lo=c.L(k),gp=c.G(k),q=c.by(k).length;return`<button class="kpi" data-trace="${k}"><span class="kl">${l}</span><span class="kv"><i>${gp?'at least':''}</i>${kfmt(k,lo)}</span><span class="kt"><s style="width:${100*lo/(lo+gp)}%"></s>${gp?`<s style="width:${100*gp/(lo+gp)}%"></s>`:''}</span><span class="ks ${gp?'':'ok'}">${gp?(k==='cust'?'+ '+gp+' depend on ':'+ '+short(gp)+' depends on ')+plural(q,'question'):k==='unpaid'||k==='late'?'Counts payments up to '+ago(SRC.at(-1).upd):'Nothing open'}</span></button>`}).join('')}</div>`}
+const nice=x=>{const p=10**Math.floor(Math.log10(x));return[1,2,2.5,5,10].map(f=>f*p).find(s=>x/s<=5)||10*p};
+const tipTxt=(t,lo,gp,qs)=>esc(t+'\n'+full(lo)+(gp?' certain\n'+full(gp)+' depends on:\n'+qs.map(q=>'• '+q.name).join('\n'):''));
+function overview(){const c=calc(S.br),all=calc(''),max=Math.max(...M.map(i=>c.L('m'+i)+c.G('m'+i))),st=nice(max),n=Math.ceil(max/st),top=n*st;
+  const qs=openQ(S.br);
+  const bmax=Math.max(...BR.flatMap(b=>M.map(i=>all.L('b'+b+i)+all.G('b'+b+i))));
+  const hb=(l,lo,gp,mx,tip)=>`<div class="hb" data-tip="${tip}"><span>${l}</span><span class="tr"><s class="${gp?'in':''}" style="width:${88*Math.max(lo,0)/mx}%"></s>${gp?`<s class="o" style="width:${88*gp/mx}%"></s>`:''}</span><span class="amt">${short(lo)}${gp?`<small>+ ${short(gp)}</small>`:''}</span></div>`;
+  const A=['Not due yet','1 to 30 days late','31 to 60 days late','More than 60 days late'],amax=Math.max(...[0,1,2,3].map(i=>c.L('a'+i)+c.G('a'+i)));
+  const cs=c.keys('c').filter(k=>k!=='cust').map(k=>[k.slice(1),c.L(k),c.G(k),c.by(k)]).sort((a,b)=>b[1]+b[2]-a[1]-a[2]).slice(0,6),cmax=Math.max(...cs.map(x=>x[1]+x[2]));
+  const rows=[...base,...Q.flatMap(q=>S.ans[q.id]!=null?q.opts[S.ans[q.id]].rows:q.opts[0].rows.some(r=>!r.paid)||q.id==='pay'?q.opts.at(q.id==='pay'?1:0).rows:[])].filter(r=>!r.paid&&bucket(r)&&(!S.br||r.br===S.br));
+  const debt=c.keys('l').filter(k=>k!=='late').map(k=>({n:k.slice(1),lo:c.L(k),gp:c.G(k),q:c.by(k),d:Math.max(...rows.filter(r=>r.cust===k.slice(1)).map(lateDays))})).sort((a,b)=>b.lo+b.gp-a.lo-a.gp).slice(0,6);
+  $('#v-overview').innerHTML=`
+  <section><div class="wrap two"><div><div class="top"><h2>Sales by month</h2><div class="key"><span>Certain</span>${M.some(i=>c.G('m'+i))?'<span>Depends on a question</span>':''}</div></div>
+    <div class="plot">${[...Array(n+1).keys()].map(i=>`<div class="grid" style="bottom:${100*i/n}%"><em>${short(i*st).replace('$0','0')}</em></div>`).join('')}
+    <div class="cols">${M.map(i=>{const lo=c.L('m'+i),gp=c.G('m'+i);return`<button class="col" data-mo="${i}" data-tip="${tipTxt(monL(i)+' '+dateOf(i,1).getFullYear(),lo,gp,c.by('m'+i))}" aria-label="${monL(i)}: ${full(lo)} certain${gp?', '+full(gp)+' depends on a question':''}. Show invoices.">${gp?`<s class="o" style="height:${100*gp/top}%"></s>`:''}<s style="height:calc(${100*lo/top}% - ${gp?2:0}px)"></s><small>${mon(i)}</small></button>`}).join('')}</div></div>
+    <details><summary>Show the months as a table</summary><div class="scroll"><table><thead><tr><th>Month</th><th class="n">Certain</th><th class="n">Depends on a question</th></tr></thead><tbody>${M.map(i=>`<tr><td>${mon(i)} ${dateOf(i,1).getFullYear()}</td><td class="n">${full(c.L('m'+i))}</td><td class="n">${c.G('m'+i)?full(c.G('m'+i)):''}</td></tr>`).join('')}</tbody></table></div></details></div>
+   <div><h2>${qs.length?'Answer these first':S.log.length&&!S.br?'What you decided':'Nothing to answer'}</h2>${qs.length?`<ul class="list" style="margin-top:8px">${qs.slice(0,5).map(q=>`<li><a href="#questions" data-q="${q.id}"><span class="t">${esc(q.name)}</span><span class="d">${esc(q.tag)}</span></a></li>`).join('')}</ul>${qs.length>5?`<a class="more" href="#questions">See all ${qs.length}</a>`:''}`:S.log.length&&!S.br?`<ul class="list" style="margin-top:8px">${S.log.slice(0,5).map(id=>Q.find(q=>q.id===id)).map(q=>`<li><a href="#questions"><span class="t">${esc(q.name)}</span><span class="d">${esc(q.opts[S.ans[q.id]].t)}</span></a></li>`).join('')}</ul><a class="more" href="#questions">See all ${S.log.length}</a>`:`<p class="mute" style="margin-top:10px">${S.br&&openQ('').length?'Other branches still have open questions.':'All files agree with each other.'}</p>`}</div></div></section>
+  <section><div class="wrap"><div class="top"><h2>Sales by branch</h2><span class="small mute">Same scale for all four. Pick one to filter the page.</span></div>
+   <div class="minis">${BR.map(b=>`<button class="mini" data-b="${b}" aria-pressed="${S.br===b}"><b>${b}</b><br><span class="small">${short(all.L('b'+b))}${all.G('b'+b)?` <span style="color:var(--opentext)">+ ${short(all.G('b'+b))}</span>`:''}</span><span class="ch">${M.map(i=>{const lo=all.L('b'+b+i),gp=all.G('b'+b+i);return`<span data-tip="${tipTxt(b+', '+monL(i),lo,gp,all.by('b'+b+i))}">${gp?`<s class="o" style="height:${100*gp/bmax}%"></s>`:''}<s style="height:${100*lo/bmax}%"></s></span>`}).join('')}</span><span class="small mute" style="display:flex;justify-content:space-between"><span>${mon(0)}</span><span>${mon(11)}</span></span></button>`).join('')}</div></div></section>
+  <section><div class="wrap two even"><div><h2>How late the unpaid invoices are</h2><div style="margin-top:14px">${A.map((l,i)=>hb(l,c.L('a'+i),c.G('a'+i),amax,tipTxt(l,c.L('a'+i),c.G('a'+i),c.by('a'+i)))).join('')}</div>
+    <p class="small mute" style="margin-top:12px">The last bank statement is ${SRC.find(s=>s.id==='Bank statement.pdf').upd} days old, so newer payments aren’t counted yet.</p></div>
+   <div><h2>Who to call about payment</h2><table style="margin-top:6px"><thead><tr><th>Customer</th><th class="n">Days late</th><th class="n">Overdue</th></tr></thead><tbody>${debt.map(d=>`<tr><td>${esc(d.n)}${d.q.map(q=>` <a class="tag q" href="#questions" data-q="${q.id}">${q.id==='pay'?'May have paid':'Amount unclear'}</a>`).join('')}</td><td class="n">${d.d}</td><td class="n">${d.lo?full(d.lo):''}${d.gp?`${d.lo?'<br>':''}<span style="color:var(--opentext)">+ ${full(d.gp)}</span>`:''}</td></tr>`).join('')}</tbody></table></div></div></section>
+  <section><div class="wrap"><h2>Largest customers</h2><div style="margin-top:14px">${cs.map(x=>hb(esc(x[0]),x[1],x[2],cmax,tipTxt(x[0],x[1],x[2],x[3]))).join('')}</div></div></section>`}
+
+/* ---------- questions ---------- */
+const FIX=[['Customer names tidied','cust',r=>r.cust,'Capitals, double spaces and “ltd.” removed'],['Amounts rewritten as numbers','amt',r=>full(r.amt),'European commas and numbers stored as text'],['Dates rewritten','date',r=>dm(r.date),'Excel day counts turned back into dates']];
+function questions(){const op=openQ(S.br);let q=op.find(x=>x.id===S.q)||op[0];if(q)S.q=q.id;const i=op.indexOf(q);
+  const card=q?`<p class="mute small" style="margin-bottom:8px">Question ${i+1} of ${op.length}${q.br?', '+q.br+' branch':''}</p><h2 tabindex="-1" id="qt">${esc(q.title)}</h2>
+   <div class="ev">${q.ev.map(e=>`<div class="sheet"><header><b>${esc(e.src)}</b><span class="mute">${esc(e.where)}</span></header><div class="scroll" tabindex="0" role="region" aria-label="${esc(e.src)}"><table><thead><tr>${e.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${e.rows.map((r,a)=>`<tr>${r.map((x,b)=>`<td class="${e.hot.includes(a+','+b)?'hot':''}">${x===''?'(empty)':esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`).join('')}</div>
+   <div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-ans="${k}">${k?'':'<span class="sug">Suggested</span>'}<b>${esc(o.t)}</b>${o.why?`<span>${esc(o.why)}</span>`:''}<span style="color:var(--ink)">${esc(effect(q,o))}</span></button>`).join('')}</div>
+   <label class="ck" for="rule"><input type="checkbox" id="rule"><span>Do this from now on if I pick the suggestion<br><span class="mute small">${esc(q.rule)}</span></span></label>
+   <p class="who small">Not sure? Ask ${esc(q.who)}.</p>
+   <div class="nextp" style="margin-top:18px"><button class="btn" data-step="-1" ${op.length<2?'disabled':''}>Previous</button><button class="btn" data-step="1" ${op.length<2?'disabled':''}>Skip for now</button></div>`
+  :`<h2 tabindex="-1" id="qt">${S.br&&openQ('').length?'No open questions in '+S.br:'All answered'}</h2><p class="mute" style="margin:12px 0 20px">${S.br&&openQ('').length?'Choose “All branches” to see the rest.':'No figure on the overview depends on an open question any more.'}</p><a class="cta" href="#overview">See the overview</a>`;
+  const done=S.log.map(id=>Q.find(x=>x.id===id));
+  $('#v-questions').innerHTML=`<section><div class="wrap qs"><div><h3>${op.length?'Open':'Nothing open'}</h3><ul class="list" style="margin:8px -12px 0">${op.map(x=>`<li><button class="row" data-q="${x.id}" ${x===q?'aria-current="true"':''}><span class="t">${esc(x.name)}</span><span class="d">${esc(x.tag)}</span></button></li>`).join('')}</ul></div><div>${card}</div></div></section>
+  ${done.length?`<section><div class="wrap"><div class="top"><h2>Your answers</h2><button class="btn" data-reset>Start over</button></div><table class="stack"><thead><tr><th>Question</th><th>Answer</th><th>From now on</th><th></th></tr></thead><tbody>${done.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.opts[S.ans[x.id]].t)}</td><td>${S.rules[x.id]?esc(x.rule):'This time only'}</td><td><button class="btn" data-undo="${x.id}">Undo</button></td></tr>`).join('')}</tbody></table></div></section>`:''}
+  <section><div class="wrap"><h2>Fixed without asking</h2><p class="mute" style="margin:8px 0 14px;max-width:64ch">These have only one sensible reading, so nobody has to look at them. The original stays on file.</p>
+   <table class="stack"><thead><tr><th>What</th><th class="n">Times</th><th>In the file</th><th>Now</th></tr></thead><tbody>${FIX.map(([l,k,f,d])=>{const a=base.filter(r=>r.raw[k]);return`<tr><td><b style="font-weight:600">${l}</b><br><span class="small mute">${d}</span></td><td class="n">${a.length}</td><td><code>${esc(a[0].raw[k])}</code></td><td>${esc(f(a[0]))}</td></tr>`}).join('')}
+   <tr><td><b style="font-weight:600">Subtotal rows left out</b><br><span class="small mute">One a month in each branch sheet. Counting them would double those sales.</span></td><td class="n">48</td><td><code>TOTAL ${mon(0).toUpperCase()}</code></td><td>Not an invoice</td></tr></tbody></table></div></section>`}
+function answer(k){const q=Q.find(x=>x.id===S.q),op=openQ(S.br),i=op.indexOf(q);S.ans[q.id]=k;S.log.unshift(q.id);S.rules[q.id]=k===0&&$('#rule').checked;
+  S.q=(op[i+1]||op[0]).id;const left=openQ('').length;render();toast(left?'Saved. '+plural(left,'question')+' left.':'Saved. That was the last question.',q.id);
+  const t=$('#qt');t.focus({preventScroll:true});t.scrollIntoView({block:'nearest'})}
+function undo(id){delete S.ans[id];delete S.rules[id];S.log=S.log.filter(x=>x!==id);S.q=id;render();hideToast()}
+function reset(){S.ans={};S.log=[];S.rules={};S.q='final';render();hideToast();scrollTo(0,0)}
+
+/* ---------- invoices ---------- */
+const PER=20;
+function allRows(){return[...base.map(r=>({r})),...Q.flatMap(q=>{const a=S.ans[q.id];return(q.opts[a??(q.id==='pay'?1:0)].rows).map(r=>({r,q,open:a==null}))})]}
+function records(){const el=$('#v-records');
+  if(!$('#find'))el.innerHTML=`<section><div class="wrap"><h2>Invoices</h2>
+   <div class="tools"><input type="search" id="find" placeholder="Find a customer or invoice number" aria-label="Find a customer or invoice number" autocomplete="off">
+    <select id="show" aria-label="Which invoices"><option value="all">All invoices</option><option value="q">With an open question</option><option value="fix">Corrected</option><option value="unpaid">Unpaid</option></select>
+    <div class="seg" role="group" aria-label="View"><button data-raw="0">Cleaned</button><button data-raw="1">As in the file</button></div></div><div id="rt"></div></div></section>`;
+  $('#find').value=S.find;$('#show').value=S.show;$$('[data-raw]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.raw===+S.raw)));
+  const f=S.find.trim().toLowerCase();
+  let a=allRows().filter(({r,open})=>(!S.br||r.br===S.br)&&(S.mo==null||r.mi===S.mo)&&(!f||(r.cust+' '+(r.raw.cust||'')+' '+r.no).toLowerCase().includes(f))&&(S.show==='all'||S.show==='q'&&open||S.show==='fix'&&Object.keys(r.raw).length||S.show==='unpaid'&&!r.paid));
+  const by={no:x=>x.r.no,cust:x=>x.r.cust,br:x=>x.r.br,date:x=>+x.r.date,amt:x=>x.r.amt}[S.sort];a.sort((x,y)=>{const p=by(x),q=by(y);return(p<q?-1:p>q?1:y.r.no-x.r.no)*S.dir});
+  const pages=Math.max(1,Math.ceil(a.length/PER));S.page=Math.min(S.page,pages-1);const cut=a.slice(S.page*PER,S.page*PER+PER);
+  const H=(k,l,c='')=>`<th class="${c}" ${S.sort===k?`aria-sort="${S.dir>0?'ascending':'descending'}"`:''}><button data-sort="${k}">${l}${S.sort===k?(S.dir>0?' ↑':' ↓'):''}</button></th>`;
+  const cell=(r,k,v,c='')=>S.raw&&r.raw[k]!=null?`<td class="ch ${c}"><code>${esc(r.raw[k])}</code></td>`:`<td class="${c}">${v}</td>`;
+  $('#rt').innerHTML=`<p class="small mute" style="margin-bottom:6px">${plural(a.length,'invoice')}, ${full(a.reduce((s,x)=>s+x.r.amt,0))}${S.mo!=null?` in ${monL(S.mo)} <button class="tag" data-mo="">Show every month</button>`:''}</p>
+  ${a.length?`<table class="stack ${S.raw?'raw':''}"><thead><tr>${H('no','Invoice')}${H('cust','Customer')}${H('br','Branch')}${H('date','Date')}${H('amt','Amount','n')}<th>Status</th><th>File</th></tr></thead><tbody>${cut.map(({r,q,open})=>`<tr><td>${r.no}</td>${cell(r,'cust',esc(r.cust))}<td>${r.br}</td>${cell(r,'date',dm(r.date))}${cell(r,'amt',full(r.amt),'n')}<td>${open?`<a class="tag q" href="#questions" data-q="${q.id}">Open question</a>`:r.paid?'Paid':lateDays(r)>0?lateDays(r)+' days late':'Not due yet'}</td><td class="small mute">${esc(r.src)}</td></tr>`).join('')}</tbody></table>
+  <div class="pager"><button class="btn" data-pg="-1" ${S.page?'':'disabled'}>Previous</button><span>Page ${S.page+1} of ${pages}</span><button class="btn" data-pg="1" ${S.page<pages-1?'':'disabled'}>Next</button></div>`:`<p style="padding:30px 0">No invoice matches. <button class="btn" data-clear>Clear the filters</button></p>`}`}
+
+/* ---------- sources ---------- */
+const SRC=[
+{id:ACC,kind:'Weekly export',upd:3,every:7,own:'Tom, accounting',map:[['DocNo','Invoice',xAcc.no],['AcctName','Customer','Nine Oaks Hotel'],['Net','Amount','18,400'],['DocDate','Date',ddmm(xAcc.date)],['St','Paid or open','O'],['GLCode','Not used','4010']]},
+{id:SHEET.North,kind:'Excel on the shared drive',upd:2,every:7,own:'Sam, North',map:[['inv #','Invoice',miss.no],['Client','Customer','Corner Table Group'],['Total $','Amount','see email'],['when','Date',base.find(r=>r.src===SHEET.North&&r.raw.date).raw.date],['paid?','Paid or open','y'],['Column7','Not used','']]},
+{id:SHEET.West,kind:'Excel on the shared drive',upd:5,every:7,own:'Priya, West',map:[['Invoice no.','Invoice',xAcc.no],['Customer / site','Customer','Nine Oaks Hotel'],['Amt','Amount','81,400'],['Date sent','Date',ddmm(xAcc.date)],['OK','Paid or open','✓'],['Driver','Not used','Leo']]},
+{id:SHEET.Central,kind:'Excel on the shared drive',upd:8,every:7,own:'Lena, Central',map:[['No','Invoice',cr.no],['Name','Customer','Copper Pot Kitchens'],['Sum','Amount','9,800'],['Date','Date',ddmm(cr.date)],['Status','Paid or open','PAID'],['Status (old)','Not used','paid']]},
+{id:F2,kind:'Excel on the shared drive',upd:2,every:7,own:'Lena, Central',map:[['No','Invoice',f2[1].no],['Name','Customer','Olive Court'],['Sum','Amount','11,800'],['Date','Date',ddmm(f2[1].date)],['Status','Paid or open',''],['Status (old)','Not used','']]},
+{id:SHEET.East,kind:'Excel on the shared drive',upd:1,every:7,own:'Omar, East',map:[['ref','Invoice','INV-'+dup.no],['who','Customer','quarry grill'],['$$','Amount','24600'],['d/m','Date',ddmm(new Date(+dup.date+DAY))],['settled','Paid or open','yes'],['notes 2','Not used','call back Tue']]},
+{id:MAIL,kind:'PDFs in the shared inbox',upd:1,every:3,own:'Shared inbox',map:[['Invoice number','Invoice',eur[0].no],['Bill to','Customer','Lantern House'],['Total due','Amount','12,900'],['Issued','Date',dm(eur[0].date)],['Due','Payment terms','30 days']]},
+{id:CHAT,kind:'Photos of paper invoices',upd:1,every:3,own:'All branches',map:[['No.','Invoice',base.find(r=>r.src===CHAT).no],['(first line)','Customer',base.find(r=>r.src===CHAT).cust],['Total','Amount',base.find(r=>r.src===CHAT).amt.toLocaleString('en-US')],['(top right)','Date',dm(base.find(r=>r.src===CHAT).date)],['(signature)','Not used','']]},
+{id:'Bank statement.pdf',kind:'Monthly PDF',upd:39,every:31,own:'Tom, accounting',map:[['Date','Date paid',ddmm(new Date(+pay.date+38*DAY))],['Description','Customer','RIVRSIDE KTCHNS'],['Ref','Invoice',''],['Credit','Amount','32,750.00'],['Balance','Not used','208,114.20']]}];
+function sources(){const all=allRows(),s=SRC.find(x=>x.id===S.src);
+  const st=x=>x.upd<=x.every?['','Up to date']:x.upd<=x.every*1.2?['due','Due now']:['old',plural(x.upd-x.every,'day')+' overdue'];
+  const opn=x=>openQ('').filter(q=>q.ev.some(e=>e.src===x.id||e.rows.some(r=>r.includes(x.id)))).length;
+  $('#v-sources').innerHTML=`<section><div class="wrap"><h2>Where the figures come from</h2><p class="mute" style="margin:8px 0 22px;max-width:64ch">Everyone keeps their own files as they are. The dashboard reads them, and never writes to them.</p>
+  <div class="srcs"><table class="stack"><thead><tr><th>File</th><th>Updated</th><th class="n">Invoices</th><th class="n">Open questions</th></tr></thead><tbody>${SRC.map(x=>{const[c,l]=st(x),n=all.filter(a=>a.r.src===x.id).length,o=opn(x);return`<tr data-s="${esc(x.id)}" class="${x===s?'on':''}"><td><button aria-pressed="${x===s}">${esc(x.id)}</button><br><span class="small mute">${x.kind}</span></td><td><span class="st ${c}">${l}</span><br><span class="small mute">${x.upd===1?'yesterday':x.upd+' days ago'}</span></td><td class="n">${x.id.startsWith('Bank')?'payments':n}</td><td class="n">${o||''}</td></tr>`}).join('')}</tbody></table>
+  <div id="map"><h3>How “${esc(s.id)}” is read</h3><p class="small mute" style="margin:6px 0 8px">Kept by ${esc(s.own)}</p><table><thead><tr><th>Column in the file</th><th>Example</th><th>Becomes</th></tr></thead><tbody>${s.map.map(m=>`<tr><td><code>${esc(m[0])}</code></td><td class="mute">${m[2]===''?'(empty)':esc(m[2])}</td><td>${m[1]==='Not used'?'<span class="mute">Not used</span>':`<b style="font-weight:600">${m[1]}</b>`}</td></tr>`).join('')}</tbody></table></div></div></div></section>`}
+
+/* ---------- where a figure comes from ---------- */
+const DEF={sales:'Every invoice dated in the last 12 full months, with refunds taken off.',unpaid:'Every invoice with no matching payment.',late:'Unpaid invoices whose 30-day term ended more than 60 days ago.',cust:'Customers with at least one invoice in the last 12 months.'};
+function trace(k){const c=calc(S.br),t=K.find(x=>x[0]===k)[1],ok=r=>(!S.br||r.br===S.br)&&(k==='sales'||k==='cust'||!r.paid&&(k!=='late'||bucket(r)===3));
+  const set=[...base,...Q.filter(q=>S.ans[q.id]!=null).flatMap(q=>q.opts[S.ans[q.id]].rows)].filter(ok),lo=c.L(k),gp=c.G(k);let body;
+  if(k==='cust'){const sp=new Set(allRows().filter(x=>ok(x.r)).map(x=>x.r.raw.cust||x.r.cust)).size;body=`<tr><td>Different spellings in the files</td><td class="n"></td><td class="n">${sp}</td></tr><tr><td>Spellings of a name already counted</td><td></td><td class="n">−${sp-lo}</td></tr>`}
+  else{const g={};set.forEach(r=>{const x=g[r.src]??=[0,0];x[0]++;x[1]+=r.amt});const rest=lo-sum(set);body=Object.entries(g).sort((a,b)=>b[1][1]-a[1][1]).map(([s,x])=>`<tr><td>${esc(s)}</td><td class="n">${x[0]}</td><td class="n">${full(x[1])}</td></tr>`).join('')+(Math.abs(rest)>.5?`<tr><td>The certain part of open questions</td><td></td><td class="n">${full(rest)}</td></tr>`:'')}
+  const bank=k==='unpaid'||k==='late';
+  $('#dlg').innerHTML=`<div class="dl"><header><h2 id="dlgt">${t}${S.br?', '+S.br:''}</h2><button class="btn" data-close>Close</button></header><p class="mute">${DEF[k]}</p>
+  <h3>What is certain</h3><table><thead><tr><th>${k==='cust'?'Names':'File'}</th><th class="n">${k==='cust'?'':'Invoices'}</th><th class="n">${k==='cust'?'Count':'Amount'}</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td>${gp?'At least':'Total'}</td><td></td><td class="n">${k==='cust'?lo:full(lo)}</td></tr></tfoot></table>
+  ${gp?`<h3>What could add to it</h3><ul class="list">${c.by(k).map(q=>{const v=q.opts.map(o=>meas(o.rows,S.br,baseNames(S.br))[k]||0);const d=Math.max(...v)-Math.min(...v);return`<li><a href="#questions" data-q="${q.id}"><span class="t">${esc(q.name)}</span><span class="amt" style="color:var(--opentext)">+ ${k==='cust'?d:full(d)}</span></a></li>`}).join('')}</ul>`:''}
+  ${bank?`<p class="small mute" style="margin-top:18px">The last bank statement is ${SRC.at(-1).upd} days old. Payments since then aren’t counted.</p>`:''}</div>`;
+  $('#dlg').showModal()}
+
+/* ---------- wiring ---------- */
+const VIEWS={overview,questions,records,sources};
+const view=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:'overview'};
+function render(){const v=view();for(const k in VIEWS)$('#v-'+k).hidden=k!==v;
+  $$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const n=openQ('').length;$('#nq').textContent=n;$('#nq').hidden=!n;$('#branch').value=S.br;hero(v);VIEWS[v]();
+  $$('.stack').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent.replace(/ [↑↓]$/,''));$$('tbody tr',t).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});$('#tip').style.visibility='hidden'}
+let tt;function toast(m,id){const t=$('#toast');$('span',t).textContent=m;t.dataset.id=id;t.classList.add('on');clearTimeout(tt);tt=setTimeout(hideToast,7000)}
+function hideToast(){$('#toast').classList.remove('on')}
+const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
+addEventListener('hashchange',()=>{if($('#dlg').open)$('#dlg').close();render();scrollTo(0,0)});
+document.addEventListener('click',e=>{const t=e.target.closest('button,a,tr[data-s]');if(!t)return;const d=t.dataset;
+  if(t.matches('#toast button'))return undo($('#toast').dataset.id);
+  if(d.q){S.q=d.q;if(S.br&&Q.find(q=>q.id===d.q).br!==S.br)S.br='';if(t.tagName==='BUTTON'){render();$('#qt').focus({preventScroll:true});if(innerWidth<980)$('#qt').scrollIntoView({block:'center'})}return}
+  if(d.trace)return trace(d.trace);if('close'in d)return $('#dlg').close();if('reset'in d)return reset();if(d.undo)return undo(d.undo);
+  if(d.ans)return answer(+d.ans);
+  if(d.step){const o=openQ(S.br),i=o.findIndex(q=>q.id===S.q);S.q=o[(i+ +d.step+o.length)%o.length].id;render();$('#qt').focus({preventScroll:true});return}
+  if(d.b){const y=scrollY;S.br=S.br===d.b?'':d.b;S.page=0;render();scrollTo(0,y);$(`[data-b=${d.b}]`).focus({preventScroll:true});return}
+  if('mo'in d){S.mo=d.mo===''?null:+d.mo;S.page=0;if(d.mo!==''){S.find='';S.show='all'}return go('records')}
+  if(d.raw){S.raw=d.raw==='1';return render()}
+  if(d.sort){S.dir=S.sort===d.sort?-S.dir:(d.sort==='amt'||d.sort==='date'?-1:1);S.sort=d.sort;S.page=0;return render()}
+  if(d.pg){S.page+=+d.pg;render();$('#v-records').scrollIntoView();return}
+  if('clear'in d){S.find='';S.show='all';S.mo=null;S.br='';return render()}
+  const s=t.closest('tr[data-s]');if(s){S.src=s.dataset.s;render();if(innerWidth<980)$('#map').scrollIntoView({block:'nearest'})}});
+document.addEventListener('input',e=>{if(e.target.id==='find'){S.find=e.target.value;S.page=0;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='show'){S.show=e.target.value;S.page=0;render()}if(e.target.id==='branch'){S.br=e.target.value;S.page=0;render()}});
+$('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+const tip=$('#tip');
+function showTip(el,x,y){tip.textContent=el.dataset.tip;tip.style.visibility='visible';const b=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(x+14,innerWidth-b.width-8))+'px';tip.style.top=Math.max(8,y-b.height-12)+'px'}
+document.addEventListener('pointermove',e=>{const el=e.target.closest?.('[data-tip]');el?showTip(el,e.clientX,e.clientY):tip.style.visibility='hidden'});
+document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el&&el.matches(':focus-visible')){const b=el.getBoundingClientRect();showTip(el,b.left,b.top)}else tip.style.visibility='hidden'});
+/* ---------- intro film: every frame is a function of the time t, so it can be paused, scrubbed or recorded ---------- */
+const film=$('#film'),stage=$('#stage'),END=32,AT=[0,7,13.2,21.4,26.8];
+const CAP=['The numbers live in eight places','And they don’t agree','Every row is read, cleaned and lined up','When two files disagree, it asks','Then there is one dashboard'];
+const NAME=['Eight places','No agreement','Lined up','One question','One dashboard'];
+const nAll=allRows().length,nFix=base.filter(r=>Object.keys(r.raw).length).length;
+const SUBS=[[0,'Exports, spreadsheets, PDFs, emails and photos.'],[7,`Invoice ${xAcc.no} is $18,400 in one file and $81,400 in another.`],[9.4,'Two files are called FINAL. One date reads two ways.'],[11.4,'A payment has no invoice number. An amount says “see email”.'],[13.2,k=>`${Math.round(nAll*k)} invoices read, ${Math.round(nFix*k)} corrected without asking.`],[21.4,'It suggests an answer and says why. A person decides.'],[26.8,'Blue is certain. Pink is waiting for an answer.']];
+const ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,K1=(t,a,d)=>ez(Math.max(0,Math.min(1,(t-a)/d))),mx=(a,b,k)=>a+(b-a)*k;
+const rv=(r,k)=>r.raw[k]??(k==='cust'?r.cust:k==='amt'?r.amt.toLocaleString('en-US'):ddmm(r.date));
+const from=(s,n,f=()=>1)=>base.filter(r=>r.src===s&&f(r)).slice(0,n), cellH=x=>{x=String(x);return x[0]==='!'?`<mark>${esc(x.slice(1))}</mark>`:esc(x)};
+const sh=(tag,name,head,rows)=>`<div class="in"><header><i>${tag}</i><span>${name}</span></header><table>${[head,...rows].map((r,i)=>`<tr><td>${i||''}</td>${r.map(c=>`<td>${cellH(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const rN=from(SHEET.North,1,r=>r.raw.cust&&!r.raw.date)[0],rC=from(SHEET.Central,1,r=>r.raw.date)[0],rM=from(MAIL,9).sort((a,b)=>!!b.raw.amt-!!a.raw.amt)[0],rP=from(CHAT,9).sort((a,b)=>Math.abs(a.mi-5)-Math.abs(b.mi-5))[0];
+const CARD=[
+ `<div class="in"><header><i>CSV</i><span>${ACC}</span></header><pre>${['DocNo,AcctName,Net,St',...[...from(ACC,5,r=>r.mi===6),xAcc].sort((a,b)=>a.no-b.no).map(r=>`${r.no},${r.cust},${r===xAcc?'\u0001':r.amt},${r.paid?'P':'O'}`)].map(esc).join('\n').replace('\u0001','<mark>18400</mark>')}</pre></div>`,
+ sh('XLSX',SHEET.North,['inv #','Client','Total $'],[...from(SHEET.North,2,r=>r!==rN).map(r=>[r.no,rv(r,'cust'),rv(r,'amt')]),[miss.no,'Corner Table Group','!see email'],[rN.no,rv(rN,'cust'),rv(rN,'amt')],[bf2[0].no,'BLUEFIN CAFE (new)','10,200']]),
+ `<div class="in back"><header><i>XLSX</i><span>${SHEET.Central}</span></header></div>`+sh('XLSX','Central sales <mark>FINAL (2)</mark>.xlsx',['No','Name','Sum'],[...f2.slice(0,4).map(r=>[r.no,r.cust,r.amt.toLocaleString('en-US')]),['','TOTAL '+mon(11).toUpperCase(),'67,300']]),
+ `<div class="in"><header><i>EMAIL</i><span>Invoice ${rM.no} attached</span></header><div class="mail"><span>From: ${esc(rM.cust)}</span>Hi, the invoice is attached. Thanks!<div class="att"><svg viewBox="0 0 40 50"><path d="M2 2h25l11 11v35H2z" fill="#fff" stroke="#515b78" stroke-width="2"/><path d="M27 2v11h11M9 22h22M9 29h22M9 36h13" fill="none" stroke="#515b78" stroke-width="2"/></svg><div><b>invoice_${rM.no}.pdf</b><br>Total due ${esc(rv(rM,'amt'))}</div></div></div></div>`,
+ `<div class="in"><header><i>PHOTO</i><span>Branch chat, 16:42</span></header><div class="chat"><div class="paper">No. ${rP.no}<br>${esc(rP.cust)}<br>Total ${rP.amt.toLocaleString('en-US')}<br>${rP.date.getDate()} ${mon(rP.mi)}</div></div></div>`,
+ sh('XLSX',SHEET.West,['Invoice no.','Customer / site','Amt'],[...from(SHEET.West,2,r=>r.mi===6).map(r=>[r.no,rv(r,'cust'),rv(r,'amt')]),[xAcc.no,'Nine Oaks Hotel','!81,400'],...from(SHEET.West,5,r=>r.mi===6).slice(2,4).map(r=>[r.no,rv(r,'cust'),rv(r,'amt')])]),
+ sh('XLSX',SHEET.East,['ref','who','d/m'],[...dt.slice(0,3).map(r=>[r.no,r.cust,'!03/04']),['INV-'+dup.no,'quarry grill',ddmm(new Date(+dup.date+DAY))],...from(SHEET.East,1,r=>r.mi===9).map(r=>[r.no,rv(r,'cust'),rv(r,'date')])]),
+ `<div class="in"><header><i>PDF</i><span>Bank statement, page 3</span></header><pre>${[['Maple St Deli','9,400.00'],['!RIVRSIDE KTCHNS','32,750.00'],['Card fees','-118.40'],['Kettle Lane','6,400.00'],['Transfer 8841','12,100.00']].map(([a,b])=>cellH(a)+' '.repeat(34-a.replace('!','').length-b.length)+b).join('\n')}</pre></div>`];
+const R7=[[0,[xAcc.no,'Nine Oaks Hotel',ddmm(xAcc.date),'18400'],[xAcc.no,'Nine Oaks Hotel',dm(xAcc.date),'!$18,400 or $81,400?'],xAcc],
+ [1,[rN.no,rv(rN,'cust'),rv(rN,'date'),rv(rN,'amt')],[rN.no,rN.cust,dm(rN.date),full(rN.amt)],rN],
+ [2,[rC.no,rv(rC,'cust'),rv(rC,'date'),rv(rC,'amt')],[rC.no,rC.cust,dm(rC.date),full(rC.amt)],rC],
+ [6,[dt[0].no,dt[0].cust,'03/04',dt[0].amt],[dt[0].no,dt[0].cust,'!3 April or 4 March?',full(dt[0].amt)],dt[0]],
+ [3,[rM.no,rv(rM,'cust'),rv(rM,'date'),rv(rM,'amt')],[rM.no,rM.cust,dm(rM.date),full(rM.amt)],rM],
+ [4,[rP.no,rv(rP,'cust'),rP.date.getDate()+' '+mon(rP.mi),rv(rP,'amt')],[rP.no,rP.cust,dm(rP.date),full(rP.amt)],rP],
+ [7,['?','RIVRSIDE KTCHNS',ddmm(new Date(+pay.date+38*DAY)),'32,750.00'],[pay.no,pay.cust,dm(pay.date),'!$32,750, paid?'],pay]];
+const fr=(c,a)=>`<div class="${c}">${a.map(x=>`<span>${cellH(x)}</span>`).join('')}</div>`;
+stage.innerHTML=`<h2 id="cap"></h2><p id="sub"></p>${CARD.map(c=>`<div class="pc">${c}</div>`).join('')}<div class="ft"><div><span>Invoice</span><span>Customer</span><span>Date</span><span>Amount</span></div></div>
+ ${R7.map(r=>`<div class="fr">${fr('rw',r[1])}${fr('cl',r[2])}</div>`).join('')}<div class="fr gh">${fr('rw',[xAcc.no,'Nine Oaks Hotel',ddmm(xAcc.date),'81,400'])}</div>
+ <div class="fq"><h3>Is this invoice $18,400 or $81,400?</h3><div class="ab"><div class="ev2"><small>${ACC}</small>18400</div><div class="ev2"><small>${SHEET.West}</small>81,400</div><div class="o1"><span class="sg">Suggested</span><br><b>$18,400</b><small>Two digits look swapped. This customer’s next largest invoice is ${full(topOak)}.</small></div><div><br><b>$81,400</b><small>As in the West sheet.</small></div></div></div>`;
+$('#segs').innerHTML=NAME.map((n,i)=>`<button type="button" data-seg="${i}" style="--w:${(AT[i+1]||END)-AT[i]}" aria-label="Go to: ${CAP[i]}">${n}</button>`).join('');
+const pcs=$$('.pc',stage),frs=$$('.fr:not(.gh)',stage),gh=$('.gh',stage),ft=$('.ft',stage),fq=$('.fq',stage),cap=$('#cap'),subEl=$('#sub'),segs=$$('#segs button');
+const ROT=[-3,2,-1.5,3,2.5,-2,1.5,-3],DX=[0,14,-8,10,-6,8,-12,4],DY=[6,-10,14,-4,4,-8,10,-6];
+let G,T=0,playing=false,last=0,raf=0,capI=-1;
+function geo(){const bar=$('#ctl').hidden?0:76,P=innerWidth/innerHeight<.95,W=P?720:1600,H=P?1280:900,s=Math.min(innerWidth/W,(innerHeight-bar)/H);
+  stage.className=P?'P':'';stage.style.width=W+'px';stage.style.height=H+'px';
+  const ox=(innerWidth-W*s)/2,oy=(innerHeight-bar-H*s)/2;stage.style.transform=`translate(${ox}px,${oy}px) scale(${s})`;
+  const tb=P?{x:30,y:505,w:660,h:88}:{x:440,y:225,w:1100,h:76};stage.style.setProperty('--gc',P?'74px 1.15fr 1fr 1.15fr':'96px 1.2fr 1fr 1.15fr');
+  ft.style.width=tb.w+'px';ft.style.height=52+7*tb.h+6+'px';[...frs,gh].forEach(e=>{e.style.width=tb.w-8+'px';e.style.height=tb.h-4+'px'});fq.style.width=(P?660:900)+'px';
+  const vp=e=>{const r=e.getBoundingClientRect();return{x:(r.left+r.width/2-ox)/s,y:(r.bottom-10-ox*0-oy)/s,low:r.top>innerHeight-40}};
+  G={P,W,H,tb,vp,home:i=>P?{x:190+340*(i%2),y:395+248*(i>>1),s:.9}:{x:232+378*(i%4),y:400+298*(i>>2),s:1.04},dock:i=>P?{x:101+173*(i%4),y:300+113*(i>>2),s:.44}:{x:140+180*(i%2),y:290+152*(i>>1),s:.46},
+    slot:i=>({x:tb.x+tb.w/2,y:tb.y+52+tb.h*(i+.5)+2})};
+  const cols=$$('#v-overview .col');G.to=R7.map(r=>{if(/^!/.test(r[2].find(x=>/^!/.test(x))||''))return vp($('#nq'));const c=vp(cols[r[3].mi]);return c.low?vp($('.kpi')):c});G.cols=cols;G.kt=$$('.kt')}
+const put=(e,x,y,s,r,o)=>{e.style.visibility=o<.005?'hidden':'visible';e.style.opacity=o;e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg) scale(${s})`};
+function draw(t){T=t;const{P,W,H,tb}=G,gone=K1(t,28.6,1.3),i=AT.findLastIndex(a=>t>=a),a=AT[i],e=AT[i+1]||28.5;
+  if(i!==capI){capI=i;cap.textContent=CAP[i];$('#capl').textContent=CAP[i]}
+  const co=K1(t,a+(i?.05:.2),.5)*(1-K1(t,e-.35,.35)),cx=P?30:60,cy=P?40:48;cap.style.opacity=co;cap.style.transform=`translate(${cx}px,${cy+(1-K1(t,a,.6))*18}px)`;
+  const si=SUBS.findLastIndex(x=>t>=x[0]),sb=SUBS[si],se=SUBS[si+1]?.[0]??28.5,tx=sb[1];subEl.textContent=typeof tx==='function'?tx(K1(t,14,6)):tx;
+  subEl.style.opacity=K1(t,sb[0]+.25,.4)*(1-K1(t,se-.3,.3));subEl.style.transform=`translate(${cx}px,${cy+(P?(cap.offsetHeight+16):92)}px)`;
+  /* the files */
+  const FOC=[[0,5,7.2,9.2],[2,6,9.5,11.2]];
+  pcs.forEach((c,n)=>{const h=G.home(n),d=G.dock(n),inn=K1(t,.5+n*.5,1),go=K1(t,13.2+n*.06,1),ang=n*2.4,ex=h.x+Math.cos(ang)*W*.9,ey=h.y+Math.sin(ang)*H*.9+200;
+    let foc=0,dim=0;for(const[p,q,u,v]of FOC){const k=K1(t,u,.4)*(1-K1(t,v,.35));if(n===p||n===q)foc+=k;else dim+=k}
+    const hot=[0,5].includes(n)?K1(t,7.4,.4):[2,6].includes(n)?K1(t,9.7,.4):[1,7].includes(n)?K1(t,11.5,.4):0;c.style.setProperty('--h',hot*(1-go*.4));
+    const qd=K1(t,21.4,.6)*(1-K1(t,26.8,.5))*([0,5].includes(n)?0:1),drift=Math.sin(t*.9+n)*4*(1-go);c.style.zIndex=foc>.1?2:1;
+    put(c,mx(mx(ex,h.x+(P?0:DX[n]),inn),d.x,go),mx(mx(ey,h.y+DY[n],inn)+drift,d.y,go),mx(h.s*(1+foc*.09),d.s,go),mx(ROT[n]*(1-foc*.8)+(1-inn)*25,0,go),Math.min(inn*3,1)*(1-dim*.72)*(1-qd*.8)*(1-K1(t,27,.8)))});
+  /* the table and its rows */
+  const tin=K1(t,13.5,.8),tq=K1(t,21.4,.6)*(1-K1(t,27,.6));ft.style.zIndex=3;put(ft,tb.x+tb.w/2+(1-tin)*140,tb.y+(52+7*tb.h+6)/2,1,0,tin*(1-tq*.8)*(1-gone));
+  frs.forEach((f,n)=>{const r=R7[n],d=G.dock(r[0]),s=G.slot(n),ta=14.3+n*.78,k=K1(t,ta,1.2),c=K1(t,ta+1.15,.45),z=G.to[n],fl=K1(t,28.5+n*.11,1.35);f.style.zIndex=4;
+    f.children[0].style.opacity=1-c;f.children[1].style.opacity=c;f.style.boxShadow=`0 10px 26px rgb(4 16 46/${.5*(1-k)+.6*Math.sin(Math.PI*fl)})`;
+    put(f,mx(mx(d.x,s.x,k),z.x,fl),mx(mx(d.y,s.y,k)-Math.sin(Math.PI*k)*40,z.y,fl),mx(mx(.16,1,k),.05,fl),0,Math.min(1,Math.max(0,t-ta)*5)*(1-tq*.8)*(1-K1(t,29.5+n*.11,.35)))});
+  {const d=G.dock(5),s=G.slot(1),k=K1(t,14.3,1.1),m=K1(t,15.4,.35);gh.style.zIndex=3;put(gh,mx(d.x,s.x,k),mx(d.y,s.y,k)-m*tb.h*.6,mx(.16,1,k),0,Math.min(1,Math.max(0,t-14.3)*5)*(1-m))}
+  /* the question */
+  const qk=K1(t,21.7,.9)*(1-K1(t,26.8,.8)),s0=G.slot(0);fq.style.zIndex=6;put(fq,mx(s0.x,P?W/2:W/2+120,qk),mx(s0.y,P?760:505,qk),mx(.35,1,qk),0,Math.min(1,qk*2.2));
+  const rg=K1(t,23.6,.4);$('.o1',fq).style.cssText=`border-color:rgb(${mx(216,36,rg)} ${mx(221,86,rg)} ${mx(234,201,rg)});box-shadow:0 0 0 ${rg*4}px #2456c933`;
+  /* the real dashboard underneath */
+  $('#fbg').style.opacity=1-gone;const up=100*(1-K1(t,29.2,1.9));G.cols.forEach((c,n)=>c.style.clipPath=`inset(${100*(1-K1(t,29+n*.09,1.3))}% 0 -40px 0)`);G.kt.forEach(x=>x.style.clipPath=`inset(0 ${up}% 0 0)`);
+  $('#ctl').style.opacity=1-K1(t,30.6,.8);segs.forEach((b,n)=>b.style.setProperty('--k',Math.max(0,Math.min(1,(t-AT[n])/((AT[n+1]||END)-AT[n])))))}
+function tick(n){if(!playing)return;const t=T+Math.max(0,Math.min(.1,(n-last)/1e3));last=n;if(t>=END)return stop();draw(t);raf=requestAnimationFrame(tick)}
+function setPlay(p){playing=p;$('#fplay').textContent=p?'Pause':'Play';cancelAnimationFrame(raf);if(p){last=performance.now();raf=requestAnimationFrame(tick)}}
+const under=$$('body>.home,body>.band,body>main,body>footer');
+function start(){S.br='';if(view()!=='overview')history.replaceState(null,'','#overview');render();hideToast();scrollTo(0,0);document.documentElement.style.overflow='hidden';under.forEach(e=>e.inert=true);film.hidden=false;capI=-1;geo();draw(0);setPlay(true);$('#fplay').focus({preventScroll:true})}
+function stop(){setPlay(false);film.hidden=true;document.documentElement.style.overflow='';under.forEach(e=>e.inert=false);$$('.col,.kt').forEach(e=>e.style.clipPath='')}
+const seek=t=>{draw(Math.max(0,Math.min(END-.01,t)));last=performance.now()};
+$('#fplay').onclick=()=>setPlay(!playing);$('#fskip').onclick=stop;$('#replay').onclick=start;segs.forEach((b,i)=>b.onclick=()=>seek(AT[i]+.01));
+addEventListener('resize',()=>{if(!film.hidden){geo();draw(T)}});
+addEventListener('keydown',e=>{if(film.hidden)return;const i=AT.findLastIndex(a=>T>=a);
+  if(e.key==='ArrowRight'){e.preventDefault();i===AT.length-1?stop():seek(AT[i+1]+.01)}else if(e.key==='ArrowLeft'){e.preventDefault();seek(T-AT[i]>1.5?AT[i]:AT[Math.max(0,i-1)])}
+  else if(e.key===' '&&e.target.id!=='fskip'&&!e.target.dataset?.seg){e.preventDefault();setPlay(!playing)}else if(e.key==='Escape')stop()});
+/* used only to record the film as a video, frame by frame */
+addEventListener('filmframe',e=>{if(!$('#ctl').hidden){$('#ctl').hidden=true;setPlay(false);geo()}e.detail<END?draw(e.detail):stop()});
+
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const boot=d=>{if(d&&d.ans)S={...S,...d};render();if(!d?.ans&&(!location.hash||location.hash==='#intro')&&!matchMedia('(prefers-reduced-motion:reduce)').matches)(document.fonts?.ready||Promise.resolve()).then(start)};
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script>
+</body>
+</html>

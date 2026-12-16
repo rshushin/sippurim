@@ -1,5 +1,5 @@
 // Paste a Cal.com or Calendly link here and every "Book a call" button uses it.
-// While it is empty the buttons open an email to info@sippurim.com.
+// While it is empty the buttons open an email to roman.shushin@gmail.com.
 const BOOKING_URL = '';
 
 // One file per project in ./mockups/, opened by #project-<id>.
@@ -44,6 +44,22 @@ showMotion();
 /* mobile menu closes after a choice */
 const menu = $('.menu');
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
+
+/* main offer: the demo plays in place on wide screens and opens as its own page on phones */
+const phone = matchMedia('(max-width: 760px)');
+const demo = $('.demo');
+demo.addEventListener('click', (e) => {
+  track('Demo open');
+  if (isCalm()) demo.hash = 'overview';   // skips the intro film
+  if (phone.matches || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const frame = document.createElement('iframe');
+  frame.className = 'demo';
+  frame.title = 'Demo: messy files in, one dashboard out';
+  frame.src = demo.href;
+  demo.replaceWith(frame);
+  frame.focus();
+});
 
 /* project window */
 const dialog = $('#project');
@@ -105,10 +121,9 @@ $('#project-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
 /* on phones the window is a full-screen sheet: swipe down from the top to close it */
-const sheet = matchMedia('(max-width: 760px)');
 let from = null;
 dialog.addEventListener('touchstart', (e) => {
-  from = sheet.matches && e.touches.length === 1 && dialog.scrollTop <= 0 ? e.touches[0] : null;
+  from = phone.matches && e.touches.length === 1 && dialog.scrollTop <= 0 ? e.touches[0] : null;
 }, { passive: true });
 dialog.addEventListener('touchmove', (e) => {
   if (!from) return;
