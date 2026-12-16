@@ -3,10 +3,10 @@
 ## Project Overview
 Static site at **sippurim.com** serving two distinct purposes from one domain:
 
-1. **Personal practice** – the homepage (`index.html`): Roman Shushin builds AI on ERP data. First person, light, diagram-led. Six project cards, each opening a window with an animated mockup. **SupplySignal** (supplysignal.app, separate codebase) is one of the six cards, not a feature section.
+1. **Personal practice** – the homepage (`index.html`): Roman Shushin builds AI on ERP data. First person, light, diagram-led. Six project cards open a window with an animated mockup; a seventh, wide card links to the bot's page. **SupplySignal** (supplysignal.app, separate codebase) is one of the six, not a feature section.
 2. **Sippurim Bot product zone** – `Sippurim.html` (Russian-language overview), `Pricing.html`, `Refund.html`, `Privacy.html`, `Terms.html`. This is the original product the domain was registered for: a Telegram bot teaching Hebrew through 350 Israeli songs with parallel texts and a built-in dictionary. €10 one-time payment, lifetime access.
 
-No build step. HTML, CSS and plain ES modules, plus a little JS in `Pricing.html` for Paddle. Edit-and-push.
+No build step. HTML, CSS and plain ES modules. Edit-and-push.
 
 - Repo: `github.com/rshushin/sippurim` (`rshushin` is the personal GH account – switch via `gh auth status` before pushing; user also has a `romansdata` work account that will fail with "Repository not found" if active).
 - Hosting: GitHub Pages, auto-deploy on push to `main`. Custom domain via `CNAME` (sippurim.com). Live in 30–90s after push.
@@ -15,36 +15,34 @@ No build step. HTML, CSS and plain ES modules, plus a little JS in `Pricing.html
 
 Keep these separate. They have different audiences, different copy register, and different compliance constraints:
 
-- **Home page** – `index.html`, `assets/css/home.css`, `assets/js/home.js`, `assets/js/mockups/`, `share/`. English. It mentions the bot only as a small footer link to `Sippurim.html`. **Keep that link**: it is how Paddle reviewers find the legal pages.
+- **Home page** – `index.html`, `assets/css/home.css`, `assets/js/home.js`, `assets/js/mockups/`, `share/`. English. The bot is the last card in Projects and links straight to `Sippurim.html`. **Keep that card**: it is the only way from the home page to the bot's legal pages.
 - **Bot zone** – `Sippurim.html` + the four legal pages. Bilingual EN/RU. All copy refers to the bot product. Cross-linked via the pill-shaped `doc-nav` at the top of each page (Overview / Pricing / Refund / Privacy / Terms).
 
 Don't bundle both zones in one PR unless the change is purely shared infra.
 
-## Paddle billing (load-bearing – do not break)
+## Buying the bot
 
-The domain was approved by Paddle for the Sippurim Bot product. Live payments flow through `Pricing.html`:
+The site has no checkout. `#buy-now` on `Pricing.html` opens `t.me/Sippurim_Bot?start=pay`, and the bot takes the payment.
 
-- **Live client token** in the page's inline `<script>`: `live_4120ba8cd45f29fefee63668e39`. Production environment, not sandbox. This is the **client-side** token (like a Stripe publishable key) – designed to be public and already served to every visitor's browser. It can only open a checkout overlay for a `transactionId` minted server-side; it cannot create transactions, read customer data, or move money. The Paddle **API key** (`pdl_live_*` format) lives on the bot's backend, not in this repo, and must never be committed here.
-- **Deep-link flow**: the Telegram bot redirects buyers to `Pricing.html?_ptxn=<transaction_id>`. The script reads `_ptxn`, opens `Paddle.Checkout.open({ transactionId })`, and on completion redirects back to `t.me/Sippurim_Bot?start=payment_success`.
-- **Fallback**: visitors without `_ptxn` clicking `#buy-now` are bounced to `t.me/Sippurim_Bot?start=pay` so the bot can mint a transaction.
+Until 2026-12-16 `Pricing.html` also ran a Paddle checkout for links of the form `Pricing.html?_ptxn=<transaction_id>`. It was removed at the owner's request, together with the Paddle mentions in `Privacy.html`. Such a link now shows only the price page, so the bot must not send buyers there. The bot's code is in a separate codebase.
 
-**Things that will break payments – never change without coordinating with the bot codebase**:
-- Renaming `Pricing.html` (the bot deep-links to that exact path)
-- Changing the Paddle token or environment
-- Renaming or removing the `id="buy-now"` element
-- Changing the `_ptxn` URL parameter name
-- Pointing the success callback at a different URL than `t.me/Sippurim_Bot?start=payment_success`
-
-**For Paddle compliance**: keep `Pricing.html`, `Refund.html`, `Privacy.html`, `Terms.html` live at their current URLs with accurate, bilingual content. They must remain discoverable from somewhere on the site – currently via the homepage footer link "Hebrew learning bot" → `Sippurim.html` → `doc-nav`. Paddle reserves the right to spot-check; if they re-review the domain and can't find the legal pages, the merchant account is at risk.
+- Don't rename `Pricing.html`: the bot and old messages link to it.
+- Keep `Pricing.html`, `Refund.html`, `Privacy.html` and `Terms.html` live at their current URLs with accurate, bilingual content. Buyers must be able to find them: Sippurim Bot card in Projects → `Sippurim.html` → `doc-nav`.
+- The payment providers named in `Privacy.html` must match what the bot really uses.
+- Never commit payment API keys.
 
 ## Home page
 
 - **Tokens** are the custom properties at the top of `home.css`: navy text, cobalt accent `#2754c5`, button `#1e40af`, Manrope headings, DM Sans body, IBM Plex Mono labels, Assistant for Hebrew. Fonts are self-hosted in `assets/fonts/`.
 - **Headings** are two lines; the second goes in `<em>` and takes the accent.
 - **Voice**: first person singular, plain sentences under 20 words, headings under 8 words, no superlatives. Don't use: transform, revolutionize, cutting-edge, state-of-the-art, seamless, unlock, leverage, AI-powered solutions, end-to-end, 10x, game-changing, synergy, best-in-class, "use cases", "efficiency gains". Claude appears only as one of the models used; no wording that suggests a partnership.
-- **Booking**: set `BOOKING_URL` at the top of `home.js` and every booking button uses it. Until then they open an email to info@sippurim.com.
+- **Booking**: set `BOOKING_URL` at the top of `home.js` and every booking button uses it. Until then they open an email.
 - **Analytics**: `track()` in `home.js` sends events to Plausible if its script is on the page. The script is not installed.
 - **Motion**: "Pause motion" in the footer adds `html.calm`, which turns every animation off. `prefers-reduced-motion` does the same.
+
+### Main offer
+
+The section before Projects (`#offer`) shows `demo/dashboard.html`: a self-contained mockup with a 32-second intro film. It plays inside the page on wide screens and opens as its own page on phones. It always uses the light theme. All its data is invented. The cover images are `images/stills/dashboard.webp` (1680x1050) and `dashboard-phone.webp` (720x920), taken from the film at 20.8 seconds.
 
 ### Project mockups
 
@@ -67,9 +65,10 @@ One stylesheet: **`assets/css/site.css`**, used by the five bot pages only. Dark
 ```
 .
 ├── index.html              # Home page
+├── demo/dashboard.html     # Demo for the main offer
 ├── share/                  # One page per project, for link previews
 ├── Sippurim.html           # Bot overview, Russian content
-├── Pricing.html            # Bot pricing + live Paddle checkout
+├── Pricing.html            # Bot pricing, button opens the bot
 ├── Refund.html, Privacy.html, Terms.html   # Bot legal pages, bilingual
 ├── CNAME                   # sippurim.com → GitHub Pages
 ├── _config.yml             # Keeps CLAUDE.md off the public site
@@ -89,11 +88,11 @@ One stylesheet: **`assets/css/site.css`**, used by the five bot pages only. Dark
 
 ## Contact address
 
-**`info@sippurim.com`** is the only address on the site: booking emails and footer on the home page, the header button on the bot pages, and bot support, refunds and data deletion in `Refund.html` and `Privacy.html`. **Paddle and bot customers expect this address** – don't change it without updating the policy text. No personal Gmail address anywhere.
+**`roman.shushin@gmail.com`** is the only address on the site: booking emails and footer on the home page, the header button on the bot pages, and bot support, refunds and data deletion in `Refund.html` and `Privacy.html` (both languages). It replaced `info@sippurim.com` on 2026-12-16; keep that mailbox working, because earlier bot customers may still write to it. The WhatsApp number is in two links in `index.html`: the closing section and the footer.
 
 ## Conventions
 
-- **Russian content lives in `Sippurim.html`**. Marketing copy for the bot is RU only (preserves the original product positioning Paddle approved). Legal pages are bilingual EN above, `<hr>`, RU below – both must say the same thing.
+- **Russian content lives in `Sippurim.html`**. Marketing copy for the bot is RU only. Legal pages are bilingual EN above, `<hr>`, RU below – both must say the same thing.
 - **Brand name "Sippurim"** is overloaded: it's both the umbrella brand and the bot product. Context disambiguates. The header brand text always links to `index.html`; the bot is "Sippurim Bot" or "Sippurim – Hebrew Learning Hub" when disambiguation is needed.
 - **Homepage anchor links from subpages**: bot pages link back to homepage sections via `index.html#work`, `index.html#about`, `index.html#contact` – keep those IDs on the homepage sections (`#work` is Projects, `#contact` is the closing call to action).
 

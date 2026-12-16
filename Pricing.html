@@ -6,7 +6,7 @@
   <link rel="icon" type="image/png" href="/favicon.png" />
   <meta name="theme-color" content="#0a0a0b" />
   <title>Pay · Sippurim Bot</title>
-  <meta name="description" content="Lifetime access to Sippurim Bot – €10. Pay via Paddle." />
+  <meta name="description" content="Lifetime access to Sippurim Bot – €10. One-time payment." />
   <link rel="canonical" href="https://sippurim.com/Pricing.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -70,30 +70,5 @@
   </div>
 </footer>
 
-<!-- Paddle checkout (live) -->
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
-<script>
-  Paddle.Environment.set('production');
-  Paddle.Initialize({ token: 'live_4120ba8cd45f29fefee63668e39' }).then(() => {
-
-    const params  = new URLSearchParams(location.search);
-    const txnId   = params.get('_ptxn');
-    const tgId    = params.get('tg');
-
-    if (txnId) {
-      Paddle.Checkout.open({
-        transactionId : txnId,
-        onCheckoutComplete: () =>
-          location.href = 'https://t.me/Sippurim_Bot?start=payment_success'
-      });
-      return;
-    }
-
-    document.getElementById('buy-now')?.addEventListener('click', e => {
-      e.preventDefault();
-      location.href = 'https://t.me/Sippurim_Bot?start=pay';
-    });
-  });
-</script>
 </body>
 </html>
