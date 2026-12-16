@@ -42,7 +42,7 @@ Until 2026-12-16 `Pricing.html` also ran a Paddle checkout for links of the form
 
 ### Main offer
 
-The section before Projects (`#offer`) shows `demo/dashboard.html`: a self-contained mockup with a 32-second intro film. It plays inside the page on wide screens and opens as its own page on phones. It always uses the light theme. All its data is invented. The cover images are `images/stills/dashboard.webp` (1680x1050) and `dashboard-phone.webp` (720x920), taken from the film at 20.8 seconds.
+The section before Projects (`#offer`) shows `demo/dashboard.html`: a self-contained mockup with a 32-second intro film. It plays inside the page on wide screens and opens as its own page on phones. It always uses the light theme. All its data is invented. The eight sources are of eight different kinds on purpose: accounting CSV, Slack (North), SMS (West), Excel (Central), scanned PDF (East), email, WhatsApp photos, bank PDF. Their names are the `SHEET`, `ACC`, `MAIL` and `CHAT` constants, and each kind has its own quirks in the data. The cover images are `images/stills/dashboard.webp` (1680x1050) and `dashboard-phone.webp` (720x1200), taken from the film at 20.8 seconds.
 
 ### Project mockups
 

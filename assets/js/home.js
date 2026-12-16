@@ -55,7 +55,7 @@ demo.addEventListener('click', (e) => {
   e.preventDefault();
   const frame = document.createElement('iframe');
   frame.className = 'demo';
-  frame.title = 'Demo: messy files in, one dashboard out';
+  frame.title = 'Demo: from messy data to clean dashboards';
   frame.src = demo.href;
   demo.replaceWith(frame);
   frame.focus();
