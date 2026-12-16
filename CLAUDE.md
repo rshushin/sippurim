@@ -3,10 +3,10 @@
 ## Project Overview
 Static site at **sippurim.com** serving two distinct purposes from one domain:
 
-1. **AI Solutions brand landing** – the homepage (`index.html`) positions Sippurim as an umbrella brand building AI-native products. Flagship is **SupplySignal** (supplysignal.app, a separate codebase at github.com/rshushin/SupplySignal); other projects listed are contract/freelance builds (CPQ AI Assistant, Construction Supervision AI Reporter) plus the Sippurim Bot as one of the cards.
+1. **Personal practice** – the homepage (`index.html`): Roman Shushin builds AI on ERP data. First person, light, diagram-led. Six project cards, each opening a window with an animated mockup. **SupplySignal** (supplysignal.app, separate codebase) is one of the six cards, not a feature section.
 2. **Sippurim Bot product zone** – `Sippurim.html` (Russian-language overview), `Pricing.html`, `Refund.html`, `Privacy.html`, `Terms.html`. This is the original product the domain was registered for: a Telegram bot teaching Hebrew through 350 Israeli songs with parallel texts and a built-in dictionary. €10 one-time payment, lifetime access.
 
-No build step. Pure HTML + CSS + a tiny bit of JS in `Pricing.html` for Paddle. Edit-and-push.
+No build step. HTML, CSS and plain ES modules, plus a little JS in `Pricing.html` for Paddle. Edit-and-push.
 
 - Repo: `github.com/rshushin/sippurim` (`rshushin` is the personal GH account – switch via `gh auth status` before pushing; user also has a `romansdata` work account that will fail with "Repository not found" if active).
 - Hosting: GitHub Pages, auto-deploy on push to `main`. Custom domain via `CNAME` (sippurim.com). Live in 30–90s after push.
@@ -15,10 +15,10 @@ No build step. Pure HTML + CSS + a tiny bit of JS in `Pricing.html` for Paddle. 
 
 Keep these separate. They have different audiences, different copy register, and different compliance constraints:
 
-- **Brand zone** – `index.html` only. English. Positions an AI consultancy/builder. Should not pitch the bot beyond a single card linking to `Sippurim.html`. SupplySignal is the flagship surface here. **No legal links in the homepage footer** – the legal pages are bot-product specific.
+- **Home page** – `index.html`, `assets/css/home.css`, `assets/js/home.js`, `assets/js/mockups/`, `share/`. English. It mentions the bot only as a small footer link to `Sippurim.html`. **Keep that link**: it is how Paddle reviewers find the legal pages.
 - **Bot zone** – `Sippurim.html` + the four legal pages. Bilingual EN/RU. All copy refers to the bot product. Cross-linked via the pill-shaped `doc-nav` at the top of each page (Overview / Pricing / Refund / Privacy / Terms).
 
-A change is "brand zone" if it touches AI Solutions positioning, the laptop hero, or the project grid. A change is "bot zone" if it touches the bot's marketing copy, pricing, or any of the four legal pages. Don't bundle both in one PR unless the change is purely shared infra (the CSS file).
+Don't bundle both zones in one PR unless the change is purely shared infra.
 
 ## Paddle billing (load-bearing – do not break)
 
@@ -35,60 +35,66 @@ The domain was approved by Paddle for the Sippurim Bot product. Live payments fl
 - Changing the `_ptxn` URL parameter name
 - Pointing the success callback at a different URL than `t.me/Sippurim_Bot?start=payment_success`
 
-**For Paddle compliance**: keep `Pricing.html`, `Refund.html`, `Privacy.html`, `Terms.html` live at their current URLs with accurate, bilingual content. They must remain discoverable from somewhere on the site – currently via homepage Sippurim card → `Sippurim.html` → `doc-nav`. Paddle reserves the right to spot-check; if they re-review the domain and can't find the legal pages, the merchant account is at risk.
+**For Paddle compliance**: keep `Pricing.html`, `Refund.html`, `Privacy.html`, `Terms.html` live at their current URLs with accurate, bilingual content. They must remain discoverable from somewhere on the site – currently via the homepage footer link "Hebrew learning bot" → `Sippurim.html` → `doc-nav`. Paddle reserves the right to spot-check; if they re-review the domain and can't find the legal pages, the merchant account is at risk.
 
-## Design system
+## Home page
 
-One shared stylesheet: **`assets/css/site.css`**. All pages link to it. Do not reintroduce per-page inline styles – single source of truth.
+- **Tokens** are the custom properties at the top of `home.css`: navy text, cobalt accent `#2754c5`, button `#1e40af`, Manrope headings, DM Sans body, IBM Plex Mono labels, Assistant for Hebrew. Fonts are self-hosted in `assets/fonts/`.
+- **Headings** are two lines; the second goes in `<em>` and takes the accent.
+- **Voice**: first person singular, plain sentences under 20 words, headings under 8 words, no superlatives. Don't use: transform, revolutionize, cutting-edge, state-of-the-art, seamless, unlock, leverage, AI-powered solutions, end-to-end, 10x, game-changing, synergy, best-in-class, "use cases", "efficiency gains". Claude appears only as one of the models used; no wording that suggests a partnership.
+- **Booking**: set `BOOKING_URL` at the top of `home.js` and every booking button uses it. Until then they open an email to info@sippurim.com.
+- **Analytics**: `track()` in `home.js` sends events to Plausible if its script is on the page. The script is not installed.
+- **Motion**: "Pause motion" in the footer adds `html.calm`, which turns every animation off. `prefers-reduced-motion` does the same.
 
-- **Palette**: dark monochrome. `--bg #0a0a0b`, `--surface #15151a`, `--text #efeee8`, `--accent #f5f4ee`. Borders `--border #232329`. The accent is warm off-white, not pure white.
-- **Fonts** (Google Fonts, loaded once per page):
-  - **IBM Plex Sans** – `h1` and `.doc-title`. Weight 400.
-  - **Space Grotesk** – `h2`, `h3`, header brand. Weight 400 for headings, 600 for brand.
-  - **Inter** – body text and UI chrome. Weight 400/500.
-- **Components**: `.pill` (CTA, white-on-dark), `.pill.ghost` (outline variant), `.card` (project grid + features), `.doc-nav` (pill-tab nav for bot pages, `.current` highlights the active page), `.buy-callout` (price + CTA panel), `.lang-tag` (EN/RU section labels in legal pages).
-- **Sticky header**: blurred background, brand left, optional nav center, single pill CTA right.
-- **Responsive**: single breakpoint at `max-width: 900px`. Header nav hides on mobile (no hamburger – intentional, the homepage anchor links aren't critical paths). Grids collapse to single column. Doc-nav becomes horizontally scrollable.
+### Project mockups
+
+`assets/js/mockups/player.js` plays a project file; `timeline.js` is the animation engine. Every visual is a function of time, so any frame can be shown on its own. Styles are in `assets/css/mockups.css`. All of it loads only when a project opens.
+
+To add a project:
+1. Write `assets/js/mockups/<id>.js` (copy an existing one: texts, scenes with captions, `build`). It is drawn at 560x400, and at 340x460 on phones (`narrow`).
+2. Add the id to `PROJECTS` in `home.js` and a card to `index.html` linking to `#project-<id>`.
+3. Save a still of the last frame as `images/stills/<id>.webp` (840x600) and a preview image as `images/og/<id>.png` (1200x630).
+4. Copy a file in `share/` and change its texts. `sippurim.com/share/<id>.html` is the link to paste in LinkedIn or a message: it shows the project's own preview image and then opens the project. Plain `/#project-<id>` links also work, but always show the general preview.
+
+Never put client names, logos, real part numbers, prices or screenshots in a mockup, card or commit.
+
+## Bot pages
+
+One stylesheet: **`assets/css/site.css`**, used by the five bot pages only. Dark monochrome, IBM Plex Sans / Space Grotesk / Inter from Google Fonts, pill buttons, `doc-nav` tabs, one breakpoint at 900px. No per-page inline styles.
 
 ## File map
 
 ```
 .
-├── index.html              # Brand landing (AI Solutions)
+├── index.html              # Home page
+├── share/                  # One page per project, for link previews
 ├── Sippurim.html           # Bot overview, Russian content
 ├── Pricing.html            # Bot pricing + live Paddle checkout
-├── Refund.html             # 14-day refund policy, bilingual
-├── Privacy.html            # Privacy policy, bilingual
-├── Terms.html              # Terms of service, bilingual
+├── Refund.html, Privacy.html, Terms.html   # Bot legal pages, bilingual
 ├── CNAME                   # sippurim.com → GitHub Pages
+├── _config.yml             # Keeps CLAUDE.md off the public site
 ├── assets/
-│   ├── css/
-│   │   ├── site.css        # Shared design system – single source of truth
-│   │   └── main.css        # Legacy template CSS – NOT linked from new pages, kept for safety
-│   ├── js/                 # Legacy jquery/util scripts – NOT loaded by new pages
-│   ├── sass/               # Legacy
-│   └── webfonts/           # Legacy fontawesome
-├── images/
-│   ├── supplysignal-hero.png  # Homepage laptop screenshot (16:9, cropped to 16:10 in CSS)
-│   └── banner.jpg, pic*.jpg   # Legacy template images, unused by new pages
-├── LICENSE.txt
-└── README.txt
+│   ├── css/home.css, mockups.css   # Home page
+│   ├── css/site.css                # Bot pages
+│   ├── js/home.js, mockups/        # Home page
+│   └── fonts/                      # Self-hosted fonts (all SIL Open Font License)
+└── images/
+    ├── mark.svg            # Logo for the home page
+    ├── stills/, og/        # Project stills and preview images
+    └── logo.png            # Logo for the bot pages
 ```
 
-**Legacy files** (`assets/css/main.css`, `assets/js/*`, old template images) are not referenced by any current page. Kept on disk in case external links or search-engine cached pages still reference them. Safe to remove if disk space ever matters, but no upside today.
+**Legacy files** (`assets/css/main.css`, the jQuery files in `assets/js/`, `assets/sass/`, `assets/webfonts/`, `images/banner.jpg`, `images/pic*.jpg`, `images/supplysignal-*.png`) are not referenced by any current page. Kept on disk in case external links or search-engine cached pages still reference them. Safe to remove if disk space ever matters, but no upside today.
 
-## Contact addresses (don't confuse them)
+## Contact address
 
-- **`roman.shushin@gmail.com`** – appears in every page header as `Get in touch`. For AI Solutions / consulting inquiries.
-- **`info@sippurim.com`** – appears in `Refund.html` and `Privacy.html` body copy only. For Sippurim Bot customer support / refund requests / data-deletion requests. **This is the address Paddle and customers expect for the bot product** – do not consolidate to roman.shushin without updating the policy text.
+**`info@sippurim.com`** is the only address on the site: booking emails and footer on the home page, the header button on the bot pages, and bot support, refunds and data deletion in `Refund.html` and `Privacy.html`. **Paddle and bot customers expect this address** – don't change it without updating the policy text. No personal Gmail address anywhere.
 
 ## Conventions
 
 - **Russian content lives in `Sippurim.html`**. Marketing copy for the bot is RU only (preserves the original product positioning Paddle approved). Legal pages are bilingual EN above, `<hr>`, RU below – both must say the same thing.
 - **Brand name "Sippurim"** is overloaded: it's both the umbrella brand and the bot product. Context disambiguates. The header brand text always links to `index.html`; the bot is "Sippurim Bot" or "Sippurim – Hebrew Learning Hub" when disambiguation is needed.
-- **No personal-name copy** in user-facing text (removed in May 2026). The brand is "Sippurim", not "Roman Shushin". Personal name only appears in `roman.shushin@gmail.com` mailto links and the GH account.
-- **Email never as display text** – only as `mailto:` href. The visible CTA always reads "Get in touch" (header) or contextual ("Купить", "Visit site", etc.).
-- **Homepage anchor links from subpages**: bot pages link back to homepage sections via `index.html#work`, `index.html#about`, `index.html#contact` – these work because the homepage uses those IDs on its sections.
+- **Homepage anchor links from subpages**: bot pages link back to homepage sections via `index.html#work`, `index.html#about`, `index.html#contact` – keep those IDs on the homepage sections (`#work` is Projects, `#contact` is the closing call to action).
 
 ## Deployment
 
@@ -102,8 +108,7 @@ GitHub Pages redeploys automatically. Hard refresh (`Ctrl+Shift+R`) to bypass br
 
 **Pre-push check**: `gh auth status` should show `rshushin` as Active. If `romansdata` is active, switch with `gh auth switch --user rshushin` – wrong account fails with "Repository not found" and the message doesn't make the cause obvious.
 
-## What's planned / what's not
+## Constraints
 
-- This site is intentionally minimal. No analytics, no cookie banner, no newsletter signup. If the bot ever needs an analytics setup, it should go into the bot zone only (not the brand homepage).
-- The two locked project cards (CPQ AI Assistant, Construction Supervision AI Reporter) are non-clickable placeholders. They name client work under NDA – names of the actual client companies (Camtek for CPQ, Maguf Engineering for construction) must not appear in any committed file.
-- SupplySignal positioning on the homepage is curated. Do not auto-sync from SupplySignal's own marketing copy – this is the *brand* view, not the *product* view. Detail goes on supplysignal.app, not here.
+- No cookie banner and no newsletter. Analytics, if added, must be cookie-free.
+- Client projects are described anonymously. Client company names must not appear in any committed file, including this one. This repository is public.
