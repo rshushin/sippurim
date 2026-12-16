@@ -79,7 +79,8 @@ One stylesheet: **`assets/css/site.css`**, used by the five bot pages only. Dark
 │   ├── js/home.js, mockups/        # Home page
 │   └── fonts/                      # Self-hosted fonts (all SIL Open Font License)
 └── images/
-    ├── mark.svg            # Logo for the home page
+    ├── mark.svg            # Logo for the home page (original green)
+    ├── roman.webp          # Photo in About
     ├── stills/, og/        # Project stills and preview images
     └── logo.png            # Logo for the bot pages
 ```
