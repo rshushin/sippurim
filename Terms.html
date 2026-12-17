@@ -3,6 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- analytics: the same block is on every page; tools/project-pages.mjs copies it from index.html -->
+  <script>
+    // no data from local previews or from the demo while it plays inside the home page
+    window['ga-disable-G-PNE84EDLBW'] = !/(^|\.)sippurim\.com$/.test(location.hostname) || self !== top;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // no advertising use anywhere; no analytics cookies in the EEA, the UK and Switzerland
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'] });
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNE84EDLBW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-PNE84EDLBW');
+  </script>
+  <!-- /analytics -->
   <link rel="icon" type="image/png" href="/favicon.png" />
   <meta name="theme-color" content="#0a0a0b" />
   <title>Terms of Service · Sippurim Bot</title>

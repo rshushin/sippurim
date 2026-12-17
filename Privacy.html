@@ -3,6 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- analytics: the same block is on every page; tools/project-pages.mjs copies it from index.html -->
+  <script>
+    // no data from local previews or from the demo while it plays inside the home page
+    window['ga-disable-G-PNE84EDLBW'] = !/(^|\.)sippurim\.com$/.test(location.hostname) || self !== top;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // no advertising use anywhere; no analytics cookies in the EEA, the UK and Switzerland
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'] });
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNE84EDLBW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-PNE84EDLBW');
+  </script>
+  <!-- /analytics -->
   <link rel="icon" type="image/png" href="/favicon.png" />
   <meta name="theme-color" content="#0a0a0b" />
   <title>Privacy Policy · Sippurim Bot</title>
@@ -45,7 +65,7 @@
 
     <div class="doc-body">
       <span class="lang-tag">EN</span>
-      <p>We respect your privacy. We collect and store only the following data:</p>
+      <p>We respect your privacy. In the Telegram bot we collect and store only the following data:</p>
       <ul>
         <li>Your Telegram user ID (to unlock premium features);</li>
         <li>Payment confirmation ID (to verify purchases).</li>
@@ -53,16 +73,22 @@
       <p>No card or billing details pass through or are stored on our servers; payments are processed entirely by PayPal or CryptoBot. We will never sell or share your data with third parties except when legally required.</p>
       <p>You may request deletion of your data at any time by emailing <a href="mailto:roman.shushin@gmail.com">roman.shushin@gmail.com</a>.</p>
 
+      <p><strong>This website.</strong> sippurim.com uses Google Analytics to count visits and see which pages people read. It records the pages you open, the buttons you click, your approximate location, and your device and browser. It stores cookies in your browser to recognise repeat visits. We set no analytics cookies for visitors from the European Economic Area, the United Kingdom and Switzerland. Google processes this data for us. We don't use it for advertising and we don't sell it.</p>
+      <p>Read <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from sites like this one</a>, or switch Google Analytics off with <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google's browser add-on</a>.</p>
+
       <hr />
 
       <span class="lang-tag">RU</span>
-      <p>Мы уважаем вашу конфиденциальность. Мы храним только:</p>
+      <p>Мы уважаем вашу конфиденциальность. В Telegram-боте мы храним только:</p>
       <ul>
         <li>ID вашего Telegram-аккаунта (для открытия премиума);</li>
         <li>ID платежа (для проверки покупки).</li>
       </ul>
       <p>Данные карт и платёжных систем не проходят через наши серверы; обработку выполняют PayPal или CryptoBot. Мы не продаём и не передаём вашу информацию третьим лицам, за исключением требований закона.</p>
       <p>Вы можете запросить удаление своих данных, написав на <a href="mailto:roman.shushin@gmail.com">roman.shushin@gmail.com</a>.</p>
+
+      <p><strong>Этот сайт.</strong> На sippurim.com работает Google Analytics: он считает посещения и показывает, какие страницы читают. Он записывает открытые страницы, нажатия кнопок, примерное местоположение, устройство и браузер. Чтобы узнавать повторные визиты, он сохраняет файлы cookie в вашем браузере. Для посетителей из Европейской экономической зоны, Великобритании и Швейцарии мы такие cookie не сохраняем. Эти данные обрабатывает для нас Google. Мы не используем их для рекламы и не продаём.</p>
+      <p>Узнайте, <a href="https://policies.google.com/technologies/partner-sites?hl=ru" target="_blank" rel="noopener">как Google использует данные с таких сайтов</a>, или отключите Google Analytics <a href="https://tools.google.com/dlpage/gaoptout?hl=ru" target="_blank" rel="noopener">с помощью расширения Google</a>.</p>
     </div>
 
   </div>
