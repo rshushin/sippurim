@@ -22,7 +22,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, 
 const home = readFileSync('index.html', 'utf8').replace(/\r\n/g, '\n');
 const cut = (from, to) => { const i = home.indexOf(from), j = home.indexOf(to, i); if (i < 0 || j < 0) throw new Error('not found in index.html: ' + from); return home.slice(i, j + to.length); };
 // parts shared with the home page, with links that work from a subfolder
-const shared = (html) => html.replace(/href="#/g, 'href="/#').replace(/src="images\//g, 'src="/images/').replace(/<a class="(btn[^"]*)" data-book="[^"]*" href="[^"]*"/g, '<a class="$1" href="/#contact"').replace(/ class="wrap rise"/g, ' class="wrap"');
+const shared = (html) => html.replace(/href="#/g, 'href="/#').replace(/src="images\//g, 'src="/images/').replace(/ data-book="[^"]*"/g, '').replace(/ class="wrap rise"/g, ' class="wrap"');
 const header = shared(cut('<header class="nav">', '</header>'));
 const analytics = cut('  <!-- analytics:', '<!-- /analytics -->');
 const footer = shared(cut('<footer>', '</footer>'));

@@ -1,8 +1,3 @@
-// Paste a Cal.com or Calendly link here and every "Book a call" button uses it.
-// While it is empty the buttons open an email. The address is put together here, so robots don't find it in the page.
-const BOOKING_URL = '';
-const EMAIL = ['roman.shushin', 'gmail.com'].join('@');
-
 // One file per project in ./mockups/, opened by #project-<id>, and its own page in projects/.
 const PROJECTS = {
   cpq: 'sap-cpq-assistant',
@@ -22,13 +17,7 @@ const isCalm = () => reduced.matches;
 // Sends an event to Google Analytics.
 const track = (name, props) => { if (window.gtag) window.gtag('event', name, props); };
 
-/* booking */
-document.querySelectorAll('[data-book]').forEach((a) => {
-  a.href = BOOKING_URL || `mailto:${EMAIL}?subject=Book%20a%2030-minute%20call`;
-  if (BOOKING_URL) { a.target = '_blank'; a.rel = 'noopener'; }
-  a.addEventListener('click', () => track('booking_click', { place: a.dataset.book }));
-});
-
+document.querySelectorAll('[data-book]').forEach((a) => a.addEventListener('click', () => track('booking_click', { place: a.dataset.book })));
 document.querySelectorAll('a[href*="wa.me/"]').forEach((a) => a.addEventListener('click', () => track('whatsapp_click')));
 
 /* sections fade up as they come into view; without this script they are simply visible */
