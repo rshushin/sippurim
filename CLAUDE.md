@@ -3,7 +3,7 @@
 ## Project Overview
 Static site at **sippurim.com** serving two distinct purposes from one domain:
 
-1. **Personal practice** – the homepage (`index.html`): Roman Shushin builds AI on ERP data. First person, light, diagram-led. Six project cards open a window with an animated mockup; a seventh, wide card links to the bot's page. **SupplySignal** (supplysignal.app, separate codebase) is one of the six, not a feature section.
+1. **Personal practice** – the homepage (`index.html`): Roman Shushin builds AI on ERP data. First person, light, diagram-led. Seven project cards open a window with an animated mockup; an eighth, wide card links to the bot's page. **SupplySignal** (supplysignal.app, separate codebase) is one of the seven, not a feature section.
 2. **Sippurim Bot product zone** – `Sippurim.html` (Russian-language overview), `Pricing.html`, `Refund.html`, `Privacy.html`, `Terms.html`. This is the original product the domain was registered for: a Telegram bot teaching Hebrew through 350 Israeli songs with parallel texts and a built-in dictionary. €10 one-time payment, lifetime access.
 
 No build step. HTML, CSS and plain ES modules. Edit-and-push.
@@ -15,7 +15,7 @@ No build step. HTML, CSS and plain ES modules. Edit-and-push.
 
 Keep these separate. They have different audiences, different copy register, and different compliance constraints:
 
-- **Home page** – `index.html`, `assets/css/home.css`, `assets/js/home.js`, `assets/js/mockups/`, `share/`. English. The bot is the last card in Projects and links straight to `Sippurim.html`. **Keep that card**: it is the only way from the home page to the bot's legal pages.
+- **Home page** – `index.html`, `assets/css/home.css`, `assets/js/home.js`, `assets/js/mockups/`, `projects/`. English. The bot is the last card in Projects and links straight to `Sippurim.html`. **Keep that card**: it is the only way from the home page to the bot's legal pages.
 - **Bot zone** – `Sippurim.html` + the four legal pages. Bilingual EN/RU. All copy refers to the bot product. Cross-linked via the pill-shaped `doc-nav` at the top of each page (Overview / Pricing / Refund / Privacy / Terms).
 
 Don't bundle both zones in one PR unless the change is purely shared infra.
@@ -40,6 +40,12 @@ Until 2026-12-16 `Pricing.html` also ran a Paddle checkout for links of the form
 - **Analytics**: `track()` in `home.js` sends events to Plausible if its script is on the page. The script is not installed.
 - **Motion**: "Pause motion" in the footer adds `html.calm`, which turns every animation off. `prefers-reduced-motion` does the same.
 
+### Hero drawing
+
+Three layers, from the bottom: "Your ERP" (logos of SAP, NetSuite, Priority, Odoo, Salesforce), "How the work really runs", "What your team gets". `tools/hero-stack.py` draws it into `index.html` between the `stack` markers, so change the script and run it again instead of editing the SVG. The two callouts beside it are plain HTML in the same block. Styles are `.stack`, `.note` and `.iso` in `home.css`.
+
+The logos are in `images/logos/` and belong to their owners. They show which systems the practice works with, not a partnership; the footer says so. Keep that line as long as the logos are there, and update it when a logo is added or removed.
+
 ### Main offer
 
 The section before Projects (`#offer`) shows `demo/dashboard.html`: a self-contained mockup with a 32-second intro film. It plays inside the page on wide screens and opens as its own page on phones. It always uses the light theme. All its data is invented. The eight sources are of eight different kinds on purpose: accounting CSV, Slack (North), SMS (West), Excel (Central), scanned PDF (East), email, WhatsApp photos, bank PDF. Their names are the `SHEET`, `ACC`, `MAIL` and `CHAT` constants, and each kind has its own quirks in the data. The cover images are `images/stills/dashboard.webp` (1680x1050) and `dashboard-phone.webp` (720x1200), taken from the film at 20.8 seconds.
@@ -50,13 +56,27 @@ The section before Projects (`#offer`) shows `demo/dashboard.html`: a self-conta
 
 To add a project:
 1. Write `assets/js/mockups/<id>.js` (copy an existing one: texts, scenes with captions, `build`). It is drawn at 560x400, and at 340x460 on phones (`narrow`).
-2. Add the id to `PROJECTS` in `home.js` and a card to `index.html` linking to `#project-<id>`.
+2. Add the id to `PROJECTS` in `home.js` and a card to `index.html` with `href="projects/<file>.html" data-project="<id>"`.
 3. Save a still of the last frame as `images/stills/<id>.webp` (840x600) and a preview image as `images/og/<id>.png` (1200x630).
-4. Copy a file in `share/` and change its texts. `sippurim.com/share/<id>.html` is the link to paste in LinkedIn or a message: it shows the project's own preview image and then opens the project. Plain `/#project-<id>` links also work, but always show the general preview.
+4. Add a line to `PAGES` in `tools/project-pages.mjs` (file name, page title, description, the card's sentence) and run `node tools/project-pages.mjs` from the repo root.
+
+**Project pages** (`projects/*.html`) are written by that script from the same texts as the pop-ups, so don't edit them by hand. Run it again after changing a project's texts or the home page's header, closing section or footer. It also writes `sitemap.xml`. On the home page a click on a card opens the animation; search engines, new tabs and "Open as a page" get the page. The page is the link to paste in LinkedIn or a message, because it carries the project's own preview image. `share/*.html` are the older links for that. They still open the animation; add no new ones.
+
+**Content factory** (`content.js`) follows the real system: Notion is the editorial calendar and control panel, the team approves by setting a post's status to Ready or Regenerate, and an n8n workflow publishes the ready posts every morning. The last scene copies the shape of that workflow. Headlines, scores and dates are invented.
 
 Never put client names, logos, real part numbers, prices or screenshots in a mockup, card or commit.
 
+### Search engines and AI assistants
+
+- Text must be in the HTML, not only in a script. That is why the project pages exist.
+- Page titles say what is done and on which system ("AI for SAP, NetSuite and Priority ERP"), under 60 characters. Descriptions stay under 160.
+- Don't make extra pages for variations of the same search. Google treats that as spam. Add a page only for a real project or a real subject.
+- No `llms.txt` and no FAQ markup: Google ignores the first and stopped showing FAQ results in May 2026 (its "Optimizing your website for generative AI features" guide says so). The visible questions stay because people read them.
+- `demo/dashboard.html` and `share/` are `noindex` on purpose.
+
 ## Bot pages
+
+The bot's picture (`images/stills/bot.webp`, and `bot-tall.webp` for the wide card) is a redrawn screen of the real bot. Its source is `tools/bot-card.html`. Don't replace it with a screenshot that shows an artist or cover art.
 
 One stylesheet: **`assets/css/site.css`**, used by the five bot pages only. Dark monochrome, IBM Plex Sans / Space Grotesk / Inter from Google Fonts, pill buttons, `doc-nav` tabs, one breakpoint at 900px. No per-page inline styles.
 
@@ -66,12 +86,14 @@ One stylesheet: **`assets/css/site.css`**, used by the five bot pages only. Dark
 .
 ├── index.html              # Home page
 ├── demo/dashboard.html     # Demo for the main offer
-├── share/                  # One page per project, for link previews
+├── projects/               # One page per project, written by tools/project-pages.mjs
+├── share/                  # Older project links, kept working
 ├── Sippurim.html           # Bot overview, Russian content
 ├── Pricing.html            # Bot pricing, button opens the bot
 ├── Refund.html, Privacy.html, Terms.html   # Bot legal pages, bilingual
 ├── CNAME                   # sippurim.com → GitHub Pages
-├── _config.yml             # Keeps CLAUDE.md off the public site
+├── _config.yml             # Keeps CLAUDE.md and tools/ off the public site
+├── tools/                  # hero-stack.py, project-pages.mjs, bot-card.html
 ├── assets/
 │   ├── css/home.css, mockups.css   # Home page
 │   ├── css/site.css                # Bot pages
@@ -80,6 +102,7 @@ One stylesheet: **`assets/css/site.css`**, used by the five bot pages only. Dark
 └── images/
     ├── mark.svg            # Logo for the home page (original green)
     ├── roman.webp          # Photo in About
+    ├── logos/              # ERP vendor logos in the hero
     ├── stills/, og/        # Project stills and preview images
     └── logo.png            # Logo for the bot pages
 ```

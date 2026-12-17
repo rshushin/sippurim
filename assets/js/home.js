@@ -3,7 +3,7 @@
 const BOOKING_URL = '';
 
 // One file per project in ./mockups/, opened by #project-<id>.
-const PROJECTS = ['cpq', 'sales', 'priority', 'knowledge', 'construction', 'supplysignal'];
+const PROJECTS = ['cpq', 'sales', 'priority', 'knowledge', 'construction', 'supplysignal', 'content'];
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement;
@@ -61,7 +61,12 @@ demo.addEventListener('click', (e) => {
   frame.focus();
 });
 
-/* project window */
+/* project window: cards link to the project's own page, and here they open its animation instead */
+document.querySelectorAll('[data-project]').forEach((a) => a.addEventListener('click', (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  location.hash = 'project-' + a.dataset.project;
+}));
 const dialog = $('#project');
 let player = null, styles = null, wanted = null;
 
@@ -89,10 +94,10 @@ async function openProject(id) {
     h.textContent = name; p.textContent = text;
     return [h, p];
   }));
-  if (project.link) {
+  for (const [href, text] of [project.link, [$(`.card[data-project="${id}"]`).href, 'Open as a page']].filter(Boolean)) {
     const a = document.createElement('a');
-    [a.href, a.textContent] = project.link;
-    a.className = 'link'; a.target = '_blank'; a.rel = 'noopener';
+    a.href = href; a.textContent = text; a.className = 'link';
+    if (project.link && href === project.link[0]) { a.target = '_blank'; a.rel = 'noopener'; }
     $('#facts').append(a);
   }
   if (!dialog.open) {
