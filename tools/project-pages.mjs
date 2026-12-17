@@ -1,4 +1,4 @@
-// Writes one readable page per project into projects/, and sitemap.xml.
+// Writes one readable page per project into projects/, the page with all of them (projects/index.html), and sitemap.xml.
 // Run from the repo root after changing a project's texts, the header or the footer: node tools/project-pages.mjs
 // The texts come from assets/js/mockups/<id>.js, so the page and the pop-up always say the same.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -24,37 +24,31 @@ const cut = (from, to) => { const i = home.indexOf(from), j = home.indexOf(to, i
 // parts shared with the home page, with links that work from a subfolder
 const shared = (html) => html.replace(/href="#/g, 'href="/#').replace(/src="images\//g, 'src="/images/').replace(/<a class="(btn[^"]*)" data-book="[^"]*" href="[^"]*"/g, '<a class="$1" href="/#contact"').replace(/ class="wrap rise"/g, ' class="wrap"');
 const header = shared(cut('<header class="nav">', '</header>'));
-const footer = shared(cut('<footer>', '</footer>')).replace(/\n.*id="motion".*/, '');
+const analytics = cut('  <!-- analytics:', '<!-- /analytics -->');
+const footer = shared(cut('<footer>', '</footer>'));
+const closing = shared(cut('<section id="contact" class="closing">', '</section>'));
 
 const projects = {};
 for (const id in PAGES) projects[id] = (await import(pathToFileURL(`assets/js/mockups/${id}.js`))).default;
 
-const page = (id) => {
-  const [file, title, description, summary] = PAGES[id], p = projects[id], url = `${SITE}/projects/${file}.html`;
-  const others = Object.keys(PAGES).filter((o) => o !== id);
-  const data = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      { '@type': 'Article', headline: p.title, description, url, image: `${SITE}/images/og/${id}.png`, inLanguage: 'en', about: p.label.split(' · ').slice(0, 2), author: { '@type': 'Person', '@id': `${SITE}/#roman`, name: 'Roman Shushin', url: `${SITE}/#about` }, isPartOf: { '@id': `${SITE}/#website` } },
-      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Projects', item: `${SITE}/#work` }, { '@type': 'ListItem', position: 2, name: p.title, item: url }] },
-    ],
-  };
+const shell = ({ title, description, url, type, name, text, image, note, data, main }) => {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+${analytics}
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <link rel="canonical" href="${url}" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/svg+xml" href="/images/mark.svg" />
-  <meta property="og:type" content="article" />
+  <meta property="og:type" content="${type}" />
   <meta property="og:site_name" content="Sippurim" />
   <meta property="og:url" content="${url}" />
-  <meta property="og:title" content="${esc(p.title)}" />
-  <meta property="og:description" content="${esc(summary)}" />
-  <meta property="og:image" content="${SITE}/images/og/${id}.png" />
+  <meta property="og:title" content="${esc(name)}" />
+  <meta property="og:description" content="${esc(text)}" />
+  <meta property="og:image" content="${SITE}/images/og/${image}.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -66,16 +60,43 @@ ${JSON.stringify(data, null, 2)}
   </script>
 </head>
 <body>
-<!-- Written by tools/project-pages.mjs. Change the texts there or in assets/js/mockups/${id}.js. -->
+<!-- Written by tools/project-pages.mjs. ${note} -->
 <a class="skip" href="#main">Skip to content</a>
 
 ${header}
 
 <main id="main">
 
-<article class="page">
+${main}
+
+${closing}
+
+</main>
+
+${footer}
+
+</body>
+</html>
+`;
+};
+
+
+const page = (id) => {
+  const [file, title, description, summary] = PAGES[id], p = projects[id], url = `${SITE}/projects/${file}.html`;
+  const others = Object.keys(PAGES).filter((o) => o !== id);
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'Article', headline: p.title, description, url, image: `${SITE}/images/og/${id}.png`, inLanguage: 'en', about: p.label.split(' · ').slice(0, 2), author: { '@type': 'Person', '@id': `${SITE}/#roman`, name: 'Roman Shushin', url: `${SITE}/#about` }, isPartOf: { '@id': `${SITE}/#website` } },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Projects', item: `${SITE}/projects/` }, { '@type': 'ListItem', position: 2, name: p.title, item: url }] },
+    ],
+  };
+  return shell({
+    title, description, url, type: 'article', name: p.title, text: summary, image: id, data,
+    note: `Change the texts there or in assets/js/mockups/${id}.js.`,
+    main: `<article class="page">
   <div class="wrap">
-    <p class="mono"><a href="/#work">Projects</a> / ${esc(p.label)}</p>
+    <p class="mono"><a href="/projects/">Projects</a> / ${esc(p.label)}</p>
     <h1>${esc(p.title)}</h1>
     <p class="lead">${esc(summary)}</p>
     <div class="page-body">
@@ -91,14 +112,14 @@ ${header}
       </div>
       <div>
         <a class="page-still" href="/#project-${id}">
-          <img src="/images/stills/${id}.webp" width="840" height="600" alt="${esc(`${p.title}: the last screen of the animation, with invented data.`)}" />
-          <span class="btn">Play the animation</span>
+          <img src="/images/stills/${id}.webp" width="840" height="600" alt="${esc(p.real ? `${p.title}: supplier list, world map and threats, from the public demo.` : `${p.title}: the last screen of the animation, with invented data.`)}" />
+          <span class="btn">${p.real ? 'Play the walk-through' : 'Play the animation'}</span>
         </a>
         <h2>How it works, step by step</h2>
         <ol>
 ${p.scenes.map((s) => `          <li>${esc(s.say)}</li>`).join('\n')}
         </ol>
-        <p class="page-note">This is a real project. The names, figures and screens are invented.</p>
+        <p class="page-note">${p.real ? 'These are real screens from the public demo. The suppliers are well-known companies used as examples. Events and scores are sample data. Map images: Esri, Maxar, Earthstar Geographics.' : 'This is a real project. The names, figures and screens are invented.'}</p>
       </div>
     </div>
   </div>
@@ -111,32 +132,67 @@ ${p.scenes.map((s) => `          <li>${esc(s.say)}</li>`).join('\n')}
 ${others.map((o) => `      <li><a href="/projects/${PAGES[o][0]}.html"><b>${esc(projects[o].title)}</b><span>${esc(PAGES[o][3])}</span></a></li>`).join('\n')}
     </ul>
   </div>
-</section>
-
-${shared(cut('<section id="contact" class="closing">', '</section>'))}
-
-</main>
-
-${footer}
-
-</body>
-</html>
-`;
+</section>`,
+  });
 };
+
+// all projects on one page; the home page shows only the best four
+const tag = (label) => (label.includes('my own product') ? ' <small>my own product</small>' : '');
+const card = (id) => `      <li><a class="card" href="/projects/${PAGES[id][0]}.html">
+        <img src="/images/stills/${id}.webp" alt="" width="840" height="600" loading="lazy" />
+        <span class="mono">${esc(projects[id].label.replace(' · my own product', ''))}</span>
+        <h2>${esc(projects[id].title)}${tag(projects[id].label)}</h2>
+        <p>${esc(PAGES[id][3])}</p>
+        <span class="more">Read about it</span>
+      </a></li>`;
+const LIST = ['AI projects on SAP, NetSuite and Priority - Roman Shushin', 'Eight projects by Roman Shushin: quoting on SAP, answers from NetSuite and Power BI data, a Priority ERP warehouse, Hebrew site reports and supplier alerts.'];
+const list = () => shell({
+  title: LIST[0], description: LIST[1], url: `${SITE}/projects/`, type: 'website', name: 'Projects by Roman Shushin', text: 'AI on the data a company already has.', image: 'home',
+  note: 'Change the texts there.',
+  data: {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Projects', url: `${SITE}/projects/`, description: LIST[1], isPartOf: { '@id': `${SITE}/#website` },
+    mainEntity: { '@type': 'ItemList', itemListElement: Object.keys(PAGES).map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: projects[id].title, url: `${SITE}/projects/${PAGES[id][0]}.html` })) },
+  },
+  main: `<section class="page">
+  <div class="wrap">
+    <p class="mono"><a href="/">Home</a> / Projects</p>
+    <h1>Projects</h1>
+    <p class="lead">AI on the data a company already has. Each page says what the problem was, what I built and what changed.</p>
+    <ul class="cards">
+${Object.keys(PAGES).map(card).join('\n')}
+      <li class="wide"><a class="card" href="/Sippurim.html">
+        <picture>
+          <source media="(min-width: 1081px)" srcset="/images/stills/bot-tall.webp" width="720" height="900" />
+          <img src="/images/stills/bot.webp" alt="" width="840" height="600" loading="lazy" />
+        </picture>
+        <span class="mono">Language learning · Telegram</span>
+        <h2>Sippurim Bot <small>my own product</small></h2>
+        <p>Learn Hebrew from 350 Israeli songs, with side-by-side texts, a dictionary and audio.</p>
+        <span class="more">See the bot</span>
+      </a></li>
+    </ul>
+  </div>
+</section>`,
+});
 
 // a page keeps its date in the sitemap until its content changes
 const oldMap = existsSync('sitemap.xml') ? readFileSync('sitemap.xml', 'utf8') : '';
 const dates = Object.fromEntries([...oldMap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)/g)].map((m) => [m[1], m[2]]));
 mkdirSync('projects', { recursive: true });
-for (const id in PAGES) {
-  const [file, title, description, summary] = PAGES[id];
-  if (title.length > 60 || description.length > 160) throw new Error(`${id}: title ${title.length}, description ${description.length}`);
-  if (!home.includes(`<p>${summary}</p>`) || !home.includes(`href="projects/${file}.html"`)) throw new Error(`${id}: the card in index.html does not match`);
-  const path = `projects/${file}.html`, html = page(id);
+const write = (path, url, html) => {
   const before = existsSync(path) ? readFileSync(path, 'utf8').replace(/\r\n/g, '\n') : '';
-  if (before !== html) { writeFileSync(path, html); dates[`${SITE}/${path}`] = today; console.log('written', path); }
+  if (before !== html) { writeFileSync(path, html); dates[url] = today; console.log('written', path); }
+};
+for (const [title, description] of [LIST, ...Object.values(PAGES).map((p) => p.slice(1))]) {
+  if (title.length > 60 || description.length > 160) throw new Error(`${title}: title ${title.length}, description ${description.length}`);
 }
-const urls = ['/', ...Object.values(PAGES).map(([f]) => `/projects/${f}.html`), '/Sippurim.html', '/Pricing.html', '/Refund.html', '/Privacy.html', '/Terms.html'];
+for (const id in PAGES) {
+  const [file, , , summary] = PAGES[id];
+  if (home.includes(`data-project="${id}"`) && !(home.includes(`<p>${summary}</p>`) && home.includes(`href="projects/${file}.html"`))) throw new Error(`${id}: the card in index.html does not match`);
+  write(`projects/${file}.html`, `${SITE}/projects/${file}.html`, page(id));
+}
+write('projects/index.html', `${SITE}/projects/`, list());
+const urls = ['/', '/projects/', ...Object.values(PAGES).map(([f]) => `/projects/${f}.html`), '/Sippurim.html', '/Pricing.html', '/Refund.html', '/Privacy.html', '/Terms.html'];
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${dates[SITE + u] || today}</lastmod></url>`).join('\n')}

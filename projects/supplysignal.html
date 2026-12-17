@@ -3,6 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- analytics: the same block is on every page; tools/project-pages.mjs copies it from index.html -->
+  <script>
+    // no data from local previews or from the demo while it plays inside the home page
+    window['ga-disable-G-PNE84EDLBW'] = !/(^|\.)sippurim\.com$/.test(location.hostname) || self !== top;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // no advertising use anywhere; no analytics cookies in the EEA, the UK and Switzerland
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'] });
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNE84EDLBW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-PNE84EDLBW');
+  </script>
+  <!-- /analytics -->
   <title>SupplySignal: supplier risk alerts - Roman Shushin</title>
   <meta name="description" content="SupplySignal watches world news and disaster feeds, matches each event to your suppliers and ranks the affected ones by impact." />
   <link rel="canonical" href="https://sippurim.com/projects/supplysignal.html" />
@@ -52,7 +72,7 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Projects",
-          "item": "https://sippurim.com/#work"
+          "item": "https://sippurim.com/projects/"
         },
         {
           "@type": "ListItem",
@@ -74,18 +94,14 @@
   <div class="wrap">
     <a class="logo" href="/"><img src="/images/mark.svg" alt="" width="40" height="40" /><span>Sippurim <small>Human experience + superintelligence.</small></span></a>
     <nav aria-label="Main">
-      <a href="/#approach">Approach</a>
       <a href="/#work">Projects</a>
-      <a href="/#how">How I work</a>
       <a href="/#about">About</a>
     </nav>
     <a class="btn small" href="/#contact">Book a call</a>
     <details class="menu">
       <summary aria-label="Menu"><span></span></summary>
       <nav aria-label="Main, mobile">
-        <a href="/#approach">Approach</a>
         <a href="/#work">Projects</a>
-        <a href="/#how">How I work</a>
         <a href="/#about">About</a>
       </nav>
     </details>
@@ -96,7 +112,7 @@
 
 <article class="page">
   <div class="wrap">
-    <p class="mono"><a href="/#work">Projects</a> / Supply chain · SaaS · my own product</p>
+    <p class="mono"><a href="/projects/">Projects</a> / Supply chain · SaaS · my own product</p>
     <h1>SupplySignal</h1>
     <p class="lead">Know which suppliers a world event hits before they call you.</p>
     <div class="page-body">
@@ -113,18 +129,18 @@
       </div>
       <div>
         <a class="page-still" href="/#project-supplysignal">
-          <img src="/images/stills/supplysignal.webp" width="840" height="600" alt="SupplySignal: the last screen of the animation, with invented data." />
-          <span class="btn">Play the animation</span>
+          <img src="/images/stills/supplysignal.webp" width="840" height="600" alt="SupplySignal: supplier list, world map and threats, from the public demo." />
+          <span class="btn">Play the walk-through</span>
         </a>
         <h2>How it works, step by step</h2>
         <ol>
-          <li>Every supplier on one map, all calm.</li>
-          <li>News comes in: a storm closes a port.</li>
-          <li>Suppliers nearby light up, and one risk score climbs.</li>
-          <li>Its dossier shows where you are exposed.</li>
-          <li>An email ranks the affected suppliers by impact.</li>
+          <li>The real product, in its public demo with sample data.</li>
+          <li>News comes in: a typhoon closes ports near Shenzhen.</li>
+          <li>The event shows which countries and goods it hits.</li>
+          <li>One supplier is in that city. Its page shows six risk scores.</li>
+          <li>The typhoon is already on its list of threats.</li>
         </ol>
-        <p class="page-note">This is a real project. The names, figures and screens are invented.</p>
+        <p class="page-note">These are real screens from the public demo. The suppliers are well-known companies used as examples. Events and scores are sample data. Map images: Esri, Maxar, Earthstar Geographics.</p>
       </div>
     </div>
   </div>
@@ -159,8 +175,8 @@
   <div class="wrap">
     <p><b>Sippurim</b><br />Human experience + superintelligence.</p>
     <p class="foot-links">
-      <a href="mailto:roman.shushin@gmail.com">roman.shushin@gmail.com</a>
       <a href="https://wa.me/972542275886?text=Hi%20Roman%2C%20I%20found%20you%20on%20sippurim.com" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="/Privacy.html">Privacy</a>
     </p>
     <p class="copy">© 2026 Roman Shushin. SAP, NetSuite, Priority, Odoo and Salesforce are trademarks of their owners, who do not endorse this site.</p>
   </div>

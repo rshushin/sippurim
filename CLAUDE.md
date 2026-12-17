@@ -3,7 +3,7 @@
 ## Project Overview
 Static site at **sippurim.com** serving two distinct purposes from one domain:
 
-1. **Personal practice** – the homepage (`index.html`): Roman Shushin builds AI on ERP data. First person, light, diagram-led. Seven project cards open a window with an animated mockup; an eighth, wide card links to the bot's page. **SupplySignal** (supplysignal.app, separate codebase) is one of the seven, not a feature section.
+1. **Personal practice** – the homepage (`index.html`): Roman Shushin builds AI on ERP data. First person, light, diagram-led. Four project cards open a window with an animated mockup; `projects/` lists all eight, including the bot. **SupplySignal** (supplysignal.app, separate codebase) is one of them, not a feature section.
 2. **Sippurim Bot product zone** – `Sippurim.html` (Russian-language overview), `Pricing.html`, `Refund.html`, `Privacy.html`, `Terms.html`. This is the original product the domain was registered for: a Telegram bot teaching Hebrew through 350 Israeli songs with parallel texts and a built-in dictionary. €10 one-time payment, lifetime access.
 
 No build step. HTML, CSS and plain ES modules. Edit-and-push.
@@ -15,7 +15,7 @@ No build step. HTML, CSS and plain ES modules. Edit-and-push.
 
 Keep these separate. They have different audiences, different copy register, and different compliance constraints:
 
-- **Home page** – `index.html`, `assets/css/home.css`, `assets/js/home.js`, `assets/js/mockups/`, `projects/`. English. The bot is the last card in Projects and links straight to `Sippurim.html`. **Keep that card**: it is the only way from the home page to the bot's legal pages.
+- **Home page** – `index.html`, `assets/css/home.css`, `assets/js/home.js`, `assets/js/mockups/`, `projects/`. English. The bot is the last card on `projects/` and links straight to `Sippurim.html`. **Keep that card, the "See all 8 projects" button and the Privacy link in the footer**: they are the only ways from the home page to the bot's legal pages.
 - **Bot zone** – `Sippurim.html` + the four legal pages. Bilingual EN/RU. All copy refers to the bot product. Cross-linked via the pill-shaped `doc-nav` at the top of each page (Overview / Pricing / Refund / Privacy / Terms).
 
 Don't bundle both zones in one PR unless the change is purely shared infra.
@@ -27,7 +27,7 @@ The site has no checkout. `#buy-now` on `Pricing.html` opens `t.me/Sippurim_Bot?
 Until 2026-12-16 `Pricing.html` also ran a Paddle checkout for links of the form `Pricing.html?_ptxn=<transaction_id>`. It was removed at the owner's request, together with the Paddle mentions in `Privacy.html`. Such a link now shows only the price page, so the bot must not send buyers there. The bot's code is in a separate codebase.
 
 - Don't rename `Pricing.html`: the bot and old messages link to it.
-- Keep `Pricing.html`, `Refund.html`, `Privacy.html` and `Terms.html` live at their current URLs with accurate, bilingual content. Buyers must be able to find them: Sippurim Bot card in Projects → `Sippurim.html` → `doc-nav`.
+- Keep `Pricing.html`, `Refund.html`, `Privacy.html` and `Terms.html` live at their current URLs with accurate, bilingual content. Buyers must be able to find them: "See all 8 projects" → Sippurim Bot card → `Sippurim.html` → `doc-nav`, or Privacy in the footer → `doc-nav`.
 - The payment providers named in `Privacy.html` must match what the bot really uses.
 - Never commit payment API keys.
 
@@ -36,9 +36,10 @@ Until 2026-12-16 `Pricing.html` also ran a Paddle checkout for links of the form
 - **Tokens** are the custom properties at the top of `home.css`: navy text, cobalt accent `#2754c5`, button `#1e40af`, Manrope headings, DM Sans body, IBM Plex Mono labels, Assistant for Hebrew. Fonts are self-hosted in `assets/fonts/`.
 - **Headings** are two lines; the second goes in `<em>` and takes the accent.
 - **Voice**: first person singular, plain sentences under 20 words, headings under 8 words, no superlatives. Don't use: transform, revolutionize, cutting-edge, state-of-the-art, seamless, unlock, leverage, AI-powered solutions, end-to-end, 10x, game-changing, synergy, best-in-class, "use cases", "efficiency gains". Claude appears only as one of the models used; no wording that suggests a partnership.
-- **Booking**: set `BOOKING_URL` at the top of `home.js` and every booking button uses it. Until then they open an email.
-- **Analytics**: `track()` in `home.js` sends events to Plausible if its script is on the page. The script is not installed.
-- **Motion**: "Pause motion" in the footer adds `html.calm`, which turns every animation off. `prefers-reduced-motion` does the same.
+- **Order** (from an outside audit, 17 December 2026): top section with one button, four best projects, main offer, About with the three steps (`#how`), systems, data and questions, contact. The menu has only Projects, About and Book a call. On phones the main offer is a small card. Reviews go between the main offer and About, but only real ones: name, photo, text, a LinkedIn link and the person's permission.
+- **Booking**: set `BOOKING_URL` at the top of `home.js` and every booking button uses it. Until then they open an email. `home.js` puts the address together, because spam robots read the page. Don't write it in `index.html`. The bot's legal pages keep it, since buyers need it.
+- **Analytics**: Google Analytics, measurement ID `G-PNE84EDLBW`. The same block is in the head of every page except `share/`; the project pages get it from `index.html` through the script, the others by hand, so change it in all of them. It sends nothing from a local preview or from the demo inside the home page, allows no advertising use, and sets no analytics cookies in the EEA, the UK and Switzerland. `track()` in `home.js` sends the events `booking_click`, `whatsapp_click`, `demo_open`, `project_open` and `mockup_watched`. Google's terms require the notice in `Privacy.html` (English and Russian) and the link to it in the home footer, so keep both as long as the tag is there.
+- **Motion**: whatever starts by itself ends within five seconds. Longer motion would need a pause button again (WCAG 2.2.2). `prefers-reduced-motion` turns everything off.
 
 ### Hero drawing
 
@@ -56,15 +57,17 @@ The section before Projects (`#offer`) shows `demo/dashboard.html`: a self-conta
 
 To add a project:
 1. Write `assets/js/mockups/<id>.js` (copy an existing one: texts, scenes with captions, `build`). It is drawn at 560x400, and at 340x460 on phones (`narrow`).
-2. Add the id to `PROJECTS` in `home.js` and a card to `index.html` with `href="projects/<file>.html" data-project="<id>"`.
+2. Add the id and the file name to `PROJECTS` in `home.js`. Add a card to `index.html` with `href="projects/<file>.html" data-project="<id>"` only if it replaces one of the best four. Update the number in "See all 8 projects".
 3. Save a still of the last frame as `images/stills/<id>.webp` (840x600) and a preview image as `images/og/<id>.png` (1200x630).
 4. Add a line to `PAGES` in `tools/project-pages.mjs` (file name, page title, description, the card's sentence) and run `node tools/project-pages.mjs` from the repo root.
 
-**Project pages** (`projects/*.html`) are written by that script from the same texts as the pop-ups, so don't edit them by hand. Run it again after changing a project's texts or the home page's header, closing section or footer. It also writes `sitemap.xml`. On the home page a click on a card opens the animation; search engines, new tabs and "Open as a page" get the page. The page is the link to paste in LinkedIn or a message, because it carries the project's own preview image. `share/*.html` are the older links for that. They still open the animation; add no new ones.
+**Project pages** (`projects/*.html`, with `projects/index.html` listing all of them) are written by that script from the same texts as the pop-ups, so don't edit them by hand. Run it again after changing a project's texts or the home page's header, closing section or footer. It also writes `sitemap.xml`. On the home page a click on a card opens the animation; search engines, new tabs and "Open as a page" get the page. The page is the link to paste in LinkedIn or a message, because it carries the project's own preview image. `share/*.html` are the older links for that. They still open the animation; add no new ones.
 
 **Content factory** (`content.js`) follows the real system: Notion is the editorial calendar and control panel, the team approves by setting a post's status to Ready or Regenerate, and an n8n workflow publishes the ready posts every morning. The last scene copies the shape of that workflow. Headlines, scores and dates are invented.
 
-Never put client names, logos, real part numbers, prices or screenshots in a mockup, card or commit.
+**SupplySignal** (`supplysignal.js`) is the one project shown with real screens, because it is Roman's own product. They come from the public demo at supplysignal.app, which holds sample data, never from a signed-in account. A camera moves over them. To retake them, open the demo at 1400x1000 and two pixels per point, choose Satellite, APAC and the "All" threats. Save the whole screen as `images/supplysignal/map.webp`, open the typhoon for `event.webp` (the area 1040,198 to 1400,948) and click Foxconn for `supplier.webp` (0,44 to 680,948). Keep the DEMO label and the map credit in view. `real: true` in the file changes the wording on its page.
+
+Never put client names, logos, real part numbers, prices or client screenshots in a mockup, card or commit.
 
 ### Search engines and AI assistants
 
@@ -104,6 +107,7 @@ One stylesheet: **`assets/css/site.css`**, used by the five bot pages only. Dark
     ├── roman.webp          # Photo in About
     ├── logos/              # ERP vendor logos in the hero
     ├── stills/, og/        # Project stills and preview images
+    ├── supplysignal/       # Real screens from the product's public demo
     └── logo.png            # Logo for the bot pages
 ```
 

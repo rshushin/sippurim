@@ -1,23 +1,35 @@
 // Paste a Cal.com or Calendly link here and every "Book a call" button uses it.
-// While it is empty the buttons open an email to roman.shushin@gmail.com.
+// While it is empty the buttons open an email. The address is put together here, so robots don't find it in the page.
 const BOOKING_URL = '';
+const EMAIL = ['roman.shushin', 'gmail.com'].join('@');
 
-// One file per project in ./mockups/, opened by #project-<id>.
-const PROJECTS = ['cpq', 'sales', 'priority', 'knowledge', 'construction', 'supplysignal', 'content'];
+// One file per project in ./mockups/, opened by #project-<id>, and its own page in projects/.
+const PROJECTS = {
+  cpq: 'sap-cpq-assistant',
+  sales: 'sales-data-assistant',
+  priority: 'priority-erp-data-warehouse',
+  knowledge: 'netsuite-product-assistant',
+  construction: 'construction-site-reports',
+  supplysignal: 'supplysignal',
+  content: 'n8n-content-factory',
+};
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const isCalm = () => reduced.matches || root.classList.contains('calm');
+const isCalm = () => reduced.matches;
 
-// Sends an event if a Plausible script is on the page. Does nothing otherwise.
-const track = (name, props) => { if (window.plausible) window.plausible(name, { props }); };
+// Sends an event to Google Analytics.
+const track = (name, props) => { if (window.gtag) window.gtag('event', name, props); };
 
 /* booking */
 document.querySelectorAll('[data-book]').forEach((a) => {
-  if (BOOKING_URL) { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; }
-  a.addEventListener('click', () => track('Booking click', { place: a.dataset.book }));
+  a.href = BOOKING_URL || `mailto:${EMAIL}?subject=Book%20a%2030-minute%20call`;
+  if (BOOKING_URL) { a.target = '_blank'; a.rel = 'noopener'; }
+  a.addEventListener('click', () => track('booking_click', { place: a.dataset.book }));
 });
+
+document.querySelectorAll('a[href*="wa.me/"]').forEach((a) => a.addEventListener('click', () => track('whatsapp_click')));
 
 /* sections fade up as they come into view; without this script they are simply visible */
 root.classList.add('js');
@@ -25,21 +37,6 @@ const seen = new IntersectionObserver((list) => list.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
 }), { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.rise').forEach((el) => seen.observe(el));
-
-/* pause motion */
-const motion = $('#motion');
-const showMotion = () => {
-  const off = isCalm();
-  motion.textContent = off ? 'Play motion' : 'Pause motion';
-  motion.hidden = reduced.matches;
-};
-motion.addEventListener('click', () => {
-  const off = root.classList.toggle('calm');
-  try { localStorage.setItem('motion', off ? 'off' : 'on'); } catch (e) { /* private mode */ }
-  showMotion();
-});
-reduced.addEventListener('change', showMotion);
-showMotion();
 
 /* mobile menu closes after a choice */
 const menu = $('.menu');
@@ -49,7 +46,7 @@ menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = f
 const phone = matchMedia('(max-width: 760px)');
 const demo = $('.demo');
 demo.addEventListener('click', (e) => {
-  track('Demo open');
+  track('demo_open');
   if (isCalm()) demo.hash = 'overview';   // skips the intro film
   if (phone.matches || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
@@ -94,7 +91,7 @@ async function openProject(id) {
     h.textContent = name; p.textContent = text;
     return [h, p];
   }));
-  for (const [href, text] of [project.link, [$(`.card[data-project="${id}"]`).href, 'Open as a page']].filter(Boolean)) {
+  for (const [href, text] of [project.link, [`/projects/${PROJECTS[id]}.html`, 'Open as a page']].filter(Boolean)) {
     const a = document.createElement('a');
     a.href = href; a.textContent = text; a.className = 'link';
     if (project.link && href === project.link[0]) { a.target = '_blank'; a.rel = 'noopener'; }
@@ -106,13 +103,13 @@ async function openProject(id) {
   }
   dialog.scrollTop = 0;
   $('#project-title').focus({ preventScroll: true });
-  player = new Player($('#player'), project, { calm: isCalm(), onComplete: () => track('Mockup watched', { project: id }) });
-  track('Project open', { project: id });
+  player = new Player($('#player'), project, { calm: isCalm(), onComplete: () => track('mockup_watched', { project: id }) });
+  track('project_open', { project: id });
 }
 
 function route() {
   const id = location.hash.replace('#project-', '');
-  if (location.hash.startsWith('#project-') && PROJECTS.includes(id)) openProject(id).catch(() => { wanted = null; });
+  if (location.hash.startsWith('#project-') && Object.hasOwn(PROJECTS, id)) openProject(id).catch(() => { wanted = null; });
   else { wanted = null; if (dialog.open) dialog.close(); }
 }
 

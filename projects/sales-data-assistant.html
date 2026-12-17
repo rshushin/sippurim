@@ -3,6 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- analytics: the same block is on every page; tools/project-pages.mjs copies it from index.html -->
+  <script>
+    // no data from local previews or from the demo while it plays inside the home page
+    window['ga-disable-G-PNE84EDLBW'] = !/(^|\.)sippurim\.com$/.test(location.hostname) || self !== top;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // no advertising use anywhere; no analytics cookies in the EEA, the UK and Switzerland
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'] });
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNE84EDLBW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-PNE84EDLBW');
+  </script>
+  <!-- /analytics -->
   <title>AI sales assistant on Power BI and ERP data - Roman Shushin</title>
   <meta name="description" content="An AI assistant that answers plain questions from a company’s own ERP and Power BI sales data, and names the source of each answer." />
   <link rel="canonical" href="https://sippurim.com/projects/sales-data-assistant.html" />
@@ -52,7 +72,7 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Projects",
-          "item": "https://sippurim.com/#work"
+          "item": "https://sippurim.com/projects/"
         },
         {
           "@type": "ListItem",
@@ -74,18 +94,14 @@
   <div class="wrap">
     <a class="logo" href="/"><img src="/images/mark.svg" alt="" width="40" height="40" /><span>Sippurim <small>Human experience + superintelligence.</small></span></a>
     <nav aria-label="Main">
-      <a href="/#approach">Approach</a>
       <a href="/#work">Projects</a>
-      <a href="/#how">How I work</a>
       <a href="/#about">About</a>
     </nav>
     <a class="btn small" href="/#contact">Book a call</a>
     <details class="menu">
       <summary aria-label="Menu"><span></span></summary>
       <nav aria-label="Main, mobile">
-        <a href="/#approach">Approach</a>
         <a href="/#work">Projects</a>
-        <a href="/#how">How I work</a>
         <a href="/#about">About</a>
       </nav>
     </details>
@@ -96,7 +112,7 @@
 
 <article class="page">
   <div class="wrap">
-    <p class="mono"><a href="/#work">Projects</a> / Retail and wholesale · Power BI</p>
+    <p class="mono"><a href="/projects/">Projects</a> / Retail and wholesale · Power BI</p>
     <h1>Sales assistant on company data</h1>
     <p class="lead">Sales managers ask questions instead of waiting for reports.</p>
     <div class="page-body">
@@ -158,8 +174,8 @@
   <div class="wrap">
     <p><b>Sippurim</b><br />Human experience + superintelligence.</p>
     <p class="foot-links">
-      <a href="mailto:roman.shushin@gmail.com">roman.shushin@gmail.com</a>
       <a href="https://wa.me/972542275886?text=Hi%20Roman%2C%20I%20found%20you%20on%20sippurim.com" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="/Privacy.html">Privacy</a>
     </p>
     <p class="copy">© 2026 Roman Shushin. SAP, NetSuite, Priority, Odoo and Salesforce are trademarks of their owners, who do not endorse this site.</p>
   </div>
