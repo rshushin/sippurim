@@ -7,7 +7,8 @@ export default {
   title: 'Product knowledge assistant',
   situation: 'Product answers sat in two places: the item record in NetSuite and a folder of spec sheets.',
   built: 'An assistant that reads both, answers in plain words and shows which document the answer came from.',
-  changed: 'Sales and support ask one question in one place and can check the source.',
+  changed: 'Sales and support ask one question in one place and can check the source. It has saved hundreds of hours.',
+  result: ['Hundreds of hours', 'saved'],
   stack: 'NetSuite, search over product documents (RAG)',
   duration: 21,
   scenes: [

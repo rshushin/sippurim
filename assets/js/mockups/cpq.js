@@ -18,7 +18,8 @@ export default {
   title: 'Configure-price-quote assistant',
   situation: 'Each machine has options that only work together in certain ways. Sales had to wait for engineering to confirm a quote.',
   built: 'A seller starts fresh or clones a shipped order. The assistant checks every option against the SAP configuration rules, offers alternatives, prices the machine and writes the quotation. I led the backend, working with a partner firm.',
-  changed: 'Sellers see a rule conflict while they configure, next to an option that works.',
+  changed: 'Sellers see a rule conflict while they configure, next to an option that works. The estimated saving is $3 million a year.',
+  result: ['$3M a year', 'estimated saving'],
   stack: 'SAP ECC, Python, FastAPI, React, PostgreSQL with pgvector, OpenAI models',
   duration: 27,
   scenes: [

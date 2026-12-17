@@ -10,7 +10,8 @@ export default {
   title: 'Priority ERP to data warehouse',
   situation: 'A BI consultancy serves companies that each run their own Priority ERP. Every report starts with getting that data out.',
   built: 'Pipelines that copy each company’s Priority data into a SQL warehouse, keep clients apart and check every load.',
-  changed: 'Reports for every client read from a warehouse that refreshes by itself.',
+  changed: 'Reports for every client read from a warehouse that refreshes by itself. It has saved hundreds of hours.',
+  result: ['Hundreds of hours', 'saved'],
   stack: 'Priority ERP, Azure SQL, SQL Server, MySQL',
   duration: 22,
   scenes: [

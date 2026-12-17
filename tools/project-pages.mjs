@@ -119,7 +119,7 @@ const page = (id) => {
         <ol>
 ${p.scenes.map((s) => `          <li>${esc(s.say)}</li>`).join('\n')}
         </ol>
-        <p class="page-note">${p.real ? 'These are real screens from the public demo. The suppliers are well-known companies used as examples. Events and scores are sample data. Map images: Esri, Maxar, Earthstar Geographics.' : 'This is a real project. The names, figures and screens are invented.'}</p>
+        <p class="page-note">${p.real ? 'These are real screens from the public demo. The suppliers are well-known companies used as examples. Events and scores are sample data. Map images: Esri, Maxar, Earthstar Geographics.' : 'This is a real project. The names, figures and screens in the animation are invented.'}</p>
       </div>
     </div>
   </div>
@@ -138,11 +138,12 @@ ${others.map((o) => `      <li><a href="/projects/${PAGES[o][0]}.html"><b>${esc(
 
 // all projects on one page; the home page shows only the best four
 const tag = (label) => (label.includes('my own product') ? ' <small>my own product</small>' : '');
+const result = (id) => (projects[id].result ? `\n        <p class="result"><b>${esc(projects[id].result[0])}</b> ${esc(projects[id].result[1])}</p>` : '');
 const card = (id) => `      <li><a class="card" href="/projects/${PAGES[id][0]}.html">
         <img src="/images/stills/${id}.webp" alt="" width="840" height="600" loading="lazy" />
         <span class="mono">${esc(projects[id].label.replace(' · my own product', ''))}</span>
         <h2>${esc(projects[id].title)}${tag(projects[id].label)}</h2>
-        <p>${esc(PAGES[id][3])}</p>
+        <p>${esc(PAGES[id][3])}</p>${result(id)}
         <span class="more">Read about it</span>
       </a></li>`;
 const LIST = ['AI projects on SAP, NetSuite and Priority - Roman Shushin', 'Eight projects by Roman Shushin: quoting on SAP, answers from NetSuite and Power BI data, a Priority ERP warehouse, Hebrew site reports and supplier alerts.'];
@@ -188,7 +189,7 @@ for (const [title, description] of [LIST, ...Object.values(PAGES).map((p) => p.s
 }
 for (const id in PAGES) {
   const [file, , , summary] = PAGES[id];
-  if (home.includes(`data-project="${id}"`) && !(home.includes(`<p>${summary}</p>`) && home.includes(`href="projects/${file}.html"`))) throw new Error(`${id}: the card in index.html does not match`);
+  if (home.includes(`data-project="${id}"`) && !(home.includes(`<p>${summary}</p>${result(id)}`) && home.includes(`href="projects/${file}.html"`))) throw new Error(`${id}: the card in index.html does not match`);
   write(`projects/${file}.html`, `${SITE}/projects/${file}.html`, page(id));
 }
 write('projects/index.html', `${SITE}/projects/`, list());

@@ -36,6 +36,8 @@ Until 2026-12-16 `Pricing.html` also ran a Paddle checkout for links of the form
 - **Tokens** are the custom properties at the top of `home.css`: navy text, cobalt accent `#2754c5`, button `#1e40af`, Manrope headings, DM Sans body, IBM Plex Mono labels, Assistant for Hebrew. Fonts are self-hosted in `assets/fonts/`.
 - **Headings** are two lines; the second goes in `<em>` and takes the accent.
 - **Voice**: first person singular, plain sentences under 20 words, headings under 8 words, no superlatives. Don't use: transform, revolutionize, cutting-edge, state-of-the-art, seamless, unlock, leverage, AI-powered solutions, end-to-end, 10x, game-changing, synergy, best-in-class, "use cases", "efficiency gains". Claude appears only as one of the models used; no wording that suggests a partnership.
+- **Method** (from the original spec, after Anthropic's announcement of its enterprise services company, never copied from it): show a real scene instead of a claim, treat the client's staff as the experts, name real tasks, say what happens after launch. The scene with the planner and the sales engineer in `#how` carries this, so keep it when shortening the page.
+- **Results** come from the owner only, and an estimate is called an estimate. Each is in the project file twice: in `changed` and as `result: [bold part, rest]`. The card in `index.html` repeats it, and `tools/project-pages.mjs` stops if they differ.
 - **Order** (from an outside audit, 17 December 2026): top section with one button, four best projects, main offer, About with the three steps (`#how`), systems, data and questions, contact. The menu has only Projects, About and Book a call. On phones the main offer is a small card. Reviews go between the main offer and About, but only real ones: name, photo, text, a LinkedIn link and the person's permission.
 - **Booking**: set `BOOKING_URL` at the top of `home.js` and every booking button uses it. Until then they open an email. `home.js` puts the address together, because spam robots read the page. Don't write it in `index.html`. The bot's legal pages keep it, since buyers need it.
 - **Analytics**: Google Analytics, measurement ID `G-PNE84EDLBW`. The same block is in the head of every page except `share/`; the project pages get it from `index.html` through the script, the others by hand, so change it in all of them. It sends nothing from a local preview or from the demo inside the home page, allows no advertising use, and sets no analytics cookies in the EEA, the UK and Switzerland. `track()` in `home.js` sends the events `booking_click`, `whatsapp_click`, `demo_open`, `project_open` and `mockup_watched`. Google's terms require the notice in `Privacy.html` (English and Russian) and the link to it in the home footer, so keep both as long as the tag is there.
@@ -45,11 +47,11 @@ Until 2026-12-16 `Pricing.html` also ran a Paddle checkout for links of the form
 
 Three layers, from the bottom: "Your ERP" (logos of SAP, NetSuite, Priority, Odoo, Salesforce), "How the work really runs", "What your team gets". `tools/hero-stack.py` draws it into `index.html` between the `stack` markers, so change the script and run it again instead of editing the SVG. The two callouts beside it are plain HTML in the same block. Styles are `.stack`, `.note` and `.iso` in `home.css`.
 
-The logos are in `images/logos/` and belong to their owners. They show which systems the practice works with, not a partnership; the footer says so. Keep that line as long as the logos are there, and update it when a logo is added or removed.
+The logos are in `images/logos/` and belong to their owners. They show which systems the practice works with, not a partnership; the footer says so for all product names and logos. Keep that line as long as the logos are there. The "Systems I work with" strip uses the same folder; Google Cloud and Azure are an icon with the name as text.
 
 ### Main offer
 
-The section before Projects (`#offer`) shows `demo/dashboard.html`: a self-contained mockup with a 32-second intro film. It plays inside the page on wide screens and opens as its own page on phones. It always uses the light theme. All its data is invented. The eight sources are of eight different kinds on purpose: accounting CSV, Slack (North), SMS (West), Excel (Central), scanned PDF (East), email, WhatsApp photos, bank PDF. Their names are the `SHEET`, `ACC`, `MAIL` and `CHAT` constants, and each kind has its own quirks in the data. The cover images are `images/stills/dashboard.webp` (1680x1050) and `dashboard-phone.webp` (720x1200), taken from the film at 20.8 seconds.
+The section after Projects (`#offer`) shows `demo/dashboard.html`: a self-contained mockup with a 32-second intro film. It plays inside the page on wide screens and opens as its own page on phones. It always uses the light theme. All its data is invented. The eight sources are of eight different kinds on purpose: accounting CSV, Slack (North), SMS (West), Excel (Central), scanned PDF (East), email, WhatsApp photos, bank PDF. Their names are the `SHEET`, `ACC`, `MAIL` and `CHAT` constants, and each kind has its own quirks in the data. The cover images are `images/stills/dashboard.webp` (1680x1050) and `dashboard-phone.webp` (720x1200), taken from the film at 20.8 seconds.
 
 ### Project mockups
 
@@ -105,7 +107,7 @@ One stylesheet: **`assets/css/site.css`**, used by the five bot pages only. Dark
 └── images/
     ├── mark.svg            # Logo for the home page (original green)
     ├── roman.webp          # Photo in About
-    ├── logos/              # ERP vendor logos in the hero
+    ├── logos/              # Vendor logos in the hero and the systems strip
     ├── stills/, og/        # Project stills and preview images
     ├── supplysignal/       # Real screens from the product's public demo
     └── logo.png            # Logo for the bot pages
@@ -115,7 +117,7 @@ One stylesheet: **`assets/css/site.css`**, used by the five bot pages only. Dark
 
 ## Contact address
 
-**`roman.shushin@gmail.com`** is the only address on the site: booking emails and footer on the home page, the header button on the bot pages, and bot support, refunds and data deletion in `Refund.html` and `Privacy.html` (both languages). It replaced `info@sippurim.com` on 2026-12-16; keep that mailbox working, because earlier bot customers may still write to it. The WhatsApp number is in two links in `index.html`: the closing section and the footer.
+**`roman.shushin@gmail.com`** is the only address on the site: booking emails from the home page (see Booking), the header button on the bot pages, and bot support, refunds and data deletion in `Refund.html` and `Privacy.html` (both languages). It replaced `info@sippurim.com` on 2026-12-16; keep that mailbox working, because earlier bot customers may still write to it. The WhatsApp number is in two links in `index.html`: the closing section and the footer.
 
 ## Conventions
 
@@ -137,5 +139,5 @@ GitHub Pages redeploys automatically. Hard refresh (`Ctrl+Shift+R`) to bypass br
 
 ## Constraints
 
-- No cookie banner and no newsletter. Analytics, if added, must be cookie-free.
+- No cookie banner and no newsletter. For analytics see Home page.
 - Client projects are described anonymously. Client company names must not appear in any committed file, including this one. This repository is public.
