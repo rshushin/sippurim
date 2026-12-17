@@ -19,7 +19,7 @@ export class Player {
   constructor(host, project, { calm = false, onPlay, onComplete } = {}) {
     Object.assign(this, { project, calm, onPlay, onComplete, t: 0, playing: false, raf: 0, last: 0, done: false });
     this.stage = h('div.mk-stage');
-    this.view = h('div.mk-view', { role: 'img', 'aria-label': `Animated mockup: ${project.title}. ${project.scenes.map((s) => s.say).join(' ')}` }, this.stage);
+    this.view = h('div.mk-view', { role: 'img', 'aria-label': `${project.real ? 'Real screens' : 'Animated mockup'}: ${project.title}. ${project.scenes.map((s) => s.say).join(' ')}` }, this.stage);
     this.caption = h('p.mk-caption');
     this.toggle = h('button.mk-btn', { type: 'button' });
     this.replay = h('button.mk-btn', { type: 'button', 'aria-label': 'Replay' }, icon('replay'));
