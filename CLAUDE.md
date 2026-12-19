@@ -15,7 +15,7 @@ No build step. HTML, CSS and plain ES modules. Edit-and-push.
 
 Keep these separate. They have different audiences, different copy register, and different compliance constraints:
 
-- **Home page** – `index.html`, `assets/css/home.css`, `assets/js/home.js`, `assets/js/mockups/`, `projects/`. English. The bot is the last card on `projects/` and links straight to `Sippurim.html`. **Keep that card, the "See all 8 projects" button and the Privacy link in the footer**: they are the only ways from the home page to the bot's legal pages.
+- **Home page** – `index.html`, `assets/css/home.css`, `assets/js/home.js`, `assets/js/mockups/`, `projects/`. English. The bot is the last card on `projects/` and links straight to `Sippurim.html`. **Keep that card, the "See other projects" button and the Privacy link in the footer**: they are the only ways from the home page to the bot's legal pages.
 - **Bot zone** – `Sippurim.html` + the four legal pages. Bilingual EN/RU. All copy refers to the bot product. Cross-linked via the pill-shaped `doc-nav` at the top of each page (Overview / Pricing / Refund / Privacy / Terms).
 
 Don't bundle both zones in one PR unless the change is purely shared infra.
@@ -27,7 +27,7 @@ The site has no checkout. `#buy-now` on `Pricing.html` opens `t.me/Sippurim_Bot?
 Until 2026-12-16 `Pricing.html` also ran a Paddle checkout for links of the form `Pricing.html?_ptxn=<transaction_id>`. It was removed at the owner's request, together with the Paddle mentions in `Privacy.html`. Such a link now shows only the price page, so the bot must not send buyers there. The bot's code is in a separate codebase.
 
 - Don't rename `Pricing.html`: the bot and old messages link to it.
-- Keep `Pricing.html`, `Refund.html`, `Privacy.html` and `Terms.html` live at their current URLs with accurate, bilingual content. Buyers must be able to find them: "See all 8 projects" → Sippurim Bot card → `Sippurim.html` → `doc-nav`, or Privacy in the footer → `doc-nav`.
+- Keep `Pricing.html`, `Refund.html`, `Privacy.html` and `Terms.html` live at their current URLs with accurate, bilingual content. Buyers must be able to find them: "See other projects" → Sippurim Bot card → `Sippurim.html` → `doc-nav`, or Privacy in the footer → `doc-nav`.
 - The payment providers named in `Privacy.html` must match what the bot really uses.
 - Never commit payment API keys.
 
@@ -40,7 +40,7 @@ Until 2026-12-16 `Pricing.html` also ran a Paddle checkout for links of the form
 - **Results** come from the owner only, and an estimate is called an estimate. Each is in the project file twice: in `changed` and as `result: [bold part, rest]`. The card in `index.html` repeats it, and `tools/project-pages.mjs` stops if they differ.
 - **Order** (from an outside audit, 17 December 2026): top section with one button, four best projects, main offer, reviews, About with the three steps (`#how`), systems, data and questions, contact. The menu has only Projects, About and Book a call. On phones the main offer is a small card.
 - **Booking**: every booking button links to the owner's Cal.com page (30 minutes). The link is in `index.html` three times (`data-book`), and the project pages copy it. There is no email address on the home and project pages, because spam robots read them. The bot's legal pages keep it, since buyers need it.
-- **Reviews** (`#reviews`, between the main offer and About): real ones only, word for word, from the owner's Upwork profile. A review may be shortened to sentences that follow each other, never reworded. No client names without the client's permission, no job titles that name a client, no prices. No review markup for search engines: Google doesn't accept it for reviews about yourself on your own site.
+- **Reviews** (`#reviews`, between the main offer and About): real ones only, word for word, from the owner's Upwork profile, which is linked under them and in the `sameAs` of the page data. A review may be shortened to sentences that follow each other, never reworded. No client names without the client's permission, no job titles that name a client, no prices. No review markup for search engines: Google doesn't accept it for reviews about yourself on your own site.
 - **Analytics**: Google Analytics, measurement ID `G-PNE84EDLBW`. The same block is in the head of every page except `share/`; the project pages get it from `index.html` through the script, the others by hand, so change it in all of them. It sends nothing from a local preview or from the demo inside the home page, allows no advertising use, and sets no analytics cookies in the EEA, the UK and Switzerland. `track()` in `home.js` sends the events `booking_click`, `whatsapp_click`, `demo_open`, `project_open` and `mockup_watched`. Google's terms require the notice in `Privacy.html` (English and Russian) and the link to it in the home footer, so keep both as long as the tag is there.
 - **Motion**: whatever starts by itself ends within five seconds. Longer motion would need a pause button again (WCAG 2.2.2). `prefers-reduced-motion` turns everything off.
 
@@ -48,7 +48,7 @@ Until 2026-12-16 `Pricing.html` also ran a Paddle checkout for links of the form
 
 From the bottom: "Your ERP" (logos of SAP, NetSuite, Priority, Odoo, Salesforce), "Checks and approvals" (rows of dots), "How the work really runs" (eight line drawings around the AI, the late supplier in red), and tiles in the air with what the team gets: dashboard, report, answer, draft. Thin lines tie each tile to the place it comes from. `tools/hero-stack.py` draws it all into `index.html` between the `stack` markers, so change the script and run it again instead of editing the SVG. The two callouts beside it are plain HTML in the same block; on phones they show only their first line. Styles are `.stack`, `.note` and `.iso` in `home.css`. The style (fine lines, objects on layers, floating tiles) was inspired by a diagram the owner liked; the drawing itself is our own. `images/og/home.png` shows the same drawing, so take it again after a change.
 
-The logos are in `images/logos/` and belong to their owners. They show which systems the practice works with, not a partnership; the footer says so for all product names and logos. Keep that line as long as the logos are there. The "Systems I work with" strip uses the same folder; Google Cloud and Azure are an icon with the name as text.
+The logos are in `images/logos/` and belong to their owners. They show which systems the practice works with, not a partnership; the footer says so for all company and product names and logos. Keep that line as long as the logos are there. The "Systems I work with" strip uses the same folder; Google Cloud and Azure are an icon with the name as text. The career line in About shows the logos of the owner's former employers (Comverse, Alcatel-Lucent, Nokia, Qognify, PwC) from the same folder, with the company name as the alt text, and the Sippurim mark with its name.
 
 ### Main offer
 
@@ -60,7 +60,7 @@ The section after Projects (`#offer`) shows `demo/dashboard.html`: a self-contai
 
 To add a project:
 1. Write `assets/js/mockups/<id>.js` (copy an existing one: texts, scenes with captions, `build`). It is drawn at 560x400, and at 340x460 on phones (`narrow`).
-2. Add the id and the file name to `PROJECTS` in `home.js`. Add a card to `index.html` with `href="projects/<file>.html" data-project="<id>"` only if it replaces one of the best four. Update the number in "See all 8 projects".
+2. Add the id and the file name to `PROJECTS` in `home.js`. Add a card to `index.html` with `href="projects/<file>.html" data-project="<id>"` only if it replaces one of the best four.
 3. Save a still of the last frame as `images/stills/<id>.webp` (840x600) and a preview image as `images/og/<id>.png` (1200x630).
 4. Add a line to `PAGES` in `tools/project-pages.mjs` (file name, page title, description, the card's sentence) and run `node tools/project-pages.mjs` from the repo root.
 

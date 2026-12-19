@@ -228,6 +228,7 @@ iframe.demo { min-height: 600px; border: 1px solid var(--line); background: #fff
 .reviews svg { fill: var(--accent); }
 .reviews blockquote { margin: 18px 0 24px; font: 500 20px/1.5 var(--display); letter-spacing: -.02em; text-wrap: pretty; }
 .reviews p { margin-top: auto; color: var(--soft); font-size: 15px; }
+.reviews .link { margin-top: 32px; }
 .reviews b { display: block; color: var(--ink); font-size: 16px; font-weight: 600; }
 
 /* about */
@@ -240,7 +241,8 @@ iframe.demo { min-height: 600px; border: 1px solid var(--line); background: #fff
 .career li { position: relative; padding: 20px 20px 0 0; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; line-height: 1.4; }
 .career li::before { content: ''; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; border: 1px solid #8c93a0; border-radius: 50%; background: #fff; }
 .career li:last-child::before { border-color: var(--accent); background: var(--accent); }
-.career b { display: block; color: var(--ink); font-size: 16px; font-weight: 600; }
+.career b { display: flex; align-items: center; gap: 8px; min-height: 38px; margin-bottom: 8px; color: var(--ink); font-size: 16px; font-weight: 600; }
+.career b img { display: block; max-width: 100%; height: auto; }
 
 /* questions */
 .faq details { border-top: 1px solid var(--rule); }
