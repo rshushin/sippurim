@@ -9,11 +9,11 @@ const today = new Date().toLocaleDateString('sv-SE');
 
 // id: file name, page title (under 60 characters), description (under 160), one-line summary (same as on the card)
 const PAGES = {
-  cpq: ['sap-cpq-assistant', 'AI quoting assistant (CPQ) on SAP - Roman Shushin', 'How I built an AI configure-price-quote assistant that checks every machine option against the SAP configuration rules and writes the quotation.', 'Sales quotes complex machines from the factory’s own rules.'],
+  cpq: ['configuration-ai-assistant', 'Configuration AI assistant on SAP - Roman Shushin', 'An AI assistant that checks product choices against the configuration rules in SAP, suggests options that work and prepares the quote.', 'Sellers configure complex products by the company’s own rules.'],
   sales: ['sales-data-assistant', 'AI sales assistant on Power BI and ERP data - Roman Shushin', 'An AI assistant that answers plain questions from a company’s own ERP and Power BI sales data, and names the source of each answer.', 'Sales managers ask questions instead of waiting for reports.'],
   priority: ['priority-erp-data-warehouse', 'Priority ERP to a SQL data warehouse - Roman Shushin', 'Pipelines that copy data from many companies’ Priority ERP into one SQL warehouse, keep clients apart and check every load.', 'One pipeline feeds reports for many client companies.'],
-  knowledge: ['netsuite-product-assistant', 'AI product assistant on NetSuite data - Roman Shushin', 'An AI assistant that reads NetSuite item records and product spec sheets, answers in plain words and shows the source document.', 'Sales and support answer product questions in seconds.'],
   construction: ['construction-site-reports', 'AI construction site reports in Hebrew - Roman Shushin', 'A Hebrew AI tool for construction supervisors. It sorts site findings by floor and trade, tracks open issues and puts the report together.', 'Site visits turn into a report the same day.'],
+  knowledge: ['netsuite-product-assistant', 'AI product assistant on NetSuite data - Roman Shushin', 'An AI assistant that reads NetSuite item records and product spec sheets, answers in plain words and shows the source document.', 'Sales and support answer product questions in seconds.'],
   supplysignal: ['supplysignal', 'SupplySignal: supplier risk alerts - Roman Shushin', 'SupplySignal watches world news and disaster feeds, matches each event to your suppliers and ranks the affected ones by impact.', 'Know which suppliers a world event hits before they call you.'],
   content: ['n8n-content-factory', 'AI content factory with n8n and Notion - Roman Shushin', 'Fourteen n8n workflows and two AI agents plan, write, illustrate and translate blog and social posts, with approval in Notion.', 'Blog and social posts, planned four weeks ahead in six languages.'],
 };
@@ -112,7 +112,7 @@ const page = (id) => {
       </div>
       <div>
         <a class="page-still" href="/#project-${id}">
-          <img src="/images/stills/${id}.webp" width="840" height="600" alt="${esc(p.real ? `${p.title}: supplier list, world map and threats, from the public demo.` : `${p.title}: the last screen of the animation, with invented data.`)}" />
+          <img src="/images/stills/${id}.webp" width="840" height="600" alt="${esc(p.real ? `${p.title}: supplier list, world map and threats, from the public demo.` : `${p.title}: a screen from the animation, with invented data.`)}" />
           <span class="btn">${p.real ? 'Play the walk-through' : 'Play the animation'}</span>
         </a>
         <h2>How it works, step by step</h2>
@@ -193,6 +193,29 @@ for (const id in PAGES) {
   write(`projects/${file}.html`, `${SITE}/projects/${file}.html`, page(id));
 }
 write('projects/index.html', `${SITE}/projects/`, list());
+// old addresses of renamed pages: a small page that forwards to the new one, kept out of the sitemap
+const MOVED = { 'sap-cpq-assistant': 'cpq' };
+for (const [old, id] of Object.entries(MOVED)) {
+  const to = `/projects/${PAGES[id][0]}.html`;
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>${esc(projects[id].title)} - Roman Shushin</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="${SITE}${to}" />
+  <meta http-equiv="refresh" content="0; url=${to}" />
+  <script>location.replace('${to}' + location.hash);</script>
+</head>
+<body>
+<!-- Written by tools/project-pages.mjs: this page moved. -->
+<p><a href="${to}">${esc(projects[id].title)}</a></p>
+</body>
+</html>
+`;
+  const path = `projects/${old}.html`;
+  if ((existsSync(path) ? readFileSync(path, 'utf8').replace(/\r\n/g, '\n') : '') !== html) { writeFileSync(path, html); console.log('written', path); }
+}
 const urls = ['/', '/projects/', ...Object.values(PAGES).map(([f]) => `/projects/${f}.html`), '/Sippurim.html', '/Pricing.html', '/Refund.html', '/Privacy.html', '/Terms.html'];
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -1,6 +1,6 @@
 // One file per project in ./mockups/, opened by #project-<id>, and its own page in projects/.
 const PROJECTS = {
-  cpq: 'sap-cpq-assistant',
+  cpq: 'configuration-ai-assistant',
   sales: 'sales-data-assistant',
   priority: 'priority-erp-data-warehouse',
   knowledge: 'netsuite-product-assistant',
