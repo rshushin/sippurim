@@ -323,11 +323,11 @@ dialog::backdrop { background: rgba(15, 23, 42, .5); }
 .words span { display: inline-block; animation: rise .9s var(--out) backwards; }
 .words span:nth-of-type(2) { animation-delay: .07s; }
 .words span:nth-of-type(3) { animation-delay: .14s; }
-.words em span:nth-of-type(1) { animation-delay: .21s; }
-.words em span:nth-of-type(2) { animation-delay: .28s; }
-.words em span:nth-of-type(3) { animation-delay: .35s; }
-.words em span:nth-of-type(4) { animation-delay: .42s; }
-.words em span:nth-of-type(5) { animation-delay: .49s; }
+.words span:nth-of-type(4) { animation-delay: .21s; }
+.words em span:nth-of-type(1) { animation-delay: .28s; }
+.words em span:nth-of-type(2) { animation-delay: .35s; }
+.words em span:nth-of-type(3) { animation-delay: .42s; }
+.words em span:nth-of-type(4) { animation-delay: .49s; }
 /* Whatever starts by itself ends within five seconds, so the page needs no pause button. */
 .rise.in .orbit { animation: orbit 4.5s var(--out); }
 .stack .layer { animation: land 1.1s var(--out) .2s backwards; }
