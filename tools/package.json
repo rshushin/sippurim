@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "description": "Picture and check scripts for sippurim.com. The site itself has no build step and needs none of this.",
+  "type": "module",
+  "scripts": {
+    "check": "node check.mjs",
+    "check:live": "node check-live.mjs",
+    "check:analytics": "node check-analytics.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "26.2.0"
+  }
+}
