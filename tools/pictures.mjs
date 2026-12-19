@@ -2,7 +2,7 @@
 //   node tools/pictures.mjs project <id>...       card still and link preview of a project (cpq, construction, ...)
 //   node tools/pictures.mjs home                  link preview of the home page: headline and hero drawing
 //   node tools/pictures.mjs offer                 the two cover pictures of the demo in #offer
-//   node tools/pictures.mjs bot                   the two bot pictures, from tools/bot-card.html
+//   node tools/pictures.mjs bot                   the two bot pictures, from tools/bot-card.html, and the link preview of Sippurim.html
 //   node tools/pictures.mjs scenes <id> <folder>  every scene, wide and phone, to look at before publishing
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -36,8 +36,28 @@ const openProject = async (id, w, dpr) => {
 const showScene = (page, n) => page.evaluate((i) => [...document.querySelectorAll('.mk-dot')].at(i).click(), n);
 
 const FRAME = `html { scrollbar-gutter: auto !important; } body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #fff; }
-  .lg { position: absolute; left: 72px; top: 60px; display: flex; align-items: center; gap: 14px; font: 500 30px/1 var(--display); letter-spacing: -.03em; } .g { position: absolute; inset: 0; }`;
-const LOGO = '<div class="lg"><img src="/images/mark.svg" width="44" height="44">Sippurim</div>';
+  .lg { position: absolute; left: 72px; top: 50px; } .g { position: absolute; inset: 0; }`;
+const LOGO = '<img class="lg" src="/images/logo.svg" width="203" height="60">';
+
+// a link preview: logo, label, title and sentence on the left, the still on the right
+const preview = async (id, { label, title, text, css = '' }) => {
+  const page = await openPage(browser, site.base, { w: 1200, h: 630, calm: true });
+  await page.goto(site.base + '/projects/');
+  await page.evaluate((frame, logo, id, label, title, text, css) => {
+    document.body.innerHTML = `<style>${frame}
+      .g { background: linear-gradient(90deg, var(--rule) 1px, transparent 1px) 40px 0 / 112px 112px, linear-gradient(var(--rule) 1px, transparent 1px) 0 40px / 112px 112px; opacity: .7; }
+      .tx { position: absolute; left: 72px; top: 190px; width: 480px; } .tx h1 { margin: 0; font-size: 54px; line-height: 1.08; } .tx .mono { margin-bottom: 16px; font-size: 16px; }
+      .tx p:last-child { margin-top: 20px; color: var(--soft); font-size: 25px; line-height: 1.4; }
+      .im { position: absolute; left: 600px; top: 72px; width: 680px; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .35); } ${css}</style>
+      <div class="g"></div>${logo}<div class="tx"><p class="mono"></p><h1></h1><p></p></div><img class="im" src="/images/stills/${id}.webp">`;
+    const [a, b] = document.querySelectorAll('.tx p');
+    a.textContent = label; document.querySelector('.tx h1').textContent = title; b.textContent = text;
+  }, FRAME, LOGO, id, label, title, text, css);
+  await loaded(page);
+  await wait(150);
+  await save(page, `images/og/${id}.png`);
+  await page.close();
+};
 
 if (command === 'project') {
   for (const id of ids) {
@@ -48,22 +68,14 @@ if (command === 'project') {
     await save(await page.$('.mk-view'), `images/stills/${id}.webp`);
     await page.close();
 
-    page = await openPage(browser, site.base, { w: 1200, h: 630, calm: true });
+    page = await openPage(browser, site.base, { calm: true });
     await page.goto(`${site.base}/projects/${files[id]}.html`);
-    await page.evaluate((frame, logo, id) => {
-      const label = document.querySelector('.page p.mono').lastChild.textContent.replace(/^\s*\/\s*/, '').replace(' · my own product', '');
-      const title = document.querySelector('.page h1').outerHTML, text = document.querySelector('.page .lead').textContent;
-      document.body.innerHTML = `<style>${frame}
-        .g { background: linear-gradient(90deg, var(--rule) 1px, transparent 1px) 40px 0 / 112px 112px, linear-gradient(var(--rule) 1px, transparent 1px) 0 40px / 112px 112px; opacity: .7; }
-        .tx { position: absolute; left: 72px; top: 190px; width: 480px; } .tx h1 { margin: 0; font-size: 54px; line-height: 1.08; } .tx .mono { margin-bottom: 16px; font-size: 16px; }
-        .tx p:last-child { margin-top: 20px; color: var(--soft); font-size: 25px; line-height: 1.4; }
-        .im { position: absolute; left: 600px; top: 72px; width: 680px; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .35); }</style>
-        <div class="g"></div>${logo}<div class="tx"><p class="mono">${label}</p>${title}<p>${text}</p></div><img class="im" src="/images/stills/${id}.webp">`;
-    }, FRAME, LOGO, id);
-    await loaded(page);
-    await wait(150);
-    await save(page, `images/og/${id}.png`);
+    const texts = await page.evaluate(() => ({
+      label: document.querySelector('.page p.mono').lastChild.textContent.replace(/^\s*\/\s*/, '').replace(' · my own product', ''),
+      title: document.querySelector('.page h1').textContent, text: document.querySelector('.page .lead').textContent,
+    }));
     await page.close();
+    await preview(id, texts);
   }
 }
 
@@ -109,6 +121,12 @@ if (command === 'bot') {
     await save(page, `images/stills/${name}.webp`, { quality: 90 });
     await page.close();
   }
+  const page = await openPage(browser, site.base);
+  await page.goto(site.base + '/Sippurim.html');
+  const meta = (name) => page.$eval(`meta[property="og:${name}"]`, (m) => m.content);
+  const texts = { label: 'Telegram', title: await meta('title'), text: (await meta('description')).replace(' в Telegram', ''), css: '.im { top: 115px; width: 560px; }' };   // the whole bot screen
+  await page.close();
+  await preview('bot', texts);
 }
 
 if (command === 'scenes') {

@@ -34,6 +34,7 @@ Until 2026-12-16 `Pricing.html` also ran a Paddle checkout for links of the form
 ## Home page
 
 - **Tokens** are the custom properties at the top of `home.css`: navy text, cobalt accent `#2754c5`, button `#1e40af`, Manrope headings, DM Sans body, IBM Plex Mono labels, Assistant for Hebrew. Fonts are self-hosted in `assets/fonts/`.
+- **Logo** (19 December 2026): the word "sippurim" with a green s (`#79aa10`) that carries a tick. `images/logo.svg` has navy letters for light pages, `images/logo-light.svg` white ones for the bot pages. The letters are outlines of Space Grotesk, so the files need no font. The empty space under the word is on purpose: it keeps the small letters in line with the menu. It stands alone, with no mark or slogan next to it, 48px high in a 72px header and a little smaller on narrow phones. The favicon is the green s alone: `favicon.svg` for all pages, `favicon.ico` and `favicon.png` made from it for old browsers and old addresses.
 - **Headings** are one short line, or two lines with the second in `<em>`, which takes the accent. No full stop at the end.
 - **Voice**: first person singular, plain sentences under 20 words, headings under 8 words, no superlatives. Don't use: transform, revolutionize, cutting-edge, state-of-the-art, seamless, unlock, leverage, AI-powered solutions, end-to-end, 10x, game-changing, synergy, best-in-class, "use cases", "efficiency gains". Claude appears only as one of the models used; no wording that suggests a partnership. These rules are for text you write. The owner's own wording stands even where it breaks them ("AI-based solutions" in the intro, the label "Typical AI solution for legacy business", the long first sentence in About), so don't correct it.
 - **Method** (from the original spec, after Anthropic's announcement of its enterprise services company, never copied from it): show a real scene instead of a claim, treat the client's staff as the experts, name real tasks, say what happens after launch. The scene with the planner and the sales engineer in `#how` carries this, so keep it when shortening the page.
@@ -48,7 +49,7 @@ Until 2026-12-16 `Pricing.html` also ran a Paddle checkout for links of the form
 
 From the bottom: "Your ERP" (logos of SAP, NetSuite, Priority, Odoo, Salesforce), "Checks and approvals" (rows of dots), "How the work really runs" (eight line drawings around the AI, the late supplier in red), and tiles in the air with what the team gets: dashboard, report, answer, draft. Thin lines tie each tile to the place it comes from. `tools/hero-stack.py` draws it all into `index.html` between the `stack` markers, so change the script and run it again instead of editing the SVG. The two callouts beside it are plain HTML in the same block; on phones they show only their first line. Styles are `.stack`, `.note` and `.iso` in `home.css`. The style (fine lines, objects on layers, floating tiles) was inspired by a diagram the owner liked; the drawing itself is our own. `images/og/home.png` shows the same drawing next to the headline, so take it again after a change to either (`node tools/pictures.mjs home`), and change `og:title` with the headline.
 
-The logos are in `images/logos/` and belong to their owners. They show which systems the practice works with, not a partnership; the footer says so for all company and product names and logos. Keep that line as long as the logos are there. The "Systems I work with" strip uses the same folder; Google Cloud and Azure are an icon with the name as text. The career line in About shows the logos of the owner's former employers (Comverse, Alcatel-Lucent, Nokia, Qognify, PwC) from the same folder, with the company name as the alt text, and the Sippurim mark with its name.
+The logos are in `images/logos/` and belong to their owners. They show which systems the practice works with, not a partnership; the footer says so for all company and product names and logos. Keep that line as long as the logos are there. The "Systems I work with" strip uses the same folder; Google Cloud and Azure are an icon with the name as text. The career line in About shows the logos of the owner's former employers (Comverse, Alcatel-Lucent, Nokia, Qognify, PwC) from the same folder, with the company name as the alt text, and the site's own logo.
 
 ### Main offer
 
@@ -88,7 +89,7 @@ Never put client names, logos, real part numbers, prices or client screenshots i
 
 ## Bot pages
 
-The bot's picture (`images/stills/bot.webp`, and `bot-tall.webp` for the wide card) is a redrawn screen of the real bot. Its source is `tools/bot-card.html`; `node tools/pictures.mjs bot` takes both. Don't replace it with a screenshot that shows an artist or cover art.
+The bot's picture (`images/stills/bot.webp`, and `bot-tall.webp` for the wide card) is a redrawn screen of the real bot. Its source is `tools/bot-card.html`; `node tools/pictures.mjs bot` takes both, and the link preview of `Sippurim.html` (`images/og/bot.png`). The round green picture in it (`tools/bot-avatar.svg`, the site's logo until December 2026) stays as long as the bot has it in Telegram. Don't replace it with a screenshot that shows an artist or cover art.
 
 One stylesheet: **`assets/css/site.css`**, used by the five bot pages only. Dark monochrome, IBM Plex Sans / Space Grotesk / Inter from Google Fonts, pill buttons, `doc-nav` tabs, one breakpoint at 900px. No per-page inline styles.
 
@@ -104,6 +105,7 @@ One stylesheet: **`assets/css/site.css`**, used by the five bot pages only. Dark
 ├── Sippurim.html           # Bot overview, Russian content
 ├── Pricing.html            # Bot pricing, button opens the bot
 ├── Refund.html, Privacy.html, Terms.html   # Bot legal pages, bilingual
+├── favicon.svg, .ico, .png # Green s from the logo
 ├── CNAME                   # sippurim.com → GitHub Pages
 ├── _config.yml             # Keeps CLAUDE.md and tools/ off the public site
 ├── .gitignore              # Only tools/node_modules/
@@ -114,15 +116,14 @@ One stylesheet: **`assets/css/site.css`**, used by the five bot pages only. Dark
 │   ├── js/home.js, mockups/        # Home page
 │   └── fonts/                      # Self-hosted fonts (all SIL Open Font License)
 └── images/
-    ├── mark.svg            # Logo for the home page (original green)
+    ├── logo.svg, logo-light.svg   # Logo for light and dark pages
     ├── roman.webp          # Photo in About
     ├── logos/              # Vendor logos (hero, systems strip) and former employers (About)
     ├── stills/, og/        # Project stills and preview images
-    ├── supplysignal/       # Real screens from the product's public demo
-    └── logo.png            # Logo for the bot pages
+    └── supplysignal/       # Real screens from the product's public demo
 ```
 
-**Legacy files** (`assets/css/main.css`, the jQuery files in `assets/js/`, `assets/sass/`, `assets/webfonts/`, `images/banner.jpg`, `images/pic*.jpg`, `images/supplysignal-*.png`, and `README.txt` and `LICENSE.txt` of the old page template) are not referenced by any current page. Kept on disk in case external links or search-engine cached pages still reference them. Safe to remove if disk space ever matters, but no upside today.
+**Legacy files** (`assets/css/main.css`, the jQuery files in `assets/js/`, `assets/sass/`, `assets/webfonts/`, `images/banner.jpg`, `images/logo.png` (the old logo), `images/pic*.jpg`, `images/supplysignal-*.png`, and `README.txt` and `LICENSE.txt` of the old page template) are not referenced by any current page. Kept on disk in case external links or search-engine cached pages still reference them. Safe to remove if disk space ever matters, but no upside today.
 
 ## Scripts
 

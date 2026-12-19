@@ -9,8 +9,8 @@ const list = (folder, pattern) => readdirSync(join(ROOT, folder)).filter((f) => 
 
 // 1. the same files
 const text = (b) => b.toString('utf8').replace(/\r\n/g, '\n');
-const all = [...list('.', /\.html$/), 'sitemap.xml', 'robots.txt', ...list('projects', /\.html$/), ...list('share', /\.html$/), 'demo/dashboard.html', ...list('assets/css', /^(home|mockups|site)\.css$/),
-  'assets/js/home.js', ...list('assets/js/mockups', /\.js$/), ...list('images/logos', /./), ...list('images/stills', /./), ...list('images/og', /./)].map((f) => f.replace(/^\.\//, ''));
+const all = [...list('.', /\.html$|^favicon\./), 'sitemap.xml', 'robots.txt', ...list('projects', /\.html$/), ...list('share', /\.html$/), 'demo/dashboard.html', ...list('assets/css', /^(home|mockups|site)\.css$/),
+  'assets/js/home.js', ...list('assets/js/mockups', /\.js$/), ...list('images', /^logo/), ...list('images/logos', /./), ...list('images/stills', /./), ...list('images/og', /./)].map((f) => f.replace(/^\.\//, ''));
 const differ = [];
 for (const f of all) {
   const res = await fetch(`${SITE}/${f}${fresh()}`), live = Buffer.from(await res.arrayBuffer()), local = readFileSync(join(ROOT, f));

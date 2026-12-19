@@ -42,7 +42,7 @@ ${analytics}
   <meta name="description" content="${esc(description)}" />
   <link rel="canonical" href="${url}" />
   <meta name="theme-color" content="#ffffff" />
-  <link rel="icon" type="image/svg+xml" href="/images/mark.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="${type}" />
   <meta property="og:site_name" content="Sippurim" />
   <meta property="og:url" content="${url}" />
