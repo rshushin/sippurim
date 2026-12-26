@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- analytics: the same block is on every page; tools/project-pages.mjs copies it from index.html -->
+  <script>
+    // no data from local previews or from the demo while it plays inside the home page
+    window['ga-disable-G-PNE84EDLBW'] = !/(^|\.)sippurim\.com$/.test(location.hostname) || self !== top;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // no advertising use anywhere; no analytics cookies in the EEA, the UK and Switzerland
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'] });
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNE84EDLBW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-PNE84EDLBW');
+  </script>
+  <!-- /analytics -->
+  <title>Priority ERP to a SQL data warehouse - Roman Shushin</title>
+  <meta name="description" content="n8n loads that copy each client’s Priority ERP data into a SQL database for Power BI, check every write and email when a load fails." />
+  <link rel="canonical" href="https://sippurim.com/projects/priority-erp-data-warehouse.html" />
+  <link rel="alternate" hreflang="en" href="https://sippurim.com/projects/priority-erp-data-warehouse.html" />
+  <link rel="alternate" hreflang="he" href="https://sippurim.com/he/projects/priority-erp-data-warehouse.html" />
+  <link rel="alternate" hreflang="x-default" href="https://sippurim.com/projects/priority-erp-data-warehouse.html" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Sippurim" />
+  <meta property="og:url" content="https://sippurim.com/projects/priority-erp-data-warehouse.html" />
+  <meta property="og:title" content="Priority ERP to data warehouse" />
+  <meta property="og:description" content="One pipeline feeds reports for many client companies." />
+  <meta property="og:image" content="https://sippurim.com/images/og/priority.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="/assets/fonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/home.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Priority ERP to data warehouse",
+      "description": "n8n loads that copy each client’s Priority ERP data into a SQL database for Power BI, check every write and email when a load fails.",
+      "url": "https://sippurim.com/projects/priority-erp-data-warehouse.html",
+      "image": "https://sippurim.com/images/og/priority.png",
+      "inLanguage": "en",
+      "about": [
+        "BI consultancy",
+        "Priority ERP"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://sippurim.com/#roman",
+        "name": "Roman Shushin",
+        "url": "https://sippurim.com/#about"
+      },
+      "isPartOf": {
+        "@id": "https://sippurim.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Projects",
+          "item": "https://sippurim.com/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Priority ERP to data warehouse",
+          "item": "https://sippurim.com/projects/priority-erp-data-warehouse.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<!-- Written by tools/project-pages.mjs. Change the texts there or in assets/js/mockups/priority.js. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/images/logo.svg" alt="Sippurim" width="131" height="43" /></a>
+    <nav aria-label="Main">
+      <a href="/#work">Projects</a>
+      <a href="/solutions/">Solutions</a>
+      <a href="/#about">About</a>
+      <a class="lang" href="/he/projects/priority-erp-data-warehouse.html" lang="he" hreflang="he">עברית</a>
+    </nav>
+    <a class="btn small" href="https://cal.com/roman-shushin-nxlgib/30min" target="_blank" rel="noopener">Book a call</a>
+    <details class="menu">
+      <summary aria-label="Menu"><span></span></summary>
+      <nav aria-label="Main, mobile">
+        <a href="/#work">Projects</a>
+        <a href="/solutions/">Solutions</a>
+        <a href="/#about">About</a>
+        <a class="lang" href="/he/projects/priority-erp-data-warehouse.html" lang="he" hreflang="he">עברית</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="page">
+  <div class="wrap">
+    <p class="mono"><a href="/projects/">Projects</a> / BI consultancy · Priority ERP</p>
+    <h1>Priority ERP to data warehouse</h1>
+    <p class="lead">One pipeline feeds reports for many client companies.</p>
+    <div class="page-body">
+      <div class="page-facts">
+        <h2>The situation</h2>
+        <p>A BI consultancy serves companies that each run their own Priority ERP. Every report starts with getting that data out.</p>
+        <h2>What I built</h2>
+        <p>n8n loads that copy Priority data into a SQL database for Power BI, mostly only what changed.</p>
+        <h2>What changed</h2>
+        <p>Reports refresh up to eight times a day. A failed or late load sends an email. It has saved hundreds of hours.</p>
+        <h2>Stack</h2>
+        <p>Priority ERP, n8n (JavaScript), SQL Server, Azure SQL, MySQL, Power BI</p>
+      </div>
+      <div>
+        <a class="page-still" href="/#project-priority">
+          <img src="/images/stills/priority.webp" width="840" height="600" alt="Priority ERP to data warehouse: a screen from the animation, with invented data." />
+          <span class="btn">Play the animation</span>
+        </a>
+        <h2>How it works, step by step</h2>
+        <ol>
+          <li>Three client companies, each with its own Priority and its own schedule.</li>
+          <li>n8n copies only what changed since the last run.</li>
+          <li>Every table write is confirmed and logged. A failed table fails the run.</li>
+          <li>The SQL database fills and Power BI refreshes.</li>
+          <li>If a load fails or does not run on time, an email goes out.</li>
+        </ol>
+        <p class="page-note">This is a real project. The names, figures and screens in the animation are invented.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="page-more">
+  <div class="wrap">
+    <h2>More projects</h2>
+    <ul>
+      <li><a href="/projects/configuration-ai-assistant.html"><b>Configuration AI assistant</b><span>Sellers configure complex products by the company’s own rules.</span></a></li>
+      <li><a href="/projects/construction-site-reports.html"><b>Construction supervision reporter</b><span>Site photos, voice notes and diaries become the weekly report.</span></a></li>
+      <li><a href="/projects/netsuite-product-assistant.html"><b>Product knowledge assistant</b><span>Staff ask about any product and get an answer with its source.</span></a></li>
+      <li><a href="/projects/supplysignal.html"><b>SupplySignal</b><span>Know which suppliers a world event hits before they call you.</span></a></li>
+      <li><a href="/projects/n8n-content-factory.html"><b>Content factory</b><span>Blog and social posts, planned four weeks ahead in six languages.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="closing">
+  <div class="wrap">
+    <h2>Which process costs your team <em>the most time?</em></h2>
+    <p>Tell me in 30 minutes. You’ll leave knowing whether AI can help, and what the first step would cost.</p>
+    <a class="btn" href="https://cal.com/roman-shushin-nxlgib/30min" target="_blank" rel="noopener">Book a 30-minute call</a>
+    <a class="btn ghost" href="https://wa.me/972542275886?text=Hi%20Roman%2C%20I%20found%20you%20on%20sippurim.com" target="_blank" rel="noopener">Message me on WhatsApp</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><img src="/images/logo.svg" alt="Sippurim" width="97" height="32" loading="lazy" /></p>
+    <p class="foot-links">
+      <a href="https://wa.me/972542275886?text=Hi%20Roman%2C%20I%20found%20you%20on%20sippurim.com" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.linkedin.com/in/roman-shushin" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="/Privacy.html">Privacy</a>
+    </p>
+    <p class="copy">© 2026 Roman Shushin. All company and product names and logos are trademarks of their owners, who do not endorse this site.</p>
+  </div>
+</footer>
+
+</body>
+</html>

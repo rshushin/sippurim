@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- analytics: the same block is on every page; tools/project-pages.mjs copies it from index.html -->
+  <script>
+    // no data from local previews or from the demo while it plays inside the home page
+    window['ga-disable-G-PNE84EDLBW'] = !/(^|\.)sippurim\.com$/.test(location.hostname) || self !== top;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // no advertising use anywhere; no analytics cookies in the EEA, the UK and Switzerland
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'] });
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNE84EDLBW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-PNE84EDLBW');
+  </script>
+  <!-- /analytics -->
+  <title>AI for SAP, NetSuite and Priority ERP - Roman Shushin</title>
+  <meta name="description" content="I'm Roman Shushin. I build AI apps and agents for small and medium businesses on SAP, NetSuite, Priority and Odoo data, after 20 years in ERP operations." />
+  <link rel="canonical" href="https://sippurim.com/" />
+  <link rel="alternate" hreflang="en" href="https://sippurim.com/" />
+  <link rel="alternate" hreflang="he" href="https://sippurim.com/he/" />
+  <link rel="alternate" hreflang="x-default" href="https://sippurim.com/" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sippurim" />
+  <meta property="og:url" content="https://sippurim.com/" />
+  <meta property="og:title" content="AI apps and agents built for your business" />
+  <meta property="og:description" content="I learn how your team works, then build AI into the systems it already uses." />
+  <meta property="og:image" content="https://sippurim.com/images/og/home.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="assets/fonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/home.css" />
+  <script type="module" src="assets/js/home.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://sippurim.com/#website",
+        "name": "Sippurim",
+        "url": "https://sippurim.com/",
+        "publisher": { "@id": "https://sippurim.com/#roman" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://sippurim.com/#roman",
+        "name": "Roman Shushin",
+        "jobTitle": "AI engineer for operations and ERP data",
+        "url": "https://sippurim.com/",
+        "image": "https://sippurim.com/images/roman.webp",
+        "knowsLanguage": ["en", "he", "ru", "it"],
+        "knowsAbout": ["SAP", "NetSuite", "Priority ERP", "Odoo", "Salesforce", "Power BI", "Google Cloud", "Microsoft Azure", "n8n", "Production planning", "Procurement", "Artificial intelligence"],
+        "worksFor": { "@id": "https://sippurim.com/#service" },
+        "sameAs": ["https://www.linkedin.com/in/roman-shushin", "https://www.upwork.com/freelancers/~01271b02686ea1a3cb"]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://sippurim.com/#service",
+        "name": "Sippurim",
+        "description": "AI apps and agents built on ERP data for small and medium businesses, around the way their teams already work.",
+        "url": "https://sippurim.com/",
+        "image": "https://sippurim.com/images/og/home.png",
+        "telephone": "+972542275886",
+        "founder": { "@id": "https://sippurim.com/#roman" },
+        "address": { "@type": "PostalAddress", "addressCountry": "IL" },
+        "areaServed": "Worldwide"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="images/logo.svg" alt="Sippurim" width="131" height="43" /></a>
+    <nav aria-label="Main">
+      <a href="#work">Projects</a>
+      <a href="/solutions/">Solutions</a>
+      <a href="#about">About</a>
+      <a class="lang" href="/he/" lang="he" hreflang="he">עברית</a>
+    </nav>
+    <a class="btn small" data-book="nav" href="https://cal.com/roman-shushin-nxlgib/30min" target="_blank" rel="noopener">Book a call</a>
+    <details class="menu">
+      <summary aria-label="Menu"><span></span></summary>
+      <nav aria-label="Main, mobile">
+        <a href="#work">Projects</a>
+        <a href="/solutions/">Solutions</a>
+        <a href="#about">About</a>
+        <a class="lang" href="/he/" lang="he" hreflang="he">עברית</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="words"><span>AI</span> <span>apps</span> <span>and</span> <span>agents</span> <em><span>built</span> <span><b>for</b></span> <span>your</span> <span>business</span></em></h1>
+      <p class="lead">I listen to the people who do the work and learn where the time and money go. Then I build AI-based solutions that are integrated with the systems your team already uses.</p>
+      <p class="actions">
+        <a class="btn" data-book="hero" href="https://cal.com/roman-shushin-nxlgib/30min" target="_blank" rel="noopener">Book a 30-minute call</a>
+      </p>
+    </div>
+    <!-- stack: drawn by tools/hero-stack.py -->
+    <div class="stack" role="img" aria-label="Layers. At the bottom your ERP, CRM and PDM data: SAP, NetSuite, Priority, Odoo or Salesforce. Above it, access, approvals and evaluation. Then your business processes: orders, production, purchases, invoices, stock, plan, deliveries and suppliers, with AI between them. On top, what your team works with: automations, apps and agents, with a human in the loop.">
+      <svg class="iso" viewBox="0 0 560 650" aria-hidden="true"><g class="layer"><path class="shade" d="M40 528L280 648L520 528L280 408Z"/><path class="shade" d="M40 532L280 652L520 532L280 412Z"/><path class="shade" d="M40 536L280 656L520 536L280 416Z"/><path class="l" d="M40 502L280 622L280 644L40 524Z"/><path class="r" d="M520 502L280 622L280 644L520 524Z"/><path d="M280 382L520 502L280 622L40 502Z"/><text class="name" transform="matrix(.894 .447 0 1 40 502)" x="14" y="16">ERP • CRM • PDM Data</text><path class="l" d="M60.2 493L131.2 528.5L131.2 537.5L60.2 502Z"/><path class="r" d="M202.2 493L131.2 528.5L131.2 537.5L202.2 502Z"/><path d="M131.2 457.5L202.2 493L131.2 528.5L60.2 493Z"/><image href="images/logos/sap.svg" transform="matrix(.894 -.447 .894 .447 131.2 493)" x="-29" y="-14.3" width="58" height="28.7"/><path class="l" d="M209 493L280 528.5L280 537.5L209 502Z"/><path class="r" d="M351 493L280 528.5L280 537.5L351 502Z"/><path d="M280 457.5L351 493L280 528.5L209 493Z"/><path class="l" d="M357.8 493L428.8 528.5L428.8 537.5L357.8 502Z"/><path class="r" d="M499.8 493L428.8 528.5L428.8 537.5L499.8 502Z"/><path d="M428.8 457.5L499.8 493L428.8 528.5L357.8 493Z"/><image href="images/logos/salesforce.svg" transform="matrix(.894 -.447 .894 .447 428.8 493)" x="-27" y="-18.9" width="54" height="37.8"/><path class="l" d="M134.6 530.2L205.6 565.7L205.6 574.7L134.6 539.2Z"/><path class="r" d="M276.6 530.2L205.6 565.7L205.6 574.7L276.6 539.2Z"/><path d="M205.6 494.7L276.6 530.2L205.6 565.7L134.6 530.2Z"/><image href="images/logos/netsuite.png" transform="matrix(.894 -.447 .894 .447 205.6 530.2)" x="-31" y="-11.3" width="62" height="22.6"/><path class="l" d="M283.4 530.2L354.4 565.7L354.4 574.7L283.4 539.2Z"/><path class="r" d="M425.4 530.2L354.4 565.7L354.4 574.7L425.4 539.2Z"/><path d="M354.4 494.7L425.4 530.2L354.4 565.7L283.4 530.2Z"/><image href="images/logos/odoo.svg" transform="matrix(.894 -.447 .894 .447 354.4 530.2)" x="-29" y="-9.2" width="58" height="18.5"/><path class="l" d="M209 567.4L280 602.9L280 611.9L209 576.4Z"/><path class="r" d="M351 567.4L280 602.9L280 611.9L351 576.4Z"/><path d="M280 531.9L351 567.4L280 602.9L209 567.4Z"/><image href="images/logos/priority.svg" transform="matrix(.894 -.447 .894 .447 280 567.4)" x="-33" y="-8.2" width="66" height="16.5"/></g><g class="layer"><path class="shade" d="M40 412L280 532L520 412L280 292Z"/><path class="shade" d="M40 416L280 536L520 416L280 296Z"/><path class="shade" d="M40 420L280 540L520 420L280 300Z"/><path class="l" d="M40 386L280 506L280 528L40 408Z"/><path class="r" d="M520 386L280 506L280 528L520 408Z"/><path d="M280 266L520 386L280 506L40 386Z"/><text class="name" transform="matrix(.894 .447 0 1 40 386)" x="14" y="16">Access • Approvals • Evaluation</text><path class="dots" d="M88.4 370.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M98.8 375.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M78 386a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M88.4 391.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M78 396.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M119.6 386a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M109.2 391.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M119.6 396.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M130 401.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M119.6 406.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M109.2 412a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M150.8 401.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M119.6 417.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M150.8 422.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M182 417.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M171.6 422.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M161.2 427.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M150.8 432.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M182 427.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M161.2 438a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M202.8 427.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M213.2 432.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M192.4 443.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M202.8 448.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M192.4 453.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M234 443.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M223.6 448.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M234 453.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M244.4 458.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M234 464a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M223.6 469.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M265.2 458.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M234 474.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M452.4 375.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M442 380.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M431.6 386a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M421.2 391.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M410.8 396.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M338 432.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M327.6 438a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M317.2 443.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M306.8 448.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M296.4 453.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M473.2 375.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M452.4 386a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M431.6 396.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M410.8 406.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M379.6 422.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M358.8 432.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M338 443.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M317.2 453.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M296.4 464a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M265.2 479.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M483.6 380.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M473.2 386a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M462.8 391.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M452.4 396.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M442 401.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M431.6 406.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M421.2 412a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M410.8 417.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M400.4 422.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M390 427.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M379.6 432.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M369.2 438a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M358.8 443.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M348.4 448.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M338 453.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M327.6 458.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M317.2 464a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M306.8 469.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M296.4 474.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M286 479.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M275.6 484.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M265.2 490a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M473.2 396.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M452.4 406.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M431.6 417.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M410.8 427.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M390 438a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M358.8 453.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M338 464a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M317.2 474.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M296.4 484.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M275.6 495.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0"/><path class="dots full" d="M78 375.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M67.6 380.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M57.2 386a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M88.4 380.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M109.2 380.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M98.8 386a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M98.8 396.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M88.4 401.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M109.2 401.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M98.8 406.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M140.4 396.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M140.4 406.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M161.2 406.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M150.8 412a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M140.4 417.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M130 422.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M171.6 412a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M140.4 427.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M192.4 422.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M171.6 432.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M192.4 432.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M182 438a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M171.6 443.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M202.8 438a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M223.6 438a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M213.2 443.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M213.2 453.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M202.8 458.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M223.6 458.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M213.2 464a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M254.8 453.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M254.8 464a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M462.8 370.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M390 406.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M379.6 412a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M369.2 417.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M358.8 422.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M348.4 427.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M275.6 464a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M265.2 469.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M254.8 474.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M244.4 479.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M462.8 380.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M442 391.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M421.2 401.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M400.4 412a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M369.2 427.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M348.4 438a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M327.6 448.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M306.8 458.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M286 469.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M254.8 484.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M483.6 391.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M462.8 401.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M442 412a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M421.2 422.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M400.4 432.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M369.2 448.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M348.4 458.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M327.6 469.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M306.8 479.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M286 490a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0"/><path class="dots hot" d="M67.6 391.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M130 391.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M130 412a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M161.2 417.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M182 448.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M244.4 448.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M244.4 469.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M400.4 401.6a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M286 458.8a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M390 417.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M275.6 474.4a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M494 386a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0M379.6 443.2a4.4 2.2 0 1 0 8.8 0a4.4 2.2 0 1 0 -8.8 0"/></g><g class="links"><path class="link" d="M40 386V346"/><path class="link" d="M40 502V408"/><path class="link" d="M520 386V346"/><path class="link" d="M520 502V408"/></g><g class="layer"><path class="shade" d="M40 350L280 470L520 350L280 230Z"/><path class="shade" d="M40 354L280 474L520 354L280 234Z"/><path class="shade" d="M40 358L280 478L520 358L280 238Z"/><path class="l" d="M40 324L280 444L280 466L40 346Z"/><path class="r" d="M520 324L280 444L280 466L520 346Z"/><path d="M280 204L520 324L280 444L40 324Z"/><text class="name" transform="matrix(.894 .447 0 1 40 324)" x="14" y="16">Business Processes</text><path class="trace" d="M280 237.6L443.2 319.2L280 400.8L116.8 319.2L280 237.6"/><path class="wire " d="M193.6 280.8L280 324"/><path class="wire " d="M366.4 280.8L280 324"/><path class="wire " d="M203.2 362.4L280 324"/><path class="wire " d="M356.8 362.4L280 324"/><path class="wire late" d="M443.2 319.2L366.4 280.8L280 324"/></g><g class="cords"><path class="cord" d="M66 90L138 90"/><path class="cord" d="M66 118L76 150"/><path class="cord" d="M478 116L412 116"/><path class="cord" d="M78 228L116.8 307.2"/><circle class="dot" cx="116.8" cy="307.2" r="3" style="--x:-38.8px;--y:-79.2px;--d:0.0s"/><path class="cord" d="M200 130L193.6 268.8"/><circle class="dot" cx="193.6" cy="268.8" r="3" style="--x:6.4px;--y:-138.8px;--d:0.25s"/><path class="cord" d="M346 154L366.4 268.8"/><circle class="dot" cx="366.4" cy="268.8" r="3" style="--x:-20.4px;--y:-114.8px;--d:0.5s"/></g><g class="things"><g class="thing "><ellipse class="disc" cx="280" cy="237.6" rx="37" ry="18.5"/><path class="r" d="M269.9 225.6V229.6a10.1 5.1 0 0 0 20.2 0V225.6Z"/><ellipse cx="280" cy="225.6" rx="10.1" ry="5.1"/><path class="r" d="M269.9 221.6V225.6a10.1 5.1 0 0 0 20.2 0V221.6Z"/><ellipse cx="280" cy="221.6" rx="10.1" ry="5.1"/><path class="r" d="M269.9 217.6V221.6a10.1 5.1 0 0 0 20.2 0V217.6Z"/><ellipse cx="280" cy="217.6" rx="10.1" ry="5.1"/><path class="r" d="M269.9 213.6V217.6a10.1 5.1 0 0 0 20.2 0V213.6Z"/><ellipse cx="280" cy="213.6" rx="10.1" ry="5.1"/><path class="r key" d="M269.9 209.6V213.6a10.1 5.1 0 0 0 20.2 0V209.6Z"/><ellipse class="key" cx="280" cy="209.6" rx="10.1" ry="5.1"/><path class="r" d="M282.4 235.4V239.4a10.1 5.1 0 0 0 20.2 0V235.4Z"/><ellipse cx="292.5" cy="235.4" rx="10.1" ry="5.1"/><path class="r" d="M282.4 231.4V235.4a10.1 5.1 0 0 0 20.2 0V231.4Z"/><ellipse cx="292.5" cy="231.4" rx="10.1" ry="5.1"/><path class="r" d="M282.4 227.4V231.4a10.1 5.1 0 0 0 20.2 0V227.4Z"/><ellipse cx="292.5" cy="227.4" rx="10.1" ry="5.1"/><path class="r" d="M260 236.7V240.7a10.1 5.1 0 0 0 20.2 0V236.7Z"/><ellipse cx="270.2" cy="236.7" rx="10.1" ry="5.1"/><path class="r" d="M260 232.7V236.7a10.1 5.1 0 0 0 20.2 0V232.7Z"/><ellipse cx="270.2" cy="232.7" rx="10.1" ry="5.1"/><text class="node" x="280" y="267.6">Invoice</text></g><g class="thing "><ellipse class="disc" cx="193.6" cy="280.8" rx="37" ry="18.5"/><path class="r" d="M179.7 273.8V280.8a13.9 7 0 0 0 27.8 0V273.8Z"/><ellipse cx="193.6" cy="273.8" rx="13.9" ry="7"/><path class="r" d="M187.3 264.8V273.8a6.3 3.2 0 0 0 12.6 0V264.8Z"/><ellipse cx="193.6" cy="264.8" rx="6.3" ry="3.2"/><path class="arm" d="M193.6 261.8L181.6 239.8L205.6 231.8L212.6 246.8"/><path class="arm in" d="M193.6 261.8L181.6 239.8L205.6 231.8L212.6 246.8"/><circle cx="193.6" cy="261.8" r="3.4"/><circle class="key" cx="181.6" cy="239.8" r="3.4"/><circle cx="205.6" cy="231.8" r="3.4"/><path class="n" d="M208.6 253.8V247.8H216.6V253.8"/><text class="node" x="193.6" y="310.8">Production</text></g><g class="thing "><ellipse class="disc" cx="366.4" cy="280.8" rx="37" ry="18.5"/><path class="l" d="M351.2 248.6L354.8 250.4L354.8 288.4L351.2 286.6Z"/><path class="r" d="M381.6 237L354.8 250.4L354.8 288.4L381.6 275Z"/><path d="M378 235.2L381.6 237L354.8 250.4L351.2 248.6Z"/><g transform="matrix(.894 -.447 0 1 354.8 250.4)"><path class="n" d="M5 7H17M5 13H25M5 18H25M5 23H19"/><circle class="key" cx="21" cy="30" r="4.500"/></g><text class="node" x="366.4" y="310.8">Purchase</text></g><g class="thing "><ellipse class="disc" cx="116.8" cy="319.2" rx="37" ry="18.5"/><path class="l" d="M92.7 314.9L119.5 328.3L119.5 331.3L92.7 317.9Z"/><path class="r" d="M140.9 317.5L119.5 328.3L119.5 331.3L140.9 320.5Z"/><path d="M114.1 304.1L140.9 317.5L119.5 328.3L92.7 314.9Z"/><path class="l" d="M92.7 309.9L119.5 323.3L119.5 326.3L92.7 312.9Z"/><path class="r" d="M140.9 312.5L119.5 323.3L119.5 326.3L140.9 315.5Z"/><path d="M114.1 299.1L140.9 312.5L119.5 323.3L92.7 309.9Z"/><path class="l" d="M92.7 304.9L119.5 318.3L119.5 321.3L92.7 307.9Z"/><path class="r" d="M140.9 307.5L119.5 318.3L119.5 321.3L140.9 310.5Z"/><path d="M114.1 294.1L140.9 307.5L119.5 318.3L92.7 304.9Z"/><g transform="matrix(.894 -.447 .894 .447 92.7 304.9)"><path class="n" d="M5 7H19M5 13H15M5 19H19"/><path class="n key" d="M5 25H13"/></g><text class="node" x="116.8" y="349.2">Order</text></g><g class="thing late"><ellipse class="disc" cx="443.2" cy="319.2" rx="37" ry="18.5"/><path class="l" d="M414.6 298.6L437.8 310.2L437.8 327.2L414.6 315.6Z"/><path class="r" d="M461.1 298.6L437.8 310.2L437.8 327.2L461.1 315.6Z"/><path d="M437.8 287L461.1 298.6L437.8 310.2L414.6 298.6Z"/><path class="r" d="M434.7 262.7V293.7a4 2 0 0 0 8.1 0V262.7Z"/><ellipse cx="438.7" cy="262.7" rx="4" ry="2"/><path class="r" d="M444.5 274.6V298.6a4 2 0 0 0 8.1 0V274.6Z"/><ellipse cx="448.6" cy="274.6" rx="4" ry="2"/><path class="l" d="M439.6 302.1L451.2 308L451.2 334L439.6 328.1Z"/><path class="r" d="M474.5 296.3L451.2 308L451.2 334L474.5 322.3Z"/><path d="M462.9 290.5L474.5 296.3L451.2 308L439.6 302.1Z"/><g transform="matrix(.894 .447 0 1 414.6 298.6)"><path class="ink" d="M4 6H9V11H4ZM13 6H18V11H13Z"/></g><g transform="matrix(.894 -.447 0 1 451.2 308)"><path class="ink" d="M4 6H9V11H4ZM15 6H20V11H15ZM4 15H9V20H4ZM15 15H20V20H15Z"/></g><text class="node" x="443.2" y="349.2">Supplier</text></g><path class="l" d="M221.4 320L280 349.3L280 353.3L221.4 324Z"/><path class="r" d="M338.6 320L280 349.3L280 353.3L338.6 324Z"/><path d="M280 290.7L338.6 320L280 349.3L221.4 320Z"/><path class="pin" d="M326.6 328L334.2 331.8"/><ellipse class="pin-end" cx="334.2" cy="331.8" rx="2" ry="1.200"/><path class="pin" d="M233.4 328L225.8 331.8"/><ellipse class="pin-end" cx="225.8" cy="331.8" rx="2" ry="1.200"/><path class="pin" d="M317.9 332.3L325.6 336.2"/><ellipse class="pin-end" cx="325.6" cy="336.2" rx="2" ry="1.200"/><path class="pin" d="M242.1 332.3L234.4 336.2"/><ellipse class="pin-end" cx="234.4" cy="336.2" rx="2" ry="1.200"/><path class="pin" d="M309.3 336.6L317 340.5"/><ellipse class="pin-end" cx="317" cy="340.5" rx="2" ry="1.200"/><path class="pin" d="M250.7 336.6L243 340.5"/><ellipse class="pin-end" cx="243" cy="340.5" rx="2" ry="1.200"/><path class="pin" d="M300.6 341L308.3 344.8"/><ellipse class="pin-end" cx="308.3" cy="344.8" rx="2" ry="1.200"/><path class="pin" d="M259.4 341L251.7 344.8"/><ellipse class="pin-end" cx="251.7" cy="344.8" rx="2" ry="1.200"/><path class="pin" d="M292 345.3L299.7 349.1"/><ellipse class="pin-end" cx="299.7" cy="349.1" rx="2" ry="1.200"/><path class="pin" d="M268 345.3L260.3 349.1"/><ellipse class="pin-end" cx="260.3" cy="349.1" rx="2" ry="1.200"/><path class="l solid" d="M235.8 296L280 318.1L280 342.1L235.8 320Z"/><path class="r solid" d="M324.2 296L280 318.1L280 342.1L324.2 320Z"/><path class="solid" d="M280 273.9L324.2 296L280 318.1L235.8 296Z"/><text class="ai" transform="matrix(.894 -.447 .894 .447 280 296)" y="8">AI</text><g class="thing "><ellipse class="disc" cx="203.2" cy="362.4" rx="37" ry="18.5"/><path class="l" d="M190.7 342.2L203.2 348.5L203.2 361.5L190.7 355.2Z"/><path class="r" d="M215.7 342.2L203.2 348.5L203.2 361.5L215.7 355.2Z"/><path d="M203.2 336L215.7 342.2L203.2 348.5L190.7 342.2Z"/><g transform="matrix(.894 -.447 .894 .447 190.7 342.2)"><path class="n" d="M0 7H14"/></g><path class="l" d="M205 349.4L217.5 355.7L217.5 368.7L205 362.4Z"/><path class="r" d="M230 349.4L217.5 355.7L217.5 368.7L230 362.4Z"/><path d="M217.5 343.1L230 349.4L217.5 355.7L205 349.4Z"/><g transform="matrix(.894 -.447 .894 .447 205 349.4)"><path class="n" d="M0 7H14"/></g><path class="l" d="M176.4 349.4L188.9 355.7L188.9 368.7L176.4 362.4Z"/><path class="r" d="M201.4 349.4L188.9 355.7L188.9 368.7L201.4 362.4Z"/><path d="M188.9 343.1L201.4 349.4L188.9 355.7L176.4 349.4Z"/><g transform="matrix(.894 -.447 .894 .447 176.4 349.4)"><path class="n" d="M0 7H14"/></g><path class="l" d="M190.7 356.6L203.2 362.8L203.2 375.8L190.7 369.6Z"/><path class="r" d="M215.7 356.6L203.2 362.8L203.2 375.8L215.7 369.6Z"/><path d="M203.2 350.3L215.7 356.6L203.2 362.8L190.7 356.6Z"/><g transform="matrix(.894 -.447 .894 .447 190.7 356.6)"><path class="n" d="M0 7H14"/></g><path class="l key" d="M190.7 334.5L203.2 340.8L203.2 353.8L190.7 347.5Z"/><path class="r key" d="M215.7 334.5L203.2 340.8L203.2 353.8L215.7 347.5Z"/><path class="key" d="M203.2 328.2L215.7 334.5L203.2 340.8L190.7 334.5Z"/><g transform="matrix(.894 -.447 .894 .447 190.7 334.5)"><path class="n" d="M0 7H14"/></g><text class="node" x="203.2" y="392.4">Stock</text></g><g class="thing "><ellipse class="disc" cx="356.8" cy="362.4" rx="37" ry="18.5"/><path class="l" d="M331.8 329.9L357.7 342.9L357.7 365.9L331.8 352.9Z"/><path class="r" d="M373.8 334.8L357.7 342.9L357.7 365.9L373.8 357.8Z"/><path d="M347.9 321.9L373.8 334.8L357.7 342.9L331.8 329.9Z"/><path class="l" d="M359.5 351.8L371.1 357.6L371.1 372.6L359.5 366.8Z"/><path class="r" d="M387.2 349.6L371.1 357.6L371.1 372.6L387.2 364.6Z"/><path d="M375.6 343.7L387.2 349.6L371.1 357.6L359.5 351.8Z"/><g transform="matrix(.894 -.447 0 1 371.1 357.6)"><path class="ink" d="M3 3H15V9H3Z"/></g><g transform="matrix(.894 .447 0 1 331.8 352.9)"><circle class="ink" cx="6" cy="0" r="4.2"/><circle cx="6" cy="0" r="1.500"/><circle class="ink" cx="16" cy="0" r="4.2"/><circle cx="16" cy="0" r="1.500"/><circle class="ink" cx="37" cy="0" r="4.2"/><circle cx="37" cy="0" r="1.500"/></g><text class="node" x="356.8" y="392.4">Delivery</text></g><g class="thing "><ellipse class="disc" cx="280" cy="400.8" rx="37" ry="18.5"/><path class="l" d="M259.4 356.3L297 375.1L297 411.1L259.4 392.3Z"/><path class="r" d="M300.6 373.3L297 375.1L297 411.1L300.6 409.3Z"/><path d="M263 354.5L300.6 373.3L297 375.1L259.4 356.3Z"/><g transform="matrix(.894 .447 0 1 259.4 356.3)"><path class="n" d="M0 8H42M14 8V36M28 8V36"/><path class="ink" d="M4 13H18V17H4ZM22 27H37V31H22Z"/><path class="key" d="M11 20H30V24H11Z"/></g><text class="node" x="280" y="430.8">Plan</text></g></g><path class="lead-line late" d="M438.7 259.2V200"/><g class="air"><g class="tile"><path class="back" d="M12 183L78 150L144 183L78 216Z"/><path class="l" d="M12 190L78 223v5L12 195Z"/><path class="r" d="M144 190L78 223v5L144 195Z"/><path d="M12 190L78 157L144 190L78 223Z"/><g transform="matrix(.894 -.447 .894 .447 12 190)"><path class="n" d="M8 8H66V52H8ZM22 17V52M27 47H62"/><path class="ink" d="M8 8H66V17H8Z"/><path class="n" d="M12 24H18M12 30H18M12 36H18"/><path class="pale" d="M29 47V38h6V47Z"/><path class="pale" d="M37 47V32h6V47Z"/><path class="pale" d="M45 47V35h6V47Z"/><path class="key" d="M53 47V24h6V47Z"/><text class="tag" x="68" y="67">App</text></g></g><g class="tile"><path class="back" d="M134 85L200 52L266 85L200 118Z"/><path class="l" d="M134 92L200 125v5L134 97Z"/><path class="r" d="M266 92L200 125v5L266 97Z"/><path d="M134 92L200 59L266 92L200 125Z"/><g transform="matrix(.894 -.447 .894 .447 134 92)"><path class="n" d="M20 18H32M44 18H50V28M50 40V46H44M32 46H20"/><path class="pale" d="M8 12H20V24H8ZM8 40H20V52H8Z"/><path class="key" d="M32 12H44V24H32ZM32 40H44V52H32Z"/><path class="ink" d="M50 27L57 34L50 41L43 34Z"/><text class="tag" x="68" y="67">Automation</text></g></g><g class="tile"><path class="back" d="M280 109L346 76L412 109L346 142Z"/><path class="l" d="M280 116L346 149v5L280 121Z"/><path class="r" d="M412 116L346 149v5L412 121Z"/><path d="M280 116L346 83L412 116L346 149Z"/><g transform="matrix(.894 -.447 .894 .447 280 116)"><path class="n" d="M27 6V12M27 48V54M10 20H16M52 20H58M34 6V12M34 48V54M10 27H16M52 27H58M41 6V12M41 48V54M10 34H16M52 34H58"/><path class="key" d="M16 12H52V48H16Z"/><path class="white" d="M26 30l6 6 11-12"/><text class="tag" x="68" y="67">Agent</text></g></g><g class="who" transform="translate(66 75)"><path class="shirt" d="M-20 22V16C-20 7 -13 4 -5 3H5C13 4 20 7 20 16V22Z"/><path class="n" d="M-12 22V15M12 22V15"/><path d="M-5 -3V3C-4 9 4 9 5 3V-3Z"/><path d="M-9.500 -12C-9.500 -3.500 -5 1 0 1S9.500 -3.500 9.500 -12C9.500 -28 -9.500 -28 -9.500 -12Z"/><path class="hair" d="M-9.500 -11C-13 -23 -6 -27 1 -26C9 -27 12.500 -20 9.500 -11C9 -15 8 -17.500 5.500 -19.500C1 -17.500 -3 -18 -5.500 -19.500C-7.500 -18 -9 -15 -9.500 -11Z"/><path d="M21 -14C13 -14 12 -24 19 -26C20 -33 30 -35 34 -31C39 -35 48 -31 47 -25C54 -23 52 -14 45 -14H29L20 -7Z"/><path class="n" d="M24 -25H42M24 -20H36"/><text class="node" y="37">Human in the Loop</text></g><g class="who" transform="translate(478 101)"><path class="shirt" d="M-20 22V16C-20 7 -13 4 -5 3H5C13 4 20 7 20 16V22Z"/><path class="n" d="M-12 22V15M12 22V15"/><path d="M-5 -3V3C-4 9 4 9 5 3V-3Z"/><path d="M-9.500 -12C-9.500 -3.500 -5 1 0 1S9.500 -3.500 9.500 -12C9.500 -28 -9.500 -28 -9.500 -12Z"/><path class="hair" d="M-9.500 -11C-13 -23 -6 -27 1 -26C9 -27 12.500 -20 9.500 -11C9 -15 8 -17.500 5.500 -19.500C1 -17.500 -3 -18 -5.500 -19.500C-7.500 -18 -9 -15 -9.500 -11Z"/><path d="M21 -14C13 -14 12 -24 19 -26C20 -33 30 -35 34 -31C39 -35 48 -31 47 -25C54 -23 52 -14 45 -14H29L20 -7Z"/><path class="n" d="M24 -25H42M24 -20H36"/><text class="node" y="37">Human in the Loop</text></g></g><path class="lead-line" d="M376 50V97"/></svg>
+      <p class="note"><i></i><b>Purchase order drafted</b> Waiting for your OK</p>
+      <p class="note late"><i></i><b>Part is 10 days late</b> Two orders wait for it</p>
+    </div>
+    <!-- /stack -->
+  </div>
+</section>
+
+<section id="solutions" class="solutions-teaser">
+  <div class="wrap">
+    <div class="offer-head rise">
+      <h2>Start from <em>a working base</em></h2>
+      <p>I adapt it to your ERP and your data, then run and improve it every month.</p>
+    </div>
+    <ul class="cards">
+      <li class="rise"><a class="card" href="solutions/#manufacturing">
+        <img src="images/solutions/manufacturing.svg" alt="" width="420" height="212" loading="lazy" />
+        <h3>Manufacturing</h3>
+        <p>AI for manufacturers with complex products.</p>
+        <span class="more">See what can be built</span>
+      </a></li>
+      <li class="rise"><a class="card" href="solutions/#logistics">
+        <img src="images/solutions/logistics.svg" alt="" width="420" height="212" loading="lazy" />
+        <h3>Logistics</h3>
+        <p>AI for distributors, supply chain and logistics teams.</p>
+        <span class="more">See what can be built</span>
+      </a></li>
+      <li class="rise"><a class="card" href="solutions/#finance">
+        <img src="images/solutions/finance.svg" alt="" width="420" height="212" loading="lazy" />
+        <h3>Finance</h3>
+        <p>AI for finance and back-office teams.</p>
+        <span class="more">See what can be built</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="work" class="projects">
+  <div class="wrap">
+    <h2 class="rise">Completed projects</h2>
+    <ul class="cards four">
+      <li class="rise"><a class="card" href="projects/configuration-ai-assistant.html" data-project="cpq" aria-haspopup="dialog">
+        <img src="images/stills/cpq.webp" alt="" width="840" height="600" loading="lazy" />
+        <span class="mono">Manufacturing · SAP</span>
+        <h3>Configuration AI assistant</h3>
+        <p>Sellers configure complex products by the company’s own rules.</p>
+        <p class="result"><b>$3M a year</b> estimated saving</p>
+        <span class="more">Watch how it works</span>
+      </a></li>
+      <li class="rise"><a class="card" href="projects/netsuite-product-assistant.html" data-project="knowledge" aria-haspopup="dialog">
+        <img src="images/stills/knowledge.webp" alt="" width="840" height="600" loading="lazy" />
+        <span class="mono">Food-industry supplies · NetSuite</span>
+        <h3>Product knowledge assistant</h3>
+        <p>Staff ask about any product and get an answer with its source.</p>
+        <p class="result"><b>35% fewer</b> wrong answers</p>
+        <span class="more">Watch how it works</span>
+      </a></li>
+      <li class="rise"><a class="card" href="projects/priority-erp-data-warehouse.html" data-project="priority" aria-haspopup="dialog">
+        <img src="images/stills/priority.webp" alt="" width="840" height="600" loading="lazy" />
+        <span class="mono">BI consultancy · Priority ERP</span>
+        <h3>Priority ERP to data warehouse</h3>
+        <p>One pipeline feeds reports for many client companies.</p>
+        <p class="result"><b>Hundreds of hours</b> saved</p>
+        <span class="more">Watch how it works</span>
+      </a></li>
+      <li class="rise"><a class="card" href="projects/construction-site-reports.html" data-project="construction" aria-haspopup="dialog">
+        <img src="images/stills/construction.webp" alt="" width="840" height="600" loading="lazy" />
+        <span class="mono">Construction · Hebrew</span>
+        <h3>Construction supervision reporter</h3>
+        <p>Site photos, voice notes and diaries become the weekly report.</p>
+        <p class="result"><b>Reports ready</b> at a click</p>
+        <span class="more">Watch how it works</span>
+      </a></li>
+    </ul>
+    <p class="all rise"><a class="btn ghost" href="projects/">See other projects</a></p>
+  </div>
+</section>
+
+<section id="offer" class="offer">
+  <div class="wrap">
+    <div class="offer-head rise">
+      <div>
+        <p class="mono">Typical AI solution for legacy business</p>
+        <h2>Move from messy data <em>to clean dashboards</em></h2>
+      </div>
+      <p>Excel, email, Slack, WhatsApp, SMS and scanned PDFs become one dashboard or app.</p>
+    </div>
+    <a class="demo rise" href="demo/dashboard.html">
+      <picture>
+        <source media="(max-width: 760px)" srcset="images/stills/dashboard-phone.webp" width="720" height="1200" />
+        <img src="images/stills/dashboard.webp" width="1680" height="1050" loading="lazy" alt="Excel, email, Slack, WhatsApp, SMS and scanned PDFs on the left become one clean table of invoices. Unclear values are marked." />
+      </picture>
+      <span class="btn">Play the demo</span>
+    </a>
+    <ul class="points rise">
+      <li><h3>Reads what you already have</h3><p>Files, emails, messages, scans, even photos. It never writes to them.</p></li>
+      <li><h3>Asks when they disagree</h3><p>It shows both sources and suggests an answer. A person decides.</p></li>
+      <li><h3>Shows what is certain</h3><p>Blue figures are certain. Pink ones still wait for an answer.</p></li>
+    </ul>
+    <p class="offer-foot rise"><a class="link" href="demo/dashboard.html">Open the demo full screen</a> <span>The company and all its figures are invented.</span></p>
+  </div>
+</section>
+
+<section id="reviews" class="reviews">
+  <div class="wrap rise">
+    <h2>What clients say</h2>
+    <ul>
+      <li>
+        <svg viewBox="0 0 100 20" width="90" height="18" role="img" aria-label="5 out of 5 stars"><path d="M10 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L10 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9zM30 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L30 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9zM50 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L50 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9zM70 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L70 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9zM90 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L90 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9z"/></svg>
+        <blockquote>“Roman was great to work with. He is extremely knowledgeable and skilled. Highly recommend!”</blockquote>
+        <p><b>Automation and data integration</b> Client on Upwork, August 2025 to January 2026</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 100 20" width="90" height="18" role="img" aria-label="5 out of 5 stars"><path d="M10 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L10 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9zM30 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L30 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9zM50 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L50 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9zM70 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L70 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9zM90 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L90 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9z"/></svg>
+        <blockquote>“Professional, hardworking, and dedicated. He dove into a large, ongoing project and mastered it quickly.”</blockquote>
+        <p><b>Salesforce data project</b> Client on Upwork, January to February 2026</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 100 20" width="90" height="18" role="img" aria-label="5 out of 5 stars"><path d="M10 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L10 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9zM30 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L30 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9zM50 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L50 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9zM70 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L70 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9zM90 1.500l2.700 5.500 6 .9-4.400 4.200 1.100 6L90 15.200l-5.400 2.900 1.100-6-4.400-4.200 6-.9z"/></svg>
+        <blockquote>“Very happy with the result. Pragmatic, results oriented. Finished task before the schedule. Asked for new features - he added them.”</blockquote>
+        <p><b>AI agent inside n8n</b> Client on Upwork, December 2025 to March 2026</p>
+      </li>
+    </ul>
+    <a class="link" href="https://www.upwork.com/freelancers/~01271b02686ea1a3cb" target="_blank" rel="noopener">See my profile and reviews on Upwork</a>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <h2 class="rise">Who you’ll work with</h2>
+    <img class="portrait rise" src="images/roman.webp" width="800" height="1000" loading="lazy" alt="Roman Shushin" />
+    <div class="story rise">
+      <p class="big">I’m Roman Shushin. Before I started to build AI business apps, I spent 20 years running the software in operations: SAP, Salesforce and NetSuite.</p>
+      <p>Since 2024 I build AI apps for small and medium businesses, in Israel and abroad. You work with me directly, from the first call to support after launch. I speak fluent English, Hebrew, Russian and some Italian, and I like to solve problems and help people.</p>
+    </div>
+    <ol class="career rise">
+      <li><b><img src="images/logos/comverse.png" alt="Comverse" width="88" height="38" loading="lazy" /></b><span>Production planning, Oracle ERP</span></li>
+      <li><b><img src="images/logos/alcatel-lucent.svg" alt="Alcatel-Lucent" width="118" height="26" loading="lazy" /></b><span>Procurement and MRP, SAP ERP</span></li>
+      <li><b><img src="images/logos/nokia.svg" alt="Nokia" width="77" height="18" loading="lazy" /></b><span>SAP and Salesforce admin</span></li>
+      <li><b><img src="images/logos/qognify.svg" alt="Qognify" width="77" height="22" loading="lazy" /></b><span>NetSuite, Salesforce, Celigo, SAP Concur</span></li>
+      <li><b><img src="images/logos/pwc.svg" alt="PwC" width="58" height="28" loading="lazy" /></b><span>NetSuite consultant</span></li>
+      <li><b><img src="images/logo.svg" alt="Sippurim" width="76" height="25" loading="lazy" /></b><span>AI solutions, owner</span></li>
+    </ol>
+  </div>
+  <div id="how" class="wrap steps">
+    <div class="steps-head rise">
+      <h2>I care about people <em>not AI models</em></h2>
+      <div>
+        <p>An AI project goes wrong when it solves the problem on the slide, not the one on the floor. So the first days go to your team.</p>
+        <p>A planner shows me how she really checks a shortage. A sales engineer opens the spreadsheet behind every quote. They know where the hours go, so I build around what they know.</p>
+      </div>
+    </div>
+    <ol class="rise">
+      <li>
+        <svg class="iso" viewBox="-140 -62 280 196" aria-hidden="true"><path class=" l" d="M-103.9 68L0 128L0 120L-103.9 60Z"/><path class=" r" d="M103.9 68L0 128L0 120L103.9 60Z"/><path class=" t" d="M0 0L103.9 60L0 120L-103.9 60Z"/><path d="M13.2 28A11 5.5 0 0 0 35.2 28C35.2 10 32.2 0 24.2 0C16.2 0 13.2 10 13.2 28Z"/><circle class="" cx="24.2" cy="-9" r="8"/><path class=" l" d="M-48.5 50L8.7 83L8.7 63L-48.5 30Z"/><path class=" r" d="M46.8 61L8.7 83L8.7 63L46.8 41Z"/><path class=" t" d="M-10.4 8L46.8 41L8.7 63L-48.5 30Z"/><path d="M-8.7 16.6L17.3 31.6L-6.9 45.6L-32.9 30.6Z"/><path class="n thin" d="M-14.7 20.1L11.3 35.1"/><path class="n thin" d="M-20.8 23.6L5.2 38.6"/><path class="n thin" d="M-26.8 27.1L-0.9 42.1"/><path class="n thin" d="M0 21.6L-24.2 35.6"/><path class="n thin" d="M8.7 26.6L-15.6 40.6"/><path class="hit" d="M-12.1 28.5L-3.5 33.5L-9.5 37L-18.2 32Z"/><path class="me" d="M25.4 83A11 5.5 0 0 0 47.4 83C47.4 65 44.4 55 36.4 55C28.4 55 25.4 65 25.4 83Z"/><circle class="me" cx="36.4" cy="46" r="8"/><path d="M40.2 -38h44a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-36l-9 8v-8a5 5 0 0 1-5-5v-15a6 6 0 0 1 6-6Z"/><path class="n" d="M47.2 -29h30M47.2 -22h19"/></svg>
+        <p class="mono">01 <span>One to two weeks</span></p>
+        <h3>Understand</h3>
+        <p>Interviews and a read-only look at your data. You get a short written map: where time and money go, and which problem to solve first.</p>
+        <p class="terms">Nothing is written to the ERP. The fee is credited against the build if you sign within 30 days.</p>
+      </li>
+      <li>
+        <svg class="iso" viewBox="-140 -62 280 196" aria-hidden="true"><path class=" l" d="M-103.9 68L0 128L0 120L-103.9 60Z"/><path class=" r" d="M103.9 68L0 128L0 120L103.9 60Z"/><path class=" t" d="M0 0L103.9 60L0 120L-103.9 60Z"/><path class="n" d="M0 19.7L0 59.7"/><path class="n" d="M69.3 59.7L0 59.7"/><path class="n" d="M-69.3 59.7L0 59.7"/><path class="n" d="M0 99.7L0 59.7"/><path class=" l" d="M-24.2 20L0 34L0 22L-24.2 8Z"/><path class=" r" d="M24.2 20L0 34L0 22L24.2 8Z"/><path class=" t" d="M0 -6L24.2 8L0 22L-24.2 8Z"/><path class=" l" d="M45 60L69.3 74L69.3 62L45 48Z"/><path class=" r" d="M93.5 60L69.3 74L69.3 62L93.5 48Z"/><path class=" t" d="M69.3 34L93.5 48L69.3 62L45 48Z"/><path class=" l" d="M-93.5 60L-69.3 74L-69.3 62L-93.5 48Z"/><path class=" r" d="M-45 60L-69.3 74L-69.3 62L-45 48Z"/><path class=" t" d="M-69.3 34L-45 48L-69.3 62L-93.5 48Z"/><path class="n thin" d="M-0.9 0.2L13 8.2"/><path class="n thin" d="M-6.9 3.7L6.9 11.7"/><path class="n thin" d="M-13 7.2L-4.3 12.2"/><path class="n thin" d="M69.3 33.7L68.4 48.2L93.5 47.7"/><path class="n thin" d="M-81.4 46.7L-69.3 45.7L-68.4 50.2L-54.6 48.2"/><g class="block"><path class="solid l" d="M-41.6 60L0 84L0 36L-41.6 12Z"/><path class="solid r" d="M41.6 60L0 84L0 36L41.6 12Z"/><path class="solid t" d="M0 -12L41.6 12L0 36L-41.6 12Z"/></g><path class=" l" d="M-24.2 100L0 114L0 102L-24.2 88Z"/><path class=" r" d="M24.2 100L0 114L0 102L24.2 88Z"/><path class=" t" d="M0 74L24.2 88L0 102L-24.2 88Z"/><path class="n thin" d="M-6.9 83.7L-6.9 89.7L12.1 88.7"/></svg>
+        <p class="mono">02 <span>Four to eight weeks</span></p>
+        <h3>Build</h3>
+        <p>One process, on your data, tested against real past cases. Your team uses it before I call it done.</p>
+        <p class="terms">We write down a baseline before the build and measure against it after. You own your data and everything built for you.</p>
+      </li>
+      <li>
+        <svg class="iso" viewBox="-140 -62 280 196" aria-hidden="true"><path class=" l" d="M-103.9 68L0 128L0 120L-103.9 60Z"/><path class=" r" d="M103.9 68L0 128L0 120L103.9 60Z"/><path class=" t" d="M0 0L103.9 60L0 120L-103.9 60Z"/><path class="n" d="M41.6 83.7L35.8 86.6L29.4 89.1L22.5 91.1L15.2 92.5L7.7 93.4L0 93.6L-7.7 93.4L-15.2 92.5L-22.5 91.1L-29.4 89.1L-35.8 86.6L-41.6 83.7L-46.6 80.4L-50.9 76.7L-54.3 72.7L-56.8 68.5L-58.3 64.1L-58.8 59.7L-58.3 55.3L-56.8 50.9L-54.3 46.7L-50.9 42.7L-46.6 39L-41.6 35.7L-35.8 32.8L-29.4 30.3L-22.5 28.3L-15.2 26.9L-7.7 26L0 25.8L7.7 26L15.2 26.9L22.5 28.3L29.4 30.3L35.8 32.8L41.6 35.7L46.6 39L50.9 42.7L54.3 46.7L56.8 50.9L58.3 55.3L58.8 59.7L58.3 64.1L56.8 68.5L54.3 72.7L50.9 76.7L46.6 80.4L41.6 83.7"/><path class="n thin" d="M38.1 81.7L45 85.7"/><path class="n thin" d="M13.9 89.8L16.5 95.2"/><path class="n thin" d="M-13.9 89.8L-16.5 95.2"/><path class="n thin" d="M-38.1 81.7L-45 85.7"/><path class="n thin" d="M-52.1 67.8L-61.5 69.2"/><path class="n thin" d="M-52.1 51.6L-61.5 50.2"/><path class="n thin" d="M-38.1 37.7L-45 33.7"/><path class="n thin" d="M-13.9 29.6L-16.5 24.2"/><path class="n thin" d="M13.9 29.6L16.5 24.2"/><path class="n thin" d="M38.1 37.7L45 33.7"/><path class="n thin" d="M52.1 51.6L61.5 50.2"/><path class="n thin" d="M52.1 67.8L61.5 69.2"/><path class="orbit" d="M41.6 83.7L35.8 86.6L29.4 89.1L22.5 91.1L15.2 92.5L7.7 93.4L0 93.6L-7.7 93.4L-15.2 92.5L-22.5 91.1L-29.4 89.1L-35.8 86.6L-41.6 83.7L-46.6 80.4L-50.9 76.7L-54.3 72.7L-56.8 68.5L-58.3 64.1L-58.8 59.7L-58.3 55.3L-56.8 50.9L-54.3 46.7L-50.9 42.7L-46.6 39L-41.6 35.7L-35.8 32.8L-29.4 30.3L-22.5 28.3L-15.2 26.9L-7.7 26L0 25.8L7.7 26L15.2 26.9L22.5 28.3L29.4 30.3L35.8 32.8L41.6 35.7L46.6 39L50.9 42.7L54.3 46.7L56.8 50.9L58.3 55.3L58.8 59.7L58.3 64.1L56.8 68.5L54.3 72.7L50.9 76.7L46.6 80.4L41.6 83.7" pathLength="1"/><path class="done l" d="M-38.1 60L0 82L0 38L-38.1 16Z"/><path class="done r" d="M38.1 60L0 82L0 38L38.1 16Z"/><path class="done t" d="M0 -6L38.1 16L0 38L-38.1 16Z"/><path class="n tick" d="M-9.5 11.2L-9.5 19.2L18.2 17.2"/></svg>
+        <p class="mono">03 <span>Monthly</span></p>
+        <h3>Stay</h3>
+        <p>I watch how it is used, re-test it whenever something changes, and improve it with your team.</p>
+        <p class="terms">Three-month minimum, with the license for the base I start from included. Or I hand over the code built for you, with documentation.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="systems" aria-label="Systems I work with">
+  <div class="wrap">
+    <p class="mono">Systems I work with</p>
+    <ul>
+      <li><img src="images/logos/sap.svg" alt="SAP" width="53" height="26" loading="lazy" /></li>
+      <li><img src="images/logos/netsuite.png" alt="NetSuite" width="80" height="29" loading="lazy" /></li>
+      <li><img src="images/logos/priority.svg" alt="Priority" width="100" height="25" loading="lazy" /></li>
+      <li><img src="images/logos/odoo.svg" alt="Odoo" width="69" height="22" loading="lazy" /></li>
+      <li><img src="images/logos/salesforce.svg" alt="Salesforce" width="57" height="40" loading="lazy" /></li>
+      <li><img src="images/logos/google-cloud.svg" alt="" width="27" height="22" loading="lazy" />Google Cloud</li>
+      <li><img src="images/logos/azure.svg" alt="" width="23" height="22" loading="lazy" />Azure</li>
+      <li><img src="images/logos/n8n.svg" alt="n8n" width="79" height="22" loading="lazy" /></li>
+      <li><img src="images/logos/claude.svg" alt="Claude" width="102" height="22" loading="lazy" /></li>
+      <li><img src="images/logos/openai.svg" alt="OpenAI" width="89" height="22" loading="lazy" /></li>
+    </ul>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap">
+    <div id="security" class="rise">
+      <h2>Your data <em>stays under your control</em></h2>
+      <ul class="lines">
+        <li><b>In your environment.</b> Your cloud or private network, with your company sign-in.</li>
+        <li><b>Read-only first.</b> Writes to the ERP need approval and leave a log.</li>
+        <li><b>Yours to keep.</b> You own your data and everything built for you: code, prompts and test sets. The base I start from is licensed with the subscription.</li>
+        <li><b>Under NDA.</b> It is signed before the assessment.</li>
+      </ul>
+    </div>
+    <div id="faq" class="rise">
+      <h2>Questions <em>people ask first</em></h2>
+      <div class="faq">
+        <details><summary>Which systems do you work with?</summary><p>SAP, NetSuite, Priority, Odoo and Salesforce, plus the Excel files, emails and reports around them.</p></details>
+        <details><summary>Do we need to change our ERP?</summary><p>No. I read from it, and write back only through its API once you approve.</p></details>
+        <details><summary>Can AI read our emails, WhatsApp messages and scanned PDFs?</summary><p>Yes. It turns them into one table next to your ERP data. When two sources disagree, it shows both and a person decides.</p></details>
+        <details><summary>Which AI models do you use, and where does our data go?</summary><p>Enterprise APIs, or models hosted in your own cloud. We choose them with your IT team before the build.</p></details>
+        <details><summary>What if the AI gets it wrong?</summary><p>Each system ships with a test set built from your real cases, and every change must pass it. Actions that write to the ERP need a person’s approval or a rule.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="closing">
+  <div class="wrap rise">
+    <h2>Which process costs your team <em>the most time?</em></h2>
+    <p>Tell me in 30 minutes. You’ll leave knowing whether AI can help, and what the first step would cost.</p>
+    <a class="btn" data-book="closing" href="https://cal.com/roman-shushin-nxlgib/30min" target="_blank" rel="noopener">Book a 30-minute call</a>
+    <a class="btn ghost" href="https://wa.me/972542275886?text=Hi%20Roman%2C%20I%20found%20you%20on%20sippurim.com" target="_blank" rel="noopener">Message me on WhatsApp</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><img src="images/logo.svg" alt="Sippurim" width="97" height="32" loading="lazy" /></p>
+    <p class="foot-links">
+      <a href="https://wa.me/972542275886?text=Hi%20Roman%2C%20I%20found%20you%20on%20sippurim.com" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.linkedin.com/in/roman-shushin" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="/Privacy.html">Privacy</a>
+    </p>
+    <p class="copy">© 2026 Roman Shushin. All company and product names and logos are trademarks of their owners, who do not endorse this site.</p>
+  </div>
+</footer>
+
+<dialog id="project" aria-labelledby="project-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><p class="mono" id="project-label"></p><h2 id="project-title" tabindex="-1"></h2></div>
+      <button type="button" id="project-close" aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div id="player"></div>
+      <div id="facts"></div>
+    </div>
+  </div>
+</dialog>
+
+</body>
+</html>
